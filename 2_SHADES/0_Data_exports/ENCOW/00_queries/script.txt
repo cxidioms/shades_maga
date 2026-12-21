@@ -1,0 +1,90 @@
+
+ENCOWA;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof01.txt";
+ENCOWB;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof02.txt";
+ENCOWC;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof03.txt";
+ENCOWD;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof04.txt";
+ENCOWE;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof05.txt";
+ENCOWF;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof06.txt";
+ENCOWG;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof07.txt";
+ENCOWH;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof08.txt";
+ENCOWI;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof09.txt";
+
+ENCOWJ;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified";
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof10.txt";
+
+ENCOWK;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof11.txt";
+
+ENCOWL;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof12.txt";
+
+ENCOWM;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof13.txt";
+
+ENCOWN;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof13.txt";
+
+ENCOWO;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof14.txt";
+
+ENCOWP;
+set PrintStructures "s_xid, s_type, s_url, s_id, s_country, s_forum, s_last_modified"; 
+set context s;
+show +lemma;
+A = "[Ss]hades" "[Oo]f"; cat A > "shadesof15.txt";
+
+

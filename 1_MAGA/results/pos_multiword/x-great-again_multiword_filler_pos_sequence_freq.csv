@@ -1,0 +1,4707 @@
+"slot_filler";"slot_pos_sequence";"n_words_in_slot";"tokens";"percent"
+"our planet";"PPZ NN";2;510;3,979
+"our country";"PPZ NN";2;497;3,878
+"this country";"DT NN";2;412;3,215
+"our planet";"PPZ NP";2;397;3,098
+"the country";"DT NN";2;315;2,458
+"the planet";"DT NN";2;174;1,358
+"their countries";"PPZ NNS";2;122;0,952
+"his country";"PPZ NN";2;97;0,757
+"darren young";"NP NP";2;92;0,718
+"their country";"PPZ NN";2;87;0,679
+"the world";"DT NN";2;76;0,593
+"new york";"NP NP";2;67;0,523
+"hong kong";"NP NP";2;63;0,492
+"new zealand";"NP NP";2;61;0,476
+"the club";"DT NN";2;61;0,476
+"the nation";"DT NN";2;61;0,476
+"the us";"DT NP";2;58;0,453
+"the planet";"DT NP";2;56;0,437
+"manchester united";"NP NP";2;55;0,429
+"our farmers";"PPZ NP";2;52;0,406
+"south africa";"NP NP";2;51;0,398
+"our nation";"PPZ NN";2;49;0,382
+"american shipbuilding";"NP NP";2;45;0,351
+"this nation";"DT NN";2;45;0,351
+"american manufacturing";"JJ NN";2;42;0,328
+"the galaxy";"DT NN";2;41;0,32
+"the va";"DT NP";2;39;0,304
+"great britain";"NP NP";2;38;0,297
+"the internet";"DT NN";2;36;0,281
+"the state";"DT NN";2;36;0,281
+"this club";"DT NN";2;36;0,281
+"the senate";"DT NP";2;35;0,273
+"america''s economy";"NPZ NN";2;34;0,265
+"the united states";"DT NP NPS";3;33;0,257
+"school meals";"NP NP";2;31;0,242
+"the uk";"DT NP";2;31;0,242
+"the philippines";"DT NPS";2;30;0,234
+"punk rock";"NN NN";2;29;0,226
+"american education";"JJ NN";2;28;0,218
+"the economy";"DT NN";2;26;0,203
+"the second amendment";"DT NP NP";3;26;0,203
+"health tech";"NP NP";2;25;0,195
+"the west";"DT JJ";2;25;0,195
+"america''s showers";"NPZ NNS";2;24;0,187
+"new jersey";"NP NP";2;24;0,187
+"puerto rico";"NP NP";2;24;0,187
+"the death star";"DT NP NP";3;24;0,187
+"the family";"DT NP";2;24;0,187
+"the tax code";"DT NN NN";3;24;0,187
+"the city";"DT NN";2;23;0,179
+"our country";"PPZ NP";2;22;0,172
+"the netherlands";"DT NP";2;22;0,172
+"the netherlands";"DT NPS";2;22;0,172
+"the world";"DT NP";2;22;0,172
+"america''s infrastructure";"NPZ NN";2;21;0,164
+"make america";"NP NP";2;21;0,164
+"north america";"NP NP";2;21;0,164
+"the epa";"DT NP";2;21;0,164
+"the internet";"DT NP";2;21;0,164
+"edo state";"NP NP";2;20;0,156
+"our economy";"PPZ NN";2;20;0,156
+"the american economy";"DT JJ NN";3;20;0,156
+"the nfl";"DT NP";2;20;0,156
+"their nation";"PPZ NN";2;20;0,156
+"kaduna state";"NP NP";2;19;0,148
+"the post office";"DT NN NN";3;19;0,148
+"trump''s birthday";"NPZ NP";2;19;0,148
+"you feel";"PP VV";2;19;0,148
+"your country";"PPZ NN";2;19;0,148
+"our schools";"PPZ NNS";2;18;0,14
+"the republican party";"DT NP NP";3;18;0,14
+"the team";"DT NN";2;18;0,14
+"the u.s.";"DT NP";2;18;0,14
+"a country";"DT NN";2;17;0,133
+"fruit punch";"NP NP";2;17;0,133
+"school meals";"NN NNS";2;17;0,133
+"st. patrick''s day";"NP NPZ NP";3;17;0,133
+"the web";"DT NN";2;17;0,133
+"the white house";"DT NP NP";3;17;0,133
+"this state";"DT NN";2;17;0,133
+"las vegas";"NP NP";2;16;0,125
+"our military";"PPZ JJ";2;16;0,125
+"the gospel";"DT NN";2;16;0,125
+"the middle east";"DT NP NP";3;16;0,125
+"the party";"DT NN";2;16;0,125
+"this city";"DT NN";2;16;0,125
+"your company";"PPZ NN";2;16;0,125
+"community banking";"NP NP";2;15;0,117
+"kettle springs";"NP NP";2;15;0,117
+"sri lanka";"NP NP";2;15;0,117
+"st. cloud";"NP NP";2;15;0,117
+"the company";"DT NN";2;15;0,117
+"the great satan";"DT NP NN";3;15;0,117
+"the lakers";"DT NNS";2;15;0,117
+"the welterweight division";"DT NN NN";3;15;0,117
+"the west";"DT NP";2;15;0,117
+"their nations";"PPZ NNS";2;15;0,117
+"this country truly";"DT NN RB";3;15;0,117
+"small business";"NP NP";2;14;0,109
+"the earth";"DT NN";2;14;0,109
+"the game";"DT NN";2;14;0,109
+"the gop";"DT NP";2;14;0,109
+"the knicks";"DT NNS";2;14;0,109
+"american foreign policy";"JJ JJ NN";3;13;0,101
+"australian rugby";"JJ NN";2;13;0,101
+"san juan county";"NP NP NP";3;13;0,101
+"their lives";"PPZ NNS";2;13;0,101
+"unborn babies";"JJ NNS";2;13;0,101
+"western civilization";"JJ NN";2;13;0,101
+"america''s showers";"NPZ NP";2;12;0,094
+"atlantic city";"NP NP";2;12;0,094
+"black america";"NP NP";2;12;0,094
+"business blogs";"NN NNS";2;12;0,094
+"cracker barrel";"NN NN";2;12;0,094
+"new york city";"NP NP NP";3;12;0,094
+"our city";"PPZ NN";2;12;0,094
+"the constitution";"DT NP";2;12;0,094
+"the show";"DT NN";2;12;0,094
+"your mac dock";"PPZ NP NP";3;12;0,094
+"a nation";"DT NN";2;11;0,086
+"america''s got talent";"NPZ NP NP";3;11;0,086
+"his nation";"PPZ NN";2;11;0,086
+"my country";"PPZ NN";2;11;0,086
+"social media";"JJ NNS";2;11;0,086
+"start menu";"NP NN";2;11;0,086
+"the military";"DT JJ";2;11;0,086
+"the state department";"DT NP NP";3;11;0,086
+"the usa";"DT NP";2;11;0,086
+"them feel";"PP VV";2;11;0,086
+"this company";"DT NN";2;11;0,086
+"this place";"DT NN";2;11;0,086
+"white america";"JJ NP";2;11;0,086
+"your toilet";"PPZ NN";2;11;0,086
+"donald trump";"NP NP";2;10;0,078
+"english football";"JJ NN";2;10;0,078
+"fossil fuels";"JJ NNS";2;10;0,078
+"hanging traitors";"VVG NNS";2;10;0,078
+"huntington beach";"NP NP";2;10;0,078
+"north korea";"NP NP";2;10;0,078
+"not only america";"RB JJ NP";3;10;0,078
+"our nations";"PPZ NNS";2;10;0,078
+"school lunches";"NN NNS";2;10;0,078
+"st. maarten";"NP NP";2;10;0,078
+"the czech republic";"DT JJ NP";3;10;0,078
+"the liberal party";"DT NP NP";3;10;0,078
+"the ufc";"DT NP";2;10;0,078
+"the wallabies";"DT NNS";2;10;0,078
+"the west";"DT NN";2;10;0,078
+"this division";"DT NN";2;10;0,078
+"this land";"DT NN";2;10;0,078
+"this planet";"DT NN";2;10;0,078
+"volatility and uncertainty";"NN CC NN";3;10;0,078
+"ya music";"NN NN";2;10;0,078
+"american energy";"JJ NN";2;9;0,07
+"american infrastructure";"JJ NN";2;9;0,07
+"american manufacturing";"NP NP";2;9;0,07
+"green bay";"JJ NN";2;9;0,07
+"it look";"PP VV";2;9;0,07
+"man utd";"NN NNS";2;9;0,07
+"monday night football";"NP NN NN";3;9;0,07
+"our capital";"PPZ NN";2;9;0,07
+"our economies";"PPZ NNS";2;9;0,07
+"our state";"PPZ NN";2;9;0,07
+"san francisco";"NP NP";2;9;0,07
+"the broncos";"DT NNS";2;9;0,07
+"the church";"DT NN";2;9;0,07
+"the church";"DT NP";2;9;0,07
+"the economy";"DT NP";2;9;0,07
+"the heavyweight division";"DT JJ NN";3;9;0,07
+"the phillies";"DT NP";2;9;0,07
+"the town";"DT NN";2;9;0,07
+"the un";"DT NP";2;9;0,07
+"this country";"DT NP";2;9;0,07
+"this team";"DT NN";2;9;0,07
+"valentine''s day";"NPZ NP";2;9;0,07
+"west virginia";"NP NP";2;9;0,07
+"a america";"DT NP";2;8;0,062
+"america''s military";"NPZ JJ";2;8;0,062
+"american agriculture";"JJ NN";2;8;0,062
+"australian rugby";"JJ NP";2;8;0,062
+"boulder creek";"NP NP";2;8;0,062
+"commercial fishing";"JJ NN";2;8;0,062
+"fall river";"NP NP";2;8;0,062
+"health care";"NN NN";2;8;0,062
+"human rights";"NP NPS";2;8;0,062
+"los santos";"NP NP";2;8;0,062
+"man united";"NP NP";2;8;0,062
+"mexico beach";"NP NP";2;8;0,062
+"new hampshire";"NP NP";2;8;0,062
+"new york";"NP VV";2;8;0,062
+"northern ireland";"NP NP";2;8;0,062
+"our farmers";"PPZ NNS";2;8;0,062
+"staten island";"NP NP";2;8;0,062
+"the americas";"DT NPS";2;8;0,062
+"the franchise";"DT NN";2;8;0,062
+"the media";"DT NNS";2;8;0,062
+"the moon";"DT NP";2;8;0,062
+"the oscars";"DT NNS";2;8;0,062
+"the pentagon";"DT NP";2;8;0,062
+"the post office";"DT NP NP";3;8;0,062
+"the universe";"DT NN";2;8;0,062
+"the vatican";"DT JJ";2;8;0,062
+"this town";"DT NN";2;8;0,062
+"this world";"DT NN";2;8;0,062
+"your face";"PPZ NN";2;8;0,062
+"america''s economy";"NPZ NP";2;7;0,055
+"america''s military";"NPZ NP";2;7;0,055
+"american idol";"NP NP";2;7;0,055
+"american steel";"JJ NN";2;7;0,055
+"asante kotoko";"NP NP";2;7;0,055
+"black friday";"NP NP";2;7;0,055
+"bud light";"NP NP";2;7;0,055
+"higher education";"JJR NN";2;7;0,055
+"human rights";"JJ NNS";2;7;0,055
+"islamic civilisation";"JJ NN";2;7;0,055
+"it all";"PP DT";2;7;0,055
+"mississippi roads";"NP NP";2;7;0,055
+"options trading";"NPS NP";2;7;0,055
+"our national parks";"PPZ JJ NNS";3;7;0,055
+"our world";"PPZ NN";2;7;0,055
+"rugby league";"NN NN";2;7;0,055
+"saudi arabia";"NP NP";2;7;0,055
+"social democracy";"NP NP";2;7;0,055
+"social media";"NP NP";2;7;0,055
+"the division";"DT NN";2;7;0,055
+"the emmys";"DT NNS";2;7;0,055
+"the empire";"DT NN";2;7;0,055
+"the empire";"DT NP";2;7;0,055
+"the family";"DT NN";2;7;0,055
+"the great lakes";"DT NP NPS";3;7;0,055
+"the house";"DT NP";2;7;0,055
+"the middle east";"DT JJ NNS";3;7;0,055
+"the program";"DT NN";2;7;0,055
+"the us economy";"DT NP NN";3;7;0,055
+"tiger woods";"NP NP";2;7;0,055
+"your smile";"PPZ NN";2;7;0,055
+"american industry";"JJ NN";2;6;0,047
+"american vogue";"NP NN";2;6;0,047
+"aqua tofana";"JJ NP";2;6;0,047
+"bernard matthews";"NP NP";2;6;0,047
+"beta cells";"JJ NNS";2;6;0,047
+"central america";"NP NP";2;6;0,047
+"data visualization";"NNS NN";2;6;0,047
+"federal architecture";"NP NP";2;6;0,047
+"hip hop";"JJ NN";2;6;0,047
+"his campaign";"PPZ NN";2;6;0,047
+"kaduna state";"NP NN";2;6;0,047
+"make america";"VV NP";2;6;0,047
+"masks in america";"NNS IN NP";3;6;0,047
+"ocean county";"NP NP";2;6;0,047
+"our problems";"PPZ NNS";2;6;0,047
+"physical keyboards";"JJ NNS";2;6;0,047
+"rivers state";"NP NP";2;6;0,047
+"robot wars";"NN NNS";2;6;0,047
+"rural america";"JJ NP";2;6;0,047
+"tag team wrestling";"NN NN VVG";3;6;0,047
+"the american empire";"DT JJ NN";3;6;0,047
+"the app store";"DT NP NP";3;6;0,047
+"the bucks";"DT NP";2;6;0,047
+"the bucs";"DT NN";2;6;0,047
+"the coal industry";"DT NN NN";3;6;0,047
+"the colts";"DT NNS";2;6;0,047
+"the federation";"DT NP";2;6;0,047
+"the first lady";"DT NP NP";3;6;0,047
+"the gambia";"DT NP";2;6;0,047
+"the iron islands";"DT NP NPS";3;6;0,047
+"the judiciary";"DT NP";2;6;0,047
+"the keiller centre";"DT NP NP";3;6;0,047
+"the mall";"DT NN";2;6;0,047
+"the nuremberg code";"DT NP NP";3;6;0,047
+"the offense";"DT NN";2;6;0,047
+"the padres";"DT NNS";2;6;0,047
+"the place";"DT NN";2;6;0,047
+"the presidency";"DT NN";2;6;0,047
+"the south";"DT JJ";2;6;0,047
+"the sport";"DT NN";2;6;0,047
+"the u.k.";"DT NP";2;6;0,047
+"the united nations";"DT NP NPS";3;6;0,047
+"the white house";"DT JJ NP";3;6;0,047
+"the yankees";"DT NPS";2;6;0,047
+"their america";"PPZ NP";2;6;0,047
+"this program";"DT NN";2;6;0,047
+"ut football";"NP NP";2;6;0,047
+"valentine''s day";"NPZ NN";2;6;0,047
+"wall street";"NP NP";2;6;0,047
+"your hair";"PPZ NP";2;6;0,047
+"your portfolio";"PPZ NN";2;6;0,047
+"ac milan";"NP NP";2;5;0,039
+"america''s airports";"NPZ NNS";2;5;0,039
+"america''s alliances";"NPZ NNS";2;5;0,039
+"america''s weather model";"NPZ NN NN";3;5;0,039
+"american health";"JJ NN";2;5;0,039
+"american healthcare";"JJ NN";2;5;0,039
+"american idiot";"JJ NN";2;5;0,039
+"american soccer";"JJ NN";2;5;0,039
+"american steel";"NP NP";2;5;0,039
+"anambra state";"NP NP";2;5;0,039
+"android tablets";"JJ NNS";2;5;0,039
+"aston martin";"NP NP";2;5;0,039
+"bunker hill day";"NP NP NP";3;5;0,039
+"cape coast";"NP NP";2;5;0,039
+"captain america";"NP NP";2;5;0,039
+"commercial fishing";"NP NN";2;5;0,039
+"country music";"NN NN";2;5;0,039
+"country music";"NP NP";2;5;0,039
+"germany america";"NP NP";2;5;0,039
+"hudson falls";"NP NP";2;5;0,039
+"it truly";"PP RB";2;5;0,039
+"lake o";"NP NP";2;5;0,039
+"late-night television";"JJ NN";2;5;0,039
+"leeds united";"NP NP";2;5;0,039
+"ma fishing spots";"NN NN VVZ";3;5;0,039
+"mt kenya";"NN NP";2;5;0,039
+"our community";"PPZ NN";2;5;0,039
+"our country truly";"PPZ NN RB";3;5;0,039
+"our democracy";"PPZ NN";2;5;0,039
+"sierra leone";"NP NP";2;5;0,039
+"social security";"NP NP";2;5;0,039
+"soviet tyranny";"JJ NN";2;5;0,039
+"spencer county";"NP NP";2;5;0,039
+"star wars";"JJ NNS";2;5;0,039
+"that brand";"DT NN";2;5;0,039
+"the american empire";"DT NP NP";3;5;0,039
+"the arctic";"DT NP";2;5;0,039
+"the bay";"DT NP";2;5;0,039
+"the bills";"DT NNS";2;5;0,039
+"the brand";"DT NN";2;5;0,039
+"the catholic church";"DT NP NP";3;5;0,039
+"the city";"DT NP";2;5;0,039
+"the democratic party";"DT JJ NP";3;5;0,039
+"the eagles";"DT NP";2;5;0,039
+"the fda";"DT NP";2;5;0,039
+"the forest";"DT NN";2;5;0,039
+"the irs";"DT NP";2;5;0,039
+"the kingdom";"DT NN";2;5;0,039
+"the market";"DT NN";2;5;0,039
+"the moon";"DT NN";2;5;0,039
+"the national team";"DT JJ NN";3;5;0,039
+"the north";"DT NP";2;5;0,039
+"the postal service";"DT NP NP";3;5;0,039
+"the royals";"DT NP";2;5;0,039
+"the school";"DT NN";2;5;0,039
+"the soviet union";"DT NP NP";3;5;0,039
+"the united kingdom";"DT NP NP";3;5;0,039
+"the v.a.";"DT NP";2;5;0,039
+"the wishbone";"DT NN";2;5;0,039
+"the x-men";"DT NNS";2;5;0,039
+"their city";"PPZ NN";2;5;0,039
+"them look";"PP VV";2;5;0,039
+"this franchise";"DT NN";2;5;0,039
+"this test team";"DT NN NN";3;5;0,039
+"uk manufacturing";"NP NN";2;5;0,039
+"us all";"PP DT";2;5;0,039
+"white privilege";"JJ NN";2;5;0,039
+"your country";"PPZ NP";2;5;0,039
+"your head";"PPZ NN";2;5;0,039
+"your hometown";"PPZ NN";2;5;0,039
+"your website";"PPZ NN";2;5;0,039
+"your wrist";"PPZ NN";2;5;0,039
+"abia state";"NP NP";2;4;0,031
+"afc leopards";"NP NNS";2;4;0,031
+"air travel";"NN NN";2;4;0,031
+"all of america";"DT IN NP";3;4;0,031
+"america''s robots";"NPZ NNS";2;4;0,031
+"america''s team";"NPZ NN";2;4;0,031
+"american diplomacy";"JJ NN";2;4;0,031
+"american education";"NP NP";2;4;0,031
+"american fashion";"JJ NN";2;4;0,031
+"american health care";"JJ NN NN";3;4;0,031
+"american history";"JJ NN";2;4;0,031
+"american liquor";"JJ NN";2;4;0,031
+"american schools";"JJ NNS";2;4;0,031
+"and keep america";"CC VV NP";3;4;0,031
+"anti-american dictatorships";"JJ NNS";2;4;0,031
+"any country";"DT NN";2;4;0,031
+"arms sales";"NNS NNS";2;4;0,031
+"bacolod city";"NP NP";2;4;0,031
+"bog roll";"NN NN";2;4;0,031
+"china a-share valuations";"NP NP NNS";3;4;0,031
+"coal mining";"NN NN";2;4;0,031
+"fanny packs";"NN NNS";2;4;0,031
+"foo fighters";"NP NNS";2;4;0,031
+"fort smith";"NP NP";2;4;0,031
+"fruit punch";"NN NN";2;4;0,031
+"gas cans";"NP NNS";2;4;0,031
+"google image search";"NP NN NP";3;4;0,031
+"google search";"NP NP";2;4;0,031
+"hanging traitors";"NN NNS";2;4;0,031
+"him feel";"PP VV";2;4;0,031
+"his farm";"PPZ NN";2;4;0,031
+"his hair";"PPZ NN";2;4;0,031
+"hot dogs";"NP NP";2;4;0,031
+"kansas city";"NP NP";2;4;0,031
+"keiller centre";"NP NP";2;4;0,031
+"king st.";"NP NP";2;4;0,031
+"local tomatoes";"JJ NNS";2;4;0,031
+"m a";"NP DT";2;4;0,031
+"madison square garden";"NP NP NP";3;4;0,031
+"my club";"PPZ NN";2;4;0,031
+"our america";"PPZ NP";2;4;0,031
+"our countries";"PPZ NNS";2;4;0,031
+"our country so";"PPZ NN RB";3;4;0,031
+"our military";"PPZ NP";2;4;0,031
+"our money";"PPZ NP";2;4;0,031
+"our oceans";"PPZ NNS";2;4;0,031
+"our program";"PPZ NN";2;4;0,031
+"people feel";"NNS VVP";2;4;0,031
+"public schools";"JJ NNS";2;4;0,031
+"real madrid";"NP NP";2;4;0,031
+"rhode island";"NP NP";2;4;0,031
+"rooftop koreans";"NN NNS";2;4;0,031
+"running backs";"VVG NNS";2;4;0,031
+"rural ireland";"JJ NP";2;4;0,031
+"santa cruz";"NP NP";2;4;0,031
+"school lunches";"NP VVZ";2;4;0,031
+"south america";"NP NP";2;4;0,031
+"south jersey";"NP NP";2;4;0,031
+"st. louis";"NP NP";2;4;0,031
+"summer school";"NN NN";2;4;0,031
+"the american family";"DT NP NP";3;4;0,031
+"the black stars";"DT NP NP";3;4;0,031
+"the boat";"DT NN";2;4;0,031
+"the browns";"DT NP";2;4;0,031
+"the browns";"DT NPS";2;4;0,031
+"the cardinals";"DT NNS";2;4;0,031
+"the country";"DT NP";2;4;0,031
+"the crib";"DT NN";2;4;0,031
+"the czech republic";"DT NP NP";3;4;0,031
+"the dollar";"DT NN";2;4;0,031
+"the empire state";"DT NP NP";3;4;0,031
+"the environment";"DT NN";2;4;0,031
+"the fbi";"DT NP";2;4;0,031
+"the fed";"DT NP";2;4;0,031
+"the future";"DT NP";2;4;0,031
+"the german economy";"DT JJ NN";3;4;0,031
+"the heavyweights";"DT NNS";2;4;0,031
+"the holidays";"DT NNS";2;4;0,031
+"the hood";"DT NN";2;4;0,031
+"the kennedy center";"DT NP NP";3;4;0,031
+"the kingdom";"DT NP";2;4;0,031
+"the maine woods";"DT NP NNS";3;4;0,031
+"the media";"DT NP";2;4;0,031
+"the military-industrial complex";"DT JJ JJ";3;4;0,031
+"the realm";"DT NN";2;4;0,031
+"the red devils";"DT NP NP";3;4;0,031
+"the red sox";"DT NP NPS";3;4;0,031
+"the region";"DT NN";2;4;0,031
+"the rfs";"DT NP";2;4;0,031
+"the rivalry";"DT NN";2;4;0,031
+"the solar system";"DT NP NP";3;4;0,031
+"the stock market";"DT NN NN";3;4;0,031
+"the suburbs";"DT NNS";2;4;0,031
+"the thunder";"DT NP";2;4;0,031
+"the trump organization";"DT NP NP";3;4;0,031
+"the u";"DT NP";2;4;0,031
+"the u.n.";"DT NP";2;4;0,031
+"their respective countries";"PPZ JJ NNS";3;4;0,031
+"this industry";"DT NN";2;4;0,031
+"toilets dishwashers";"NNS NNS";2;4;0,031
+"trump and america";"NP CC NP";3;4;0,031
+"u.s. manufacturing";"NP NN";2;4;0,031
+"us feel";"PP VV";2;4;0,031
+"us pharma";"NP NP";2;4;0,031
+"uva law";"NP NP";2;4;0,031
+"white america";"NP NP";2;4;0,031
+"white people";"JJ NNS";2;4;0,031
+"your christmas tree";"PPZ NP NN";3;4;0,031
+"your commute";"PPZ NN";2;4;0,031
+"your countries";"PPZ NNS";2;4;0,031
+"your day";"PPZ NN";2;4;0,031
+"your feet feel";"PPZ NNS VVP";3;4;0,031
+"your hair";"PPZ NN";2;4;0,031
+"56th street";"JJ NP";2;3;0,023
+"a good club";"DT JJ NN";3;3;0,023
+"a rambler";"DT NN";2;3;0,023
+"a smile";"DT NN";2;3;0,023
+"agricultural trade";"JJ NN";2;3;0,023
+"air india";"NP NP";2;3;0,023
+"alfa romeo";"NP NP";2;3;0,023
+"america''s cup";"NPZ NP";2;3;0,023
+"america''s team";"NPZ NP";2;3;0,023
+"american aviation";"JJ NN";2;3;0,023
+"american democracy";"JJ NN";2;3;0,023
+"american energy";"NP NP";2;3;0,023
+"american fashion";"NP NP";2;3;0,023
+"american films";"JJ NNS";2;3;0,023
+"american football";"JJ NN";2;3;0,023
+"american football";"NP NP";2;3;0,023
+"american idiot";"NP NN";2;3;0,023
+"american journalism";"JJ NN";2;3;0,023
+"american men''s tennis";"JJ NNSZ NN";3;3;0,023
+"american showers";"NP NP";2;3;0,023
+"american tennis";"NP NP";2;3;0,023
+"any week";"DT NN";2;3;0,023
+"australian rugby";"NP NP";2;3;0,023
+"bathroom selfies";"NN NNS";2;3;0,023
+"beauregard parish";"NP NP";2;3;0,023
+"black america";"JJ NP";2;3;0,023
+"black wall street";"NP NP NP";3;3;0,023
+"board games";"NN NNS";2;3;0,023
+"buckeye lake";"NN NP";2;3;0,023
+"carbon dioxide";"NP NN";2;3;0,023
+"charters towers";"NP NP";2;3;0,023
+"child labor";"NN NN";2;3;0,023
+"children''s entertainment";"NPZ NP";2;3;0,023
+"club rugby";"NN NN";2;3;0,023
+"college basketball";"NN NN";2;3;0,023
+"college football";"NN NN";2;3;0,023
+"college football";"NP NP";2;3;0,023
+"columbus day";"NP NP";2;3;0,023
+"dancehall music";"NN NN";2;3;0,023
+"digital ads";"JJ NNS";2;3;0,023
+"dundee united";"NP NP";2;3;0,023
+"el salvador";"NP NP";2;3;0,023
+"federal buildings";"NP NNS";2;3;0,023
+"free speech";"JJ NN";2;3;0,023
+"free speech";"NP NN";2;3;0,023
+"gaelic football";"JJ NN";2;3;0,023
+"game shows";"NN NNS";2;3;0,023
+"ghana football";"NP NN";2;3;0,023
+"great america";"NP NP";2;3;0,023
+"green bay";"NP NP";2;3;0,023
+"hate speech";"NN NN";2;3;0,023
+"health care";"NP NP";2;3;0,023
+"healthcare in america";"NN IN NP";3;3;0,023
+"hearts of oak";"NNS IN NP";3;3;0,023
+"her feel";"PP VV";2;3;0,023
+"himself look";"PP VV";2;3;0,023
+"his career";"PPZ NN";2;3;0,023
+"his company";"PPZ NN";2;3;0,023
+"hot chicks";"JJ NNS";2;3;0,023
+"immigration policy";"NN NN";2;3;0,023
+"inter milan";"NP NP";2;3;0,023
+"iraqi kurdistan";"JJ NN";2;3;0,023
+"its slogan";"PPZ NN";2;3;0,023
+"japan inc.";"NP NP";2;3;0,023
+"jim crow";"NP NP";2;3;0,023
+"land yachts";"NN NNS";2;3;0,023
+"las vegas";"NNS NP";2;3;0,023
+"late night";"JJ NN";2;3;0,023
+"late night television";"JJ NN NN";3;3;0,023
+"law enforcement";"NP NP";2;3;0,023
+"los angeles";"NP NP";2;3;0,023
+"lynn lake";"NP NP";2;3;0,023
+"machine guns";"NP VVZ";2;3;0,023
+"main street";"NP NP";2;3;0,023
+"maine woods";"NP NNS";2;3;0,023
+"male and female";"JJ CC JJ";3;3;0,023
+"massachusetts fishing spots";"NP NN VVZ";3;3;0,023
+"mechanical mechanisms";"JJ NNS";2;3;0,023
+"methane pollution";"NN NN";2;3;0,023
+"montclair state parking";"NP NP NN";3;3;0,023
+"myrtle beach";"NP NP";2;3;0,023
+"national schools";"JJ NNS";2;3;0,023
+"new england";"NP NP";2;3;0,023
+"nigeria economically";"NP RB";2;3;0,023
+"north bay";"NP NP";2;3;0,023
+"north carolina";"NP NP";2;3;0,023
+"notre dame";"NP NP";2;3;0,023
+"ny sports";"NP NNS";2;3;0,023
+"old town victorville";"NP NP NP";3;3;0,023
+"ole miss";"NP NP";2;3;0,023
+"our cities";"PPZ NNS";2;3;0,023
+"our club";"PPZ NN";2;3;0,023
+"our communities";"PPZ NNS";2;3;0,023
+"our football";"PPZ NN";2;3;0,023
+"our game";"PPZ NN";2;3;0,023
+"our industry";"PPZ NN";2;3;0,023
+"our infrastructure";"PPZ NN";2;3;0,023
+"our lights";"PPZ NP";2;3;0,023
+"our own country";"PPZ JJ NN";3;3;0,023
+"our school";"PPZ NN";2;3;0,023
+"our seaside towns";"PPZ NN NNS";3;3;0,023
+"our town";"PPZ NN";2;3;0,023
+"palm desert";"NP NP";2;3;0,023
+"patriotism within sbs";"NN IN NP";3;3;0,023
+"penn hills";"NP NP";2;3;0,023
+"pennsylvania and america";"NP CC NP";3;3;0,023
+"picking up poop";"VVG RP NN";3;3;0,023
+"political marketing";"NP NP";2;3;0,023
+"princeton canadians";"NP NNS";2;3;0,023
+"punk rock";"NN NP";2;3;0,023
+"rail travel";"NN NN";2;3;0,023
+"reality tv";"NN NN";2;3;0,023
+"religious freedom";"JJ NN";2;3;0,023
+"retro gaming";"NN NN";2;3;0,023
+"rural america";"NP NP";2;3;0,023
+"sa cricket";"NP NN";2;3;0,023
+"saint lucia";"NP NP";2;3;0,023
+"school lunch";"NN NN";2;3;0,023
+"scottish football";"JJ NN";2;3;0,023
+"sex life";"NN NN";2;3;0,023
+"short shorts";"NP NP";2;3;0,023
+"skilled trades";"JJ NNS";2;3;0,023
+"slc dunk";"NP NP";2;3;0,023
+"small businesses";"JJ NNS";2;3;0,023
+"south asia";"NP NP";2;3;0,023
+"south bend";"NP NP";2;3;0,023
+"south trinidad";"JJ NP";2;3;0,023
+"star trek";"NP NP";2;3;0,023
+"star wars";"NP NPS";2;3;0,023
+"student loans";"NN NNS";2;3;0,023
+"talk shows";"NP NP";2;3;0,023
+"technocratic think tanks";"JJ VVP NNS";3;3;0,023
+"tennessee football";"NP NN";2;3;0,023
+"texas football";"NP NN";2;3;0,023
+"texas football";"NP NP";2;3;0,023
+"that brand";"DT NP";2;3;0,023
+"that country";"DT NN";2;3;0,023
+"the america";"DT NP";2;3;0,023
+"the apocalypse";"DT NN";2;3;0,023
+"the area";"DT NN";2;3;0,023
+"the astros";"DT NP";2;3;0,023
+"the bakken";"DT NP";2;3;0,023
+"the blackhawks";"DT NP";2;3;0,023
+"the boks";"DT NP";2;3;0,023
+"the border";"DT NP";2;3;0,023
+"the breezeway";"DT NN";2;3;0,023
+"the brits";"DT NNS";2;3;0,023
+"the bulls";"DT NNS";2;3;0,023
+"the centre";"DT NN";2;3;0,023
+"the chaplain corps";"DT NN NP";3;3;0,023
+"the climate";"DT NN";2;3;0,023
+"the college";"DT NN";2;3;0,023
+"the colonies";"DT NNS";2;3;0,023
+"the confederacy";"DT NN";2;3;0,023
+"the continent";"DT NN";2;3;0,023
+"the defense";"DT NP";2;3;0,023
+"the establishment";"DT NN";2;3;0,023
+"the festival";"DT NN";2;3;0,023
+"the filibuster";"DT NN";2;3;0,023
+"the government";"DT NN";2;3;0,023
+"the great lakes";"DT NP NP";3;3;0,023
+"the high desert";"DT NP NP";3;3;0,023
+"the hood";"DT NP";2;3;0,023
+"the industry";"DT NN";2;3;0,023
+"the ipad";"DT NN";2;3;0,023
+"the iphone";"DT NN";2;3;0,023
+"the liberal party";"DT JJ NN";3;3;0,023
+"the macquarie";"DT NP";2;3;0,023
+"the north";"DT JJ";2;3;0,023
+"the pc";"DT NN";2;3;0,023
+"the pfa";"DT NP";2;3;0,023
+"the pro bowl";"DT NP NP";3;3;0,023
+"the public service";"DT JJ NN";3;3;0,023
+"the raiders";"DT NNS";2;3;0,023
+"the rust belt";"DT NP NP";3;3;0,023
+"the school spirit";"DT NN NN";3;3;0,023
+"the sec";"DT NP";2;3;0,023
+"the seven kingdoms";"DT CD NNS";3;3;0,023
+"the snp";"DT NP";2;3;0,023
+"the super bowl";"DT NP NP";3;3;0,023
+"the supreme court";"DT NP NP";3;3;0,023
+"the swamp";"DT NP";2;3;0,023
+"the teen titans";"DT JJ NNS";3;3;0,023
+"the u.s. navy";"DT NP NP";3;3;0,023
+"the web";"DT NP";2;3;0,023
+"the west";"DT RB";2;3;0,023
+"the whole world";"DT JJ NN";3;3;0,023
+"the wto";"DT NP";2;3;0,023
+"their own country";"PPZ JJ NN";3;3;0,023
+"their school";"PPZ NN";2;3;0,023
+"their society";"PPZ NN";2;3;0,023
+"them feel";"PP VVP";2;3;0,023
+"them truly";"PP RB";2;3;0,023
+"this america";"DT NP";2;3;0,023
+"this comment board";"DT NN NN";3;3;0,023
+"this country really";"DT NN RB";3;3;0,023
+"this defense";"DT NN";2;3;0,023
+"this offense";"DT NN";2;3;0,023
+"this pub";"DT NN";2;3;0,023
+"this region";"DT NN";2;3;0,023
+"those bank accounts";"DT NN VVZ";3;3;0,023
+"toilet paper";"NN NN";2;3;0,023
+"u.s. vogue";"NP NN";2;3;0,023
+"united airlines";"NP NPS";2;3;0,023
+"united states";"NP NPS";2;3;0,023
+"upstate new york";"JJ NP NP";3;3;0,023
+"us manufacturing";"PP VVG";2;3;0,023
+"us-hu relations";"NP NNS";2;3;0,023
+"west ham";"NP NP";2;3;0,023
+"white babies";"NP NNS";2;3;0,023
+"white house";"NP NP";2;3;0,023
+"white nationalism";"NP NN";2;3;0,023
+"ya music";"NP NN";2;3;0,023
+"your ads";"PPZ NNS";2;3;0,023
+"your bank account";"PPZ NN NN";3;3;0,023
+"your bank accounts";"PPZ NN NNS";3;3;0,023
+"your body";"PPZ NN";2;3;0,023
+"your company";"PPZ NP";2;3;0,023
+"your daycare";"PPZ NN";2;3;0,023
+"your face";"PPZ NP";2;3;0,023
+"your knives'' blades";"PPZ NNSZ NNS";3;3;0,023
+"your life";"PPZ NN";2;3;0,023
+"your sex life";"PPZ NN NN";3;3;0,023
+"your yard";"PPZ NN";2;3;0,023
+"40 look";"CD NP";2;2;0,016
+"a hat";"DT NN";2;2;0,016
+"aaron rodgers";"NP NP";2;2;0,016
+"advertising creativity";"NN NN";2;2;0,016
+"african football";"JJ NN";2;2;0,016
+"air travel";"NP NP";2;2;0,016
+"alabama football";"NP NN";2;2;0,016
+"alberta and canada";"NP CC NP";3;2;0,016
+"algoma tubes";"NP VVZ";2;2;0,016
+"all things";"DT NNS";2;2;0,016
+"all-star voting";"JJ NN";2;2;0,016
+"all-year-around blts";"JJ NP";2;2;0,016
+"america''s cities";"NPZ NNS";2;2;0,016
+"america''s debates";"NPZ NNS";2;2;0,016
+"america''s debt";"NPZ NN";2;2;0,016
+"america''s education system";"NPZ NN NN";3;2;0,016
+"america''s internet speed";"NPZ NN NN";3;2;0,016
+"america''s networks";"NPZ NP";2;2;0,016
+"america''s public transportation";"NPZ JJ NN";3;2;0,016
+"america''s roads";"NPZ NNS";2;2;0,016
+"america''s roots";"NPZ NNS";2;2;0,016
+"america''s space program";"NPZ NN NN";3;2;0,016
+"america''s transportation system";"NPZ NN NN";3;2;0,016
+"american arms makers";"JJ NNS NNS";3;2;0,016
+"american banks";"JJ NNS";2;2;0,016
+"american banks";"NP NPS";2;2;0,016
+"american business";"JJ NN";2;2;0,016
+"american business";"NP NP";2;2;0,016
+"american cheese";"JJ NN";2;2;0,016
+"american exceptionalism";"NP NP";2;2;0,016
+"american families";"JJ NNS";2;2;0,016
+"american farming";"JJ NN";2;2;0,016
+"american federalism";"JJ NN";2;2;0,016
+"american financial engineering";"JJ JJ NN";3;2;0,016
+"american health tech";"NP NP NP";3;2;0,016
+"american highways";"JJ NNS";2;2;0,016
+"american horror story";"JJ NN NN";3;2;0,016
+"american infrastructure";"NP NN";2;2;0,016
+"american intelligence";"JJ NN";2;2;0,016
+"american medicine";"JJ NN";2;2;0,016
+"american men";"NP NP";2;2;0,016
+"american movies";"JJ NNS";2;2;0,016
+"american newspapers";"JJ NNS";2;2;0,016
+"american parenting";"NP VVG";2;2;0,016
+"american party games";"JJ NN NNS";3;2;0,016
+"american politics";"JJ NNS";2;2;0,016
+"american restaurants";"JJ NNS";2;2;0,016
+"american shipbuilding";"JJ NN";2;2;0,016
+"american tech";"NP NP";2;2;0,016
+"american television";"JJ NN";2;2;0,016
+"american tennis";"JJ NN";2;2;0,016
+"american truly";"JJ RB";2;2;0,016
+"american weather prediction";"NP NP NN";3;2;0,016
+"american workers";"JJ NNS";2;2;0,016
+"americans feel";"NPS VVP";2;2;0,016
+"ancient empires";"JJ NNS";2;2;0,016
+"angel investing";"NP VVG";2;2;0,016
+"anglo-american relations";"JJ NNS";2;2;0,016
+"apple really";"NP RB";2;2;0,016
+"apple tv";"NP NP";2;2;0,016
+"april 15";"NP CD";2;2;0,016
+"aqua tofana";"JJ NNS";2;2;0,016
+"article 1";"NP CD";2;2;0,016
+"asia tech";"NP NN";2;2;0,016
+"australia''s second row";"NPZ NP NP";3;2;0,016
+"australian industry";"JJ NN";2;2;0,016
+"bank of america";"NP IN NP";3;2;0,016
+"bar exams";"NP NNS";2;2;0,016
+"bar mitzvahs";"NP NNS";2;2;0,016
+"barcelona''s midfield";"NPZ NN";2;2;0,016
+"bath time";"NN NN";2;2;0,016
+"bauchi state";"NP NN";2;2;0,016
+"biotech stocks";"NN NNS";2;2;0,016
+"bitcoin''s privacy";"NPZ NN";2;2;0,016
+"book sales";"NN NNS";2;2;0,016
+"bridge street";"NP NP";2;2;0,016
+"britain look";"NP VV";2;2;0,016
+"britain strong and";"NP JJ CC";3;2;0,016
+"britain truly";"NP RB";2;2;0,016
+"british architecture";"JJ NN";2;2;0,016
+"british industry";"JJ NN";2;2;0,016
+"bullitt county";"NP NP";2;2;0,016
+"calvin klein";"NP NP";2;2;0,016
+"canada''s capital markets";"NPZ NN NNS";3;2;0,016
+"captain america";"NN NP";2;2;0,016
+"car buying";"NP NP";2;2;0,016
+"carbon dioxide";"NN NN";2;2;0,016
+"card games";"NP NPS";2;2;0,016
+"career mode";"NP NP";2;2;0,016
+"cargo shorts";"NN NNS";2;2;0,016
+"castle rock";"NP NP";2;2;0,016
+"chevy chase";"NP NP";2;2;0,016
+"chief wahoo";"NP NN";2;2;0,016
+"children''s books";"NNSZ NNS";2;2;0,016
+"china look";"NP VV";2;2;0,016
+"chris''s smile";"NPZ NN";2;2;0,016
+"christian political engagement";"JJ JJ NN";3;2;0,016
+"civil asset forfeiture";"NP NP NN";3;2;0,016
+"civil service";"JJ NN";2;2;0,016
+"classic jewish food";"JJ JJ NN";3;2;0,016
+"college basketball";"NP NP";2;2;0,016
+"college bowl season";"NN NN NN";3;2;0,016
+"colleyville heritage";"NP NP";2;2;0,016
+"colorado springs";"NP NP";2;2;0,016
+"confirmation hearings";"NN NNS";2;2;0,016
+"constitutional federalism";"JJ NN";2;2;0,016
+"cork gaa";"NP NP";2;2;0,016
+"corporate america";"NP NP";2;2;0,016
+"corporate governance";"JJ NN";2;2;0,016
+"costa rica";"NP NP";2;2;0,016
+"cryptocurrency company";"NN NN";2;2;0,016
+"dank memes";"JJ NNS";2;2;0,016
+"deficit spending";"NN NN";2;2;0,016
+"doctor who";"NP WP";2;2;0,016
+"dry creek";"NP NP";2;2;0,016
+"duck hunting";"NN NN";2;2;0,016
+"earth day";"NP NP";2;2;0,016
+"edo state";"NP NN";2;2;0,016
+"education in america";"NN IN NP";3;2;0,016
+"education politics";"NN NNS";2;2;0,016
+"ekiti state";"NP NP";2;2;0,016
+"elder abuse";"NP NN";2;2;0,016
+"energy infrastructure";"NP NN";2;2;0,016
+"energy production";"NP NP";2;2;0,016
+"enugu state";"NP NP";2;2;0,016
+"enyimba become";"NP VV";2;2;0,016
+"escape rooms";"NN NNS";2;2;0,016
+"european automakers";"JJ NNS";2;2;0,016
+"family policy";"NP NP";2;2;0,016
+"fannie and freddie";"NP CC NP";3;2;0,016
+"fantasy football";"NN NN";2;2;0,016
+"fashion week";"NP NP";2;2;0,016
+"financial predation";"JJ NN";2;2;0,016
+"fly fishing";"VV VVG";2;2;0,016
+"food poisoning";"NN NN";2;2;0,016
+"formula one";"NN PP";2;2;0,016
+"fort greene park";"NP NP NP";3;2;0,016
+"fort worth";"NP NP";2;2;0,016
+"fossil fuel";"JJ NN";2;2;0,016
+"french bread";"JJ NN";2;2;0,016
+"good friday";"NP NP";2;2;0,016
+"granite city";"NP NP";2;2;0,016
+"great dinners";"JJ NNS";2;2;0,016
+"great keppel island";"NP NP NP";3;2;0,016
+"great yarmouth";"NP NP";2;2;0,016
+"greater bilbies";"JJR NNS";2;2;0,016
+"greek life";"NP NP";2;2;0,016
+"guitar rock";"NN NP";2;2;0,016
+"haram policing";"NN VVG";2;2;0,016
+"hedge funds";"JJ NNS";2;2;0,016
+"hell''s kitchen";"NNZ NP";2;2;0,016
+"her career";"PPZ NN";2;2;0,016
+"her country";"PPZ NN";2;2;0,016
+"her government";"PPZ NP";2;2;0,016
+"her husband";"PPZ NN";2;2;0,016
+"high school";"JJ NN";2;2;0,016
+"high street";"NP NP";2;2;0,016
+"higher education";"JJR NP";2;2;0,016
+"hip hop";"NN NN";2;2;0,016
+"his city";"PPZ NN";2;2;0,016
+"his club";"PPZ NN";2;2;0,016
+"his ego";"PPZ NN";2;2;0,016
+"his veto pen";"PPZ NN NN";3;2;0,016
+"hollywood blvd.";"NP NP";2;2;0,016
+"horse racing";"NN VVG";2;2;0,016
+"hump day";"NN NN";2;2;0,016
+"hunter street";"NP NP";2;2;0,016
+"indian country";"NP NP";2;2;0,016
+"inflation if not";"NN IN RB";3;2;0,016
+"inner cities";"NP NPS";2;2;0,016
+"insane conspiracy theories";"JJ NN NNS";3;2;0,016
+"international rugby league";"JJ NN NN";3;2;0,016
+"international trade";"NP NP";2;2;0,016
+"iphone nfc";"NP NP";2;2;0,016
+"iran policy";"NP NP";2;2;0,016
+"isla vista";"NP NP";2;2;0,016
+"it strong and";"PP JJ CC";3;2;0,016
+"its economy";"PPZ NN";2;2;0,016
+"james bond";"NP NP";2;2;0,016
+"japan''s economy";"NPZ NN";2;2;0,016
+"japan''s military";"NPZ NP";2;2;0,016
+"july fourth";"NP JJ";2;2;0,016
+"kaizer chiefs";"NP NNS";2;2;0,016
+"katherine deves";"NP NP";2;2;0,016
+"keeping america";"NP NP";2;2;0,016
+"la quinta";"NP NP";2;2;0,016
+"lake o.";"NP NP";2;2;0,016
+"lake okeechobee";"NP NP";2;2;0,016
+"land yachts";"NP NNS";2;2;0,016
+"lara croft";"NP NP";2;2;0,016
+"legal infrastructure";"NP NN";2;2;0,016
+"liberal democracy";"JJ NN";2;2;0,016
+"little rock";"NP NP";2;2;0,016
+"local football";"JJ NN";2;2;0,016
+"local language";"JJ NN";2;2;0,016
+"m s";"NP NP";2;2;0,016
+"machine guns";"NN NNS";2;2;0,016
+"mad butcher";"NP NP";2;2;0,016
+"made in usa";"NP IN NP";3;2;0,016
+"mali be";"NP VB";2;2;0,016
+"mall goth";"NN NN";2;2;0,016
+"man buns";"NP NNS";2;2;0,016
+"many americans feel";"JJ NPS VVP";3;2;0,016
+"maricopa county";"NP NP";2;2;0,016
+"marvel movies";"NP NNS";2;2;0,016
+"mashed potatoes";"VVN NNS";2;2;0,016
+"mass-produced tomatoes taste";"JJ NNS VVP";3;2;0,016
+"me feel this";"PP VV DT";3;2;0,016
+"melania trump''s hair";"NP NPZ NP";3;2;0,016
+"meme coins";"NN NNS";2;2;0,016
+"meme coins";"NP NP";2;2;0,016
+"merica''s team";"NPZ NN";2;2;0,016
+"merica''s team";"NPZ NP";2;2;0,016
+"mexican food";"NP NP";2;2;0,016
+"milk chocolate";"NN NN";2;2;0,016
+"mini golf";"JJ NP";2;2;0,016
+"miss universe";"NP NN";2;2;0,016
+"mississippi roads";"NP NNS";2;2;0,016
+"monday night raw";"NP NN JJ";3;2;0,016
+"monmouth county";"NP NP";2;2;0,016
+"mother''s day";"NPZ NN";2;2;0,016
+"mount everest";"NP NP";2;2;0,016
+"mount greenwood";"NP NP";2;2;0,016
+"music festivals";"NN NNS";2;2;0,016
+"my ass";"PPZ RB";2;2;0,016
+"my cipher";"PPZ NP";2;2;0,016
+"my company";"PPZ NN";2;2;0,016
+"my diaper";"PPZ NN";2;2;0,016
+"my iphone";"PPZ NN";2;2;0,016
+"national parks";"NP NP";2;2;0,016
+"nebraska football";"NP NN";2;2;0,016
+"new jersey";"JJ NN";2;2;0,016
+"new orleans";"NP NP";2;2;0,016
+"new york state";"NP NP NP";3;2;0,016
+"newcastle united";"NP NP";2;2;0,016
+"niger state";"NP NN";2;2;0,016
+"nigeria work and";"NP NN CC";3;2;0,016
+"northwest chico";"NP NP";2;2;0,016
+"ny sports";"NP NPS";2;2;0,016
+"oak bay";"NP NP";2;2;0,016
+"oakland county";"NP NP";2;2;0,016
+"ohanaeze ndigbo";"NP NP";2;2;0,016
+"oil and gas";"NN CC NN";3;2;0,016
+"oil gas";"NP NP";2;2;0,016
+"old media";"JJ NNS";2;2;0,016
+"ondo state";"NP NN";2;2;0,016
+"os x";"NN NP";2;2;0,016
+"our airline";"PPZ NN";2;2;0,016
+"our bahamas";"PPZ NPS";2;2;0,016
+"our bank accounts";"PPZ NN NNS";3;2;0,016
+"our cars";"PPZ NNS";2;2;0,016
+"our cdn economy";"PPZ NP NN";3;2;0,016
+"our discourse";"PPZ NN";2;2;0,016
+"our environment";"PPZ NP";2;2;0,016
+"our ferries";"PPZ NNS";2;2;0,016
+"our government";"PPZ NN";2;2;0,016
+"our great country";"PPZ JJ NN";3;2;0,016
+"our land";"PPZ NN";2;2;0,016
+"our libraries";"PPZ NNS";2;2;0,016
+"our lights";"PPZ NNS";2;2;0,016
+"our lives";"PPZ NNS";2;2;0,016
+"our money";"PPZ NN";2;2;0,016
+"our neighborhoods look";"PPZ NNS VVP";3;2;0,016
+"our own parties";"PPZ JJ NNS";3;2;0,016
+"our party";"PPZ NN";2;2;0,016
+"our schools";"PPZ NP";2;2;0,016
+"our soil";"PPZ NN";2;2;0,016
+"our sport";"PPZ NN";2;2;0,016
+"our team";"PPZ NN";2;2;0,016
+"our universities";"PPZ NNS";2;2;0,016
+"outer space";"JJ NN";2;2;0,016
+"outer space";"NP NP";2;2;0,016
+"oyo state";"NP NP";2;2;0,016
+"pakistan look";"NP VV";2;2;0,016
+"party labels";"NN NNS";2;2;0,016
+"pb j";"NP NP";2;2;0,016
+"penn state";"NP NP";2;2;0,016
+"pep rallies";"NN NNS";2;2;0,016
+"perth glory";"NP NP";2;2;0,016
+"plymouth albion";"NP NP";2;2;0,016
+"pokemon go";"NP VV";2;2;0,016
+"political compromise";"JJ NN";2;2;0,016
+"port aransas";"NP NP";2;2;0,016
+"positive legislation";"JJ NN";2;2;0,016
+"president trump''s america";"NP NPZ NP";3;2;0,016
+"price stability";"NN NN";2;2;0,016
+"private aviation";"NP NP";2;2;0,016
+"protest art";"NN NP";2;2;0,016
+"public education";"NP NP";2;2;0,016
+"public transport";"JJ NN";2;2;0,016
+"racism and sexism";"NN CC NN";3;2;0,016
+"reading comprehension";"NN NN";2;2;0,016
+"reagan-style tax reform";"JJ NN NN";3;2;0,016
+"real estate";"JJ NN";2;2;0,016
+"real estate investing";"JJ NN VVG";3;2;0,016
+"red deer";"NP NP";2;2;0,016
+"red hats";"JJ NNS";2;2;0,016
+"republican party";"NP NP";2;2;0,016
+"rivers state";"NP NN";2;2;0,016
+"romania strong and";"NP JJ CC";3;2;0,016
+"rugby league";"NP NP";2;2;0,016
+"russia look";"NP VV";2;2;0,016
+"russia''s military";"NPZ JJ";2;2;0,016
+"russian election hack";"JJ NN VV";3;2;0,016
+"saginaw county";"NP NP";2;2;0,016
+"sam darnold";"NP NP";2;2;0,016
+"sanctuary cities";"NN NNS";2;2;0,016
+"saturday night live";"NP NN VVP";3;2;0,016
+"school lunch";"NP NN";2;2;0,016
+"school survival";"NP NN";2;2;0,016
+"second amendment";"NP NP";2;2;0,016
+"sedgwick county";"NP NP";2;2;0,016
+"separation of powers";"NN IN NNS";3;2;0,016
+"serie a";"NP DT";2;2;0,016
+"shelter island";"NP NP";2;2;0,016
+"silicon valley";"NP NP";2;2;0,016
+"singapore football";"NP NN";2;2;0,016
+"small business";"JJ NN";2;2;0,016
+"small phones";"JJ NNS";2;2;0,016
+"south africa";"JJ NP";2;2;0,016
+"south african rugby";"NP NP NP";3;2;0,016
+"south america''s underachiever";"NP NPZ NN";3;2;0,016
+"south australia";"NP NP";2;2;0,016
+"south carolina";"NP NP";2;2;0,016
+"south korea";"NP NP";2;2;0,016
+"southend high street";"NP NP NP";3;2;0,016
+"southern kaduna";"NP NP";2;2;0,016
+"space travel";"NN NN";2;2;0,016
+"speculative execution";"JJ NN";2;2;0,016
+"spokane valley";"NP NP";2;2;0,016
+"spring weekend";"NP NP";2;2;0,016
+"st cloud";"NP NP";2;2;0,016
+"st patty''s day";"NP NPZ NP";3;2;0,016
+"st. albert";"NP NP";2;2;0,016
+"state courts";"NN NNS";2;2;0,016
+"state judicial elections";"NN JJ NNS";3;2;0,016
+"stock picking";"NN VVG";2;2;0,016
+"strawberries taste";"NNS VVP";2;2;0,016
+"sub pop";"NP NP";2;2;0,016
+"super eagles";"NP NP";2;2;0,016
+"super rugby";"NP NP";2;2;0,016
+"sure kotoko becomes";"JJ NP VVZ";3;2;0,016
+"t t";"NN NN";2;2;0,016
+"taco salads";"NP NNS";2;2;0,016
+"talk shows";"NN NNS";2;2;0,016
+"tank tops";"NN NNS";2;2;0,016
+"tax shelters";"NN NNS";2;2;0,016
+"team usa";"NP NP";2;2;0,016
+"telling the truth";"VVG DT NN";3;2;0,016
+"test cricket";"NN NN";2;2;0,016
+"test football";"NN NN";2;2;0,016
+"that nation";"DT NN";2;2;0,016
+"that stop light";"DT NN NN";3;2;0,016
+"the academy";"DT NP";2;2;0,016
+"the agency";"DT NN";2;2;0,016
+"the airline";"DT NN";2;2;0,016
+"the all-star game";"DT JJ NN";3;2;0,016
+"the alola region";"DT NP NN";3;2;0,016
+"the american economy";"DT NP NP";3;2;0,016
+"the american novel";"DT JJ NN";3;2;0,016
+"the american people";"DT NP NP";3;2;0,016
+"the american workforce";"DT JJ NN";3;2;0,016
+"the anti-war movement";"DT JJ NP";3;2;0,016
+"the apprentice";"DT NN";2;2;0,016
+"the army";"DT NP";2;2;0,016
+"the arts";"DT NNS";2;2;0,016
+"the arts";"DT NP";2;2;0,016
+"the asx";"DT NP";2;2;0,016
+"the avengers";"DT NNS";2;2;0,016
+"the baggy green";"DT JJ JJ";3;2;0,016
+"the barrier reef";"DT NP NP";3;2;0,016
+"the beach";"DT NP";2;2;0,016
+"the bears";"DT NPS";2;2;0,016
+"the bixby button";"DT NP NN";3;2;0,016
+"the buddies";"DT NNS";2;2;0,016
+"the building";"DT NN";2;2;0,016
+"the bulldogs";"DT NNS";2;2;0,016
+"the celtics";"DT NNS";2;2;0,016
+"the center";"DT NN";2;2;0,016
+"the chevy camaro";"DT NP NP";3;2;0,016
+"the chip giant";"DT NN NN";3;2;0,016
+"the cinema";"DT NN";2;2;0,016
+"the commission";"DT NP";2;2;0,016
+"the country''s football";"DT NNZ NN";3;2;0,016
+"the county";"DT NN";2;2;0,016
+"the county";"DT NP";2;2;0,016
+"the court";"DT NP";2;2;0,016
+"the courts";"DT NP";2;2;0,016
+"the cowboys";"DT NPS";2;2;0,016
+"the crusade";"DT NN";2;2;0,016
+"the daily show";"DT NP NP";3;2;0,016
+"the darknet";"DT NN";2;2;0,016
+"the deficit";"DT NN";2;2;0,016
+"the democratic party";"DT JJ NN";3;2;0,016
+"the democratic process";"DT JJ NN";3;2;0,016
+"the district";"DT NN";2;2;0,016
+"the down-on-its-luck city";"DT JJ NN";3;2;0,016
+"the earth";"DT NP";2;2;0,016
+"the entire world";"DT JJ NN";3;2;0,016
+"the event";"DT NN";2;2;0,016
+"the fa cup";"DT NN NP";3;2;0,016
+"the first lady";"DT JJ NN";3;2;0,016
+"the fiver";"DT NN";2;2;0,016
+"the forests";"DT NNS";2;2;0,016
+"the fourth";"DT JJ";2;2;0,016
+"the fpoa";"DT NP";2;2;0,016
+"the french economy";"DT JJ NN";3;2;0,016
+"the fringe";"DT NN";2;2;0,016
+"the future";"DT JJ";2;2;0,016
+"the gaa";"DT NP";2;2;0,016
+"the garden";"DT NP";2;2;0,016
+"the giants";"DT NPS";2;2;0,016
+"the gilded age";"DT JJ NP";3;2;0,016
+"the good book";"DT JJ NP";3;2;0,016
+"the guitar";"DT NN";2;2;0,016
+"the gulf";"DT NP";2;2;0,016
+"the hatch act";"DT NP NP";3;2;0,016
+"the hewett";"DT NP";2;2;0,016
+"the humanities";"DT NNS";2;2;0,016
+"the inner city";"DT NP NP";3;2;0,016
+"the institution";"DT NN";2;2;0,016
+"the iran deal";"DT NP NP";3;2;0,016
+"the iron islands";"DT NP NP";3;2;0,016
+"the islamic civilisation";"DT JJ NN";3;2;0,016
+"the jets";"DT NNS";2;2;0,016
+"the jogoo party";"DT NP NN";3;2;0,016
+"the judiciary";"DT NN";2;2;0,016
+"the kings";"DT NP";2;2;0,016
+"the knicks";"DT NP";2;2;0,016
+"the leafs";"DT VVZ";2;2;0,016
+"the left";"DT NP";2;2;0,016
+"the longhorns";"DT NNS";2;2;0,016
+"the mets";"DT NPS";2;2;0,016
+"the miami marlins";"DT NP NP";3;2;0,016
+"the middle class";"DT JJ NN";3;2;0,016
+"the military academies";"DT JJ NNS";3;2;0,016
+"the milky way";"DT JJ NP";3;2;0,016
+"the minivan";"DT NN";2;2;0,016
+"the mitchell name";"DT NP NN";3;2;0,016
+"the mob";"DT NN";2;2;0,016
+"the mobile web";"DT NP NP";3;2;0,016
+"the navy";"DT NN";2;2;0,016
+"the nba";"DT NP";2;2;0,016
+"the ndc";"DT NP";2;2;0,016
+"the neighborhood";"DT NN";2;2;0,016
+"the nexus";"DT NN";2;2;0,016
+"the nhl";"DT NP";2;2;0,016
+"the nhs";"DT NN";2;2;0,016
+"the oilers";"DT NNS";2;2;0,016
+"the packers";"DT NNS";2;2;0,016
+"the patriots";"DT NNS";2;2;0,016
+"the pcs grammatically";"DT NNS RB";3;2;0,016
+"the pen";"DT NP";2;2;0,016
+"the peso";"DT NN";2;2;0,016
+"the pier";"DT NN";2;2;0,016
+"the platform";"DT NN";2;2;0,016
+"the plaza";"DT NP";2;2;0,016
+"the pn";"DT NP";2;2;0,016
+"the pool";"DT NN";2;2;0,016
+"the pope";"DT NP";2;2;0,016
+"the predator";"DT NN";2;2;0,016
+"the president''s reputation";"DT NNZ NN";3;2;0,016
+"the press";"DT NN";2;2;0,016
+"the rac";"DT NP";2;2;0,016
+"the rangers";"DT NNS";2;2;0,016
+"the red lion";"DT NP NP";3;2;0,016
+"the reds";"DT NNS";2;2;0,016
+"the reflation trade";"DT NN NN";3;2;0,016
+"the republic";"DT NN";2;2;0,016
+"the restaurant";"DT NN";2;2;0,016
+"the rockets";"DT NNS";2;2;0,016
+"the rupee";"DT NN";2;2;0,016
+"the rural northeast";"DT JJ NN";3;2;0,016
+"the salt lake";"DT NP NP";3;2;0,016
+"the scene";"DT NN";2;2;0,016
+"the secret service";"DT JJ NP";3;2;0,016
+"the series";"DT NN";2;2;0,016
+"the shed";"DT VVN";2;2;0,016
+"the shire";"DT NP";2;2;0,016
+"the special relationship";"DT JJ NN";3;2;0,016
+"the sports";"DT NNS";2;2;0,016
+"the start menu";"DT NP NN";3;2;0,016
+"the state";"DT NP";2;2;0,016
+"the stock market";"DT NP NP";3;2;0,016
+"the stone age";"DT NP NP";3;2;0,016
+"the su";"DT NP";2;2;0,016
+"the taj mahal";"DT NP NP";3;2;0,016
+"the taliban";"DT NP";2;2;0,016
+"the terminator series";"DT NN NN";3;2;0,016
+"the toffees";"DT NNS";2;2;0,016
+"the trumps";"DT NPS";2;2;0,016
+"the truth";"DT NN";2;2;0,016
+"the ukraine";"DT NP";2;2;0,016
+"the ultimate fighter";"DT NP NN";3;2;0,016
+"the unconformity";"DT NN";2;2;0,016
+"the underworld";"DT NN";2;2;0,016
+"the ussr";"DT NN";2;2;0,016
+"the ussr";"DT NP";2;2;0,016
+"the v8";"DT NP";2;2;0,016
+"the vikings";"DT NNS";2;2;0,016
+"the village";"DT NN";2;2;0,016
+"the walking dead";"DT VVG NP";3;2;0,016
+"the whole planet";"DT JJ NN";3;2;0,016
+"the winter meetings";"DT NN NNS";3;2;0,016
+"the working class";"DT VVG NN";3;2;0,016
+"the workplace";"DT NN";2;2;0,016
+"the wsl";"DT NP";2;2;0,016
+"the wwe";"DT NP";2;2;0,016
+"their countries";"PPZ NP";2;2;0,016
+"their offense";"PPZ NN";2;2;0,016
+"their own countries";"PPZ JJ NNS";3;2;0,016
+"their respective nations";"PPZ JJ NNS";3;2;0,016
+"their team";"PPZ NN";2;2;0,016
+"these towns";"DT NNS";2;2;0,016
+"this bank";"DT NN";2;2;0,016
+"this bike";"DT NN";2;2;0,016
+"this city";"DT NP";2;2;0,016
+"this country feel";"DT NN VVP";3;2;0,016
+"this department";"DT NN";2;2;0,016
+"this economy";"DT NN";2;2;0,016
+"this factory";"DT NN";2;2;0,016
+"this football team";"DT NN NN";3;2;0,016
+"this party";"DT NN";2;2;0,016
+"this scene";"DT NN";2;2;0,016
+"this school";"DT NN";2;2;0,016
+"ticker tape parades";"NN NP VVZ";3;2;0,016
+"time magazine";"NP NP";2;2;0,016
+"tiny tits";"JJ NNS";2;2;0,016
+"tomatoes taste";"NNS VV";2;2;0,016
+"tories and britain";"NP CC NP";3;2;0,016
+"traveling with family";"VVG IN NN";3;2;0,016
+"trump feel";"NP VVP";2;2;0,016
+"trump look";"NP NP";2;2;0,016
+"trump taj mahal";"NP NP NP";3;2;0,016
+"trump''s birthday";"NPZ NN";2;2;0,016
+"trump''s smartphone";"NPZ NN";2;2;0,016
+"turkey and russia";"NP CC NP";3;2;0,016
+"turkish-american relations";"NP NPS";2;2;0,016
+"tv news";"NP NP";2;2;0,016
+"u.s. infrastructure";"NP NN";2;2;0,016
+"u.s. liquor";"NP NN";2;2;0,016
+"uk equities";"NP NPS";2;2;0,016
+"united kingdom";"NP NP";2;2;0,016
+"us foreign policy";"PP JJ NN";3;2;0,016
+"us steel";"NP NN";2;2;0,016
+"usc football";"NN NN";2;2;0,016
+"using queues";"VVG NNS";2;2;0,016
+"vermont free speech";"NP JJ NN";3;2;0,016
+"view image button";"NP NN NN";3;2;0,016
+"voter suppression";"NN NN";2;2;0,016
+"waffle house";"NP NP";2;2;0,016
+"washington d.c.";"NP NP";2;2;0,016
+"west clare";"NP NP";2;2;0,016
+"west indies cricket";"NP NP NN";3;2;0,016
+"west lumberton";"NP NP";2;2;0,016
+"west texas";"NP NP";2;2;0,016
+"western civilization";"NP NN";2;2;0,016
+"western society";"JJ NN";2;2;0,016
+"white americans";"JJ NPS";2;2;0,016
+"white privilege";"NP NN";2;2;0,016
+"wide glides";"NP NNS";2;2;0,016
+"wisconsin''s defensive rebounding";"NPZ JJ VVG";3;2;0,016
+"women''s boxing";"NNSZ VVG";2;2;0,016
+"workers tavern";"NP NN";2;2;0,016
+"x fc";"NP NP";2;2;0,016
+"yard sales";"NP NP";2;2;0,016
+"your basement";"PPZ NN";2;2;0,016
+"your body";"PPZ NP";2;2;0,016
+"your body feel";"PPZ NN VVP";3;2;0,016
+"your bracket";"PPZ NN";2;2;0,016
+"your business";"PPZ NN";2;2;0,016
+"your dashboard";"PPZ NN";2;2;0,016
+"your dress";"PPZ NP";2;2;0,016
+"your garage";"PPZ NN";2;2;0,016
+"your halloween costume";"PPZ NP NN";3;2;0,016
+"your home";"PPZ NN";2;2;0,016
+"your investments";"PPZ NNS";2;2;0,016
+"your kitchen look";"PPZ NN VV";3;2;0,016
+"your life";"PPZ NP";2;2;0,016
+"your love";"PPZ NP";2;2;0,016
+"your memos";"PPZ NNS";2;2;0,016
+"your nations";"PPZ NNS";2;2;0,016
+"your password";"PPZ NN";2;2;0,016
+"your portfolio";"PPZ NP";2;2;0,016
+"your relationship";"PPZ NN";2;2;0,016
+"your school";"PPZ NN";2;2;0,016
+"your team";"PPZ NP";2;2;0,016
+"your tree";"PPZ NN";2;2;0,016
+"your truck";"PPZ NP";2;2;0,016
+"your wallet";"PPZ NN";2;2;0,016
+"zimbabwe cricket";"NP NN";2;2;0,016
+"#midrange jumpers";"NN NNS";2;1;0,008
+"16gb iphones";"JJ NNS";2;1;0,008
+"1980s-style trickle-down economics";"JJ NN NNS";3;1;0,008
+"2018 phone sales";"CD NN NNS";3;1;0,008
+"205 live";"CD JJ";2;1;0,008
+"205 live feel";"CD JJ NN";3;1;0,008
+"23 years old";"CD NNS NP";3;1;0,008
+"2ch music upmixing";"JJ NN VVG";3;1;0,008
+"3 a.m.";"CD NN";2;1;0,008
+"50-over cricket";"JJ NN";2;1;0,008
+"56th st.";"JJ NP";2;1;0,008
+"5th grade";"JJ NN";2;1;0,008
+"9 america";"CD NP";2;1;0,008
+"a 10-minute lap";"DT JJ NN";3;1;0,008
+"a clueless country";"DT JJ NN";3;1;0,008
+"a country";"DT NP";2;1;0,008
+"a film this";"DT NN DT";3;1;0,008
+"a free america";"DT JJ NP";3;1;0,008
+"a great city";"DT JJ NN";3;1;0,008
+"a great club";"DT JJ NN";3;1;0,008
+"a land";"DT NN";2;1;0,008
+"a leader";"DT NN";2;1;0,008
+"a life";"DT NP";2;1;0,008
+"a marriage";"DT NN";2;1;0,008
+"a merica salad";"DT NP NN";3;1;0,008
+"a mockery";"DT NN";2;1;0,008
+"a muslim nation";"DT JJ NN";3;1;0,008
+"a nation";"DT NP";2;1;0,008
+"a place";"DT NN";2;1;0,008
+"a ruined nation";"DT VVN NN";3;1;0,008
+"a stagnant britain";"DT JJ NP";3;1;0,008
+"a team";"DT NN";2;1;0,008
+"a threatened homeland";"DT VVN NN";3;1;0,008
+"a town centre";"DT NN NN";3;1;0,008
+"a traditional giant";"DT JJ NN";3;1;0,008
+"a weak yen";"DT JJ NN";3;1;0,008
+"aaron carter";"NP NP";2;1;0,008
+"aaron gordon";"NP NP";2;1;0,008
+"abe erb";"NP NP";2;1;0,008
+"accra great olympics";"NP NP NPS";3;1;0,008
+"acoustic singer-songwriter dudes";"JJ NN NNS";3;1;0,008
+"adamawa state";"NP NP";2;1;0,008
+"adolf hitler";"NP NP";2;1;0,008
+"adventure time";"NN NP";2;1;0,008
+"advertorial television";"JJ NN";2;1;0,008
+"afghanistan or islam";"NP CC NP";3;1;0,008
+"african coffee";"NP NP";2;1;0,008
+"african''s economy";"NPZ NN";2;1;0,008
+"afternoon naps";"NN NNS";2;1;0,008
+"agricultural trade";"NP NP";2;1;0,008
+"akron america";"NP NP";2;1;0,008
+"al brown";"NP NP";2;1;0,008
+"al qaeda";"NP NP";2;1;0,008
+"alabama and america";"NP CC NP";3;1;0,008
+"alameda county gop";"NP NP NP";3;1;0,008
+"alaska and america";"NP CC NP";3;1;0,008
+"alberta''s energy sector";"NPZ NN NN";3;1;0,008
+"alberta''s oil industry";"NPZ NP NP";3;1;0,008
+"alex trebek''s face";"NP NPZ NP";3;1;0,008
+"alexis creek";"NP NP";2;1;0,008
+"all america";"DT NP";2;1;0,008
+"all american cities";"DT NP NPS";3;1;0,008
+"all americans'' teeth";"DT NPSZ NNS";3;1;0,008
+"all americas";"NP NPS";2;1;0,008
+"all communities";"DT NNS";2;1;0,008
+"all countries";"DT NNS";2;1;0,008
+"all nations";"DT NP";2;1;0,008
+"all of american";"RB IN JJ";3;1;0,008
+"all of humankind";"RB IN NN";3;1;0,008
+"all saints day";"DT NNS NP";3;1;0,008
+"all schools";"DT NNS";2;1;0,008
+"all the country";"PDT DT NN";3;1;0,008
+"all-star game";"JJ NP";2;1;0,008
+"all-star weekend";"JJ NN";2;1;0,008
+"alpha centauri";"NP NP";2;1;0,008
+"alternate future america";"JJ JJ NP";3;1;0,008
+"aluminum castings look";"NN NNS VVP";3;1;0,008
+"alzheimer''s research";"NPZ NN";2;1;0,008
+"amazon stock";"NP NP";2;1;0,008
+"americ a";"NP DT";2;1;0,008
+"america''s 5g";"NPZ NP";2;1;0,008
+"america''s anti-abortion laws";"NPZ JJ NNS";3;1;0,008
+"america''s appliances";"NPZ NNS";2;1;0,008
+"america''s auto industry";"NPZ NN NN";3;1;0,008
+"america''s auto industry";"NPZ NP NP";3;1;0,008
+"america''s banks";"NPZ NNS";2;1;0,008
+"america''s beaches";"NPZ NNS";2;1;0,008
+"america''s bread";"NPZ NP";2;1;0,008
+"america''s breakfast tables";"NPZ NN NNS";3;1;0,008
+"america''s brewing industry";"NPZ NN NN";3;1;0,008
+"america''s bridges";"NPZ NNS";2;1;0,008
+"america''s chip industry";"NPZ NP NP";3;1;0,008
+"america''s coal sector";"NPZ NN NN";3;1;0,008
+"america''s coin";"NPZ NN";2;1;0,008
+"america''s cookies";"NPZ NNS";2;1;0,008
+"america''s corporations";"NPZ NNS";2;1;0,008
+"america''s cyber defenses";"NPZ NN NNS";3;1;0,008
+"america''s cybersecurity";"NPZ NN";2;1;0,008
+"america''s debt";"NPZ NP";2;1;0,008
+"america''s debt burden";"NPZ NN NN";3;1;0,008
+"america''s deficits";"NPZ NNS";2;1;0,008
+"america''s democracy";"NPZ NN";2;1;0,008
+"america''s elections";"NPZ NNS";2;1;0,008
+"america''s electricity supply";"NPZ NP NP";3;1;0,008
+"america''s elite";"NPZ NP";2;1;0,008
+"america''s elite institutions";"NPZ JJ NNS";3;1;0,008
+"america''s energy";"NPZ NN";2;1;0,008
+"america''s energy economy";"NPZ NN NN";3;1;0,008
+"america''s energy infrastructure";"NPZ NN NN";3;1;0,008
+"america''s energy policy";"NPZ NN NN";3;1;0,008
+"america''s factories";"NPZ NNS";2;1;0,008
+"america''s favorite condiment";"NPZ JJ NN";3;1;0,008
+"america''s federal buildings";"NPZ JJ NNS";3;1;0,008
+"america''s free press";"NPZ NP NP";3;1;0,008
+"america''s gourds";"NPZ NNS";2;1;0,008
+"america''s grammar";"NPZ NN";2;1;0,008
+"america''s growth rate";"NPZ NN NN";3;1;0,008
+"america''s hate";"NPZ NN";2;1;0,008
+"america''s health care";"NPZ NP NP";3;1;0,008
+"america''s health insurance";"NPZ NN NN";3;1;0,008
+"america''s health-care system";"NPZ JJ NN";3;1;0,008
+"america''s healthcare";"NPZ NN";2;1;0,008
+"america''s highways";"NPZ NNS";2;1;0,008
+"america''s hotels";"NPZ NP";2;1;0,008
+"america''s immigration system";"NPZ NN NP";3;1;0,008
+"america''s interest limitation";"NPZ NN NN";3;1;0,008
+"america''s iran policy";"NPZ NP NN";3;1;0,008
+"america''s kids";"NPZ NNS";2;1;0,008
+"america''s manufacturing";"NPZ NN";2;1;0,008
+"america''s manufacturing sector";"NPZ NN NN";3;1;0,008
+"america''s maritime capacity";"NPZ JJ NN";3;1;0,008
+"america''s markets";"NPZ NNS";2;1;0,008
+"america''s middle cass";"NPZ JJ NN";3;1;0,008
+"america''s money";"NPZ NN";2;1;0,008
+"america''s national security";"NPZ JJ NN";3;1;0,008
+"america''s nukes";"NPZ NNS";2;1;0,008
+"america''s patent system";"NPZ NN NN";3;1;0,008
+"america''s penis";"NPZ NN";2;1;0,008
+"america''s public sector";"NPZ JJ NN";3;1;0,008
+"america''s ruling class";"NPZ NN NN";3;1;0,008
+"america''s schools";"NPZ NNS";2;1;0,008
+"america''s schools";"NPZ NP";2;1;0,008
+"america''s shipbuilding";"NPZ NP";2;1;0,008
+"america''s shipbuilding industry";"NPZ NN NN";3;1;0,008
+"america''s shipyards";"NPZ NNS";2;1;0,008
+"america''s soul";"NPZ NN";2;1;0,008
+"america''s space industry";"NPZ NN NN";3;1;0,008
+"america''s steel industry";"NPZ NN NN";3;1;0,008
+"america''s toilets";"NPZ NNS";2;1;0,008
+"america''s trade deals";"NPZ NN NNS";3;1;0,008
+"america''s transportation";"NPZ NN";2;1;0,008
+"america''s unis";"NPZ NNS";2;1;0,008
+"america''s wallets";"NPZ NNS";2;1;0,008
+"america''s water highways";"NPZ NN NNS";3;1;0,008
+"america''s weather";"NPZ NN";2;1;0,008
+"america''s winter athletes";"NPZ NN NNS";3;1;0,008
+"america''s wireless networks";"NPZ NN NNS";3;1;0,008
+"america-hungary relation";"JJ NN";2;1;0,008
+"american adventure";"JJ NN";2;1;0,008
+"american ag";"NP NP";2;1;0,008
+"american ag research";"NP NP NN";3;1;0,008
+"american ai";"NP VVZ";2;1;0,008
+"american air travel";"NP NP NP";3;1;0,008
+"american airlines";"NP NPS";2;1;0,008
+"american airports";"JJ NNS";2;1;0,008
+"american apprenticeship";"JJ NN";2;1;0,008
+"american as";"NP IN";2;1;0,008
+"american auto manufacturing";"JJ NN NN";3;1;0,008
+"american balance sheets";"JJ NN NNS";3;1;0,008
+"american ballet theatre";"NP NP NP";3;1;0,008
+"american baseball";"JJ NN";2;1;0,008
+"american baseball";"NP NP";2;1;0,008
+"american beer";"JJ NN";2;1;0,008
+"american boats";"JJ NNS";2;1;0,008
+"american boats";"NP VVZ";2;1;0,008
+"american bread";"JJ NN";2;1;0,008
+"american broadband";"NP NP";2;1;0,008
+"american broadcasting company";"NP NP NP";3;1;0,008
+"american capitalism";"JJ NN";2;1;0,008
+"american car production";"JJ NN NN";3;1;0,008
+"american chess";"JJ NN";2;1;0,008
+"american childhood";"JJ NN";2;1;0,008
+"american chipmaking";"JJ NN";2;1;0,008
+"american cinematic heroes";"JJ JJ NNS";3;1;0,008
+"american cities";"JJ NNS";2;1;0,008
+"american cities smell";"NP NPS NN";3;1;0,008
+"american coal";"JJ NN";2;1;0,008
+"american cocktails";"JJ NNS";2;1;0,008
+"american coffee";"JJ NN";2;1;0,008
+"american coke";"NP NP";2;1;0,008
+"american comedy";"JJ NN";2;1;0,008
+"american comics";"JJ NNS";2;1;0,008
+"american communities";"JJ NNS";2;1;0,008
+"american competitiveness";"JJ NN";2;1;0,008
+"american computer manufacturing";"JJ NN NN";3;1;0,008
+"american corporations";"JJ NNS";2;1;0,008
+"american corporations";"NP NP";2;1;0,008
+"american culture";"NP NP";2;1;0,008
+"american cyber diplomacy";"JJ NN NN";3;1;0,008
+"american cybersecurity";"JJ NN";2;1;0,008
+"american dairy farms";"JJ NN NNS";3;1;0,008
+"american dairy farms";"JJ NN VVZ";3;1;0,008
+"american democracy";"NP NP";2;1;0,008
+"american dream";"JJ NN";2;1;0,008
+"american economy";"JJ NN";2;1;0,008
+"american education reform";"NP NP NP";3;1;0,008
+"american ejaculation";"JJ NN";2;1;0,008
+"american englash";"NP NP";2;1;0,008
+"american factories";"JJ NNS";2;1;0,008
+"american factory";"JJ NN";2;1;0,008
+"american families";"NP NNS";2;1;0,008
+"american farmers";"NP NP";2;1;0,008
+"american films";"NP NPS";2;1;0,008
+"american finance";"JJ NN";2;1;0,008
+"american fisheries";"JJ NNS";2;1;0,008
+"american food";"NP NP";2;1;0,008
+"american gangsters";"JJ NNS";2;1;0,008
+"american golfing";"JJ VVG";2;1;0,008
+"american government";"JJ NN";2;1;0,008
+"american growth";"JJ NN";2;1;0,008
+"american growth";"NP NP";2;1;0,008
+"american health policy";"JJ NN NN";3;1;0,008
+"american health technology";"NP NP NP";3;1;0,008
+"american high-tech industries";"JJ JJ NNS";3;1;0,008
+"american higher education";"NP JJR NP";3;1;0,008
+"american hockey";"NP NP";2;1;0,008
+"american humanitarianism";"NP NN";2;1;0,008
+"american imperialism";"JJ NN";2;1;0,008
+"american influence";"JJ NN";2;1;0,008
+"american innovation";"NP NP";2;1;0,008
+"american intellectual property";"NP NP NP";3;1;0,008
+"american intelligence";"NP NP";2;1;0,008
+"american inventions";"JJ NNS";2;1;0,008
+"american labor unions";"NP NP NNS";3;1;0,008
+"american land yachts";"NP NP VVZ";3;1;0,008
+"american law";"JJ NN";2;1;0,008
+"american legal citation";"JJ JJ NN";3;1;0,008
+"american literature";"JJ NN";2;1;0,008
+"american luxury";"JJ NN";2;1;0,008
+"american luxury sedans";"JJ NN NNS";3;1;0,008
+"american market";"NP NP";2;1;0,008
+"american markets";"JJ NNS";2;1;0,008
+"american markets";"NP NPS";2;1;0,008
+"american meat";"NP NP";2;1;0,008
+"american media";"NP NP";2;1;0,008
+"american medicine";"NP NP";2;1;0,008
+"american men";"JJ NNS";2;1;0,008
+"american mideast diplomacy";"JJ JJ NN";3;1;0,008
+"american nationalism";"JJ NN";2;1;0,008
+"american nuclear";"JJ JJ";2;1;0,008
+"american oil";"NP NP";2;1;0,008
+"american patents";"JJ NNS";2;1;0,008
+"american pitching";"JJ VVG";2;1;0,008
+"american plywood";"JJ NN";2;1;0,008
+"american poetry";"JJ NN";2;1;0,008
+"american political comedy";"JJ JJ NN";3;1;0,008
+"american political debates";"JJ JJ NNS";3;1;0,008
+"american politics";"NP NP";2;1;0,008
+"american politics";"NP NPS";2;1;0,008
+"american pollution";"JJ NN";2;1;0,008
+"american public schools";"JJ JJ NNS";3;1;0,008
+"american recycling";"NP NP";2;1;0,008
+"american routes";"JJ NNS";2;1;0,008
+"american science";"NP NP";2;1;0,008
+"american seafood";"JJ NN";2;1;0,008
+"american self-control";"JJ NN";2;1;0,008
+"american ship-building";"JJ JJ";2;1;0,008
+"american shipyards";"NP NNS";2;1;0,008
+"american showerheads";"NP NPS";2;1;0,008
+"american skies";"JJ NNS";2;1;0,008
+"american so";"JJ RB";2;1;0,008
+"american socialists";"JJ NNS";2;1;0,008
+"american soda";"JJ NN";2;1;0,008
+"american software";"NP NP";2;1;0,008
+"american solar panels";"JJ JJ NNS";3;1;0,008
+"american space";"NP NP";2;1;0,008
+"american sprinting";"JJ VVG";2;1;0,008
+"american steak";"JJ NN";2;1;0,008
+"american street theatre";"JJ NN NN";3;1;0,008
+"american strong and";"JJ JJ CC";3;1;0,008
+"american supercars";"JJ NNS";2;1;0,008
+"american taxes";"JJ NNS";2;1;0,008
+"american technology manufacturing";"JJ NN NN";3;1;0,008
+"american trade deals";"NP NP NPS";3;1;0,008
+"american travel";"JJ NN";2;1;0,008
+"american trucking";"NP NP";2;1;0,008
+"american universities";"NP NP";2;1;0,008
+"american uranium";"JJ NN";2;1;0,008
+"american uranium";"NP NP";2;1;0,008
+"american vogue";"JJ NN";2;1;0,008
+"american wages";"NP NP";2;1;0,008
+"american weapons";"NP NNS";2;1;0,008
+"american weapons manufacturers";"JJ NNS NNS";3;1;0,008
+"american weather";"JJ NN";2;1;0,008
+"american wheat";"NP NP";2;1;0,008
+"american wine";"JJ NN";2;1;0,008
+"american wine";"NP NP";2;1;0,008
+"american wines";"NP NP";2;1;0,008
+"american women";"JJ NNS";2;1;0,008
+"american-azerbaijani ties";"NP NNS";2;1;0,008
+"american-chinese trade relations";"NP NP NPS";3;1;0,008
+"americans'' teeth";"NPSZ NNS";2;1;0,008
+"americaâs pastime";"NP NN";2;1;0,008
+"amerika''s absentee landlords";"NPZ NN NNS";3;1;0,008
+"amiga 1000 phoenix";"NP CD NP";3;1;0,008
+"ammonia storage";"NN NN";2;1;0,008
+"amzn stock";"NP NP";2;1;0,008
+"an american";"DT JJ";2;1;0,008
+"an american brand";"DT JJ NN";3;1;0,008
+"an eclipse";"DT NN";2;1;0,008
+"an omelette";"DT NN";2;1;0,008
+"anambra state";"NP NN";2;1;0,008
+"anc''s secretary-general office";"NPZ NP NP";3;1;0,008
+"ancient egypt";"JJ NP";2;1;0,008
+"android flagship phones";"JJ NN NNS";3;1;0,008
+"anne arundel county";"NP NP NP";3;1;0,008
+"anti-china rhetoric";"NN NN";2;1;0,008
+"antitrust law";"JJ NN";2;1;0,008
+"any country really";"DT NN RB";3;1;0,008
+"any of us";"DT IN PP";3;1;0,008
+"any place";"DT NN";2;1;0,008
+"anybody''s country";"NNZ NN";2;1;0,008
+"anyone or anything";"NN CC NN";3;1;0,008
+"anything you want";"NN PP VVP";3;1;0,008
+"aotearoa nz";"NP NP";2;1;0,008
+"ape escape";"NP VV";2;1;0,008
+"apple products";"NP NNS";2;1;0,008
+"apple''s dividends";"NPZ NNS";2;1;0,008
+"apple''s ipod";"NPZ NN";2;1;0,008
+"apprentice ratings";"NN NNS";2;1;0,008
+"april 15th";"NP JJ";2;1;0,008
+"april fools'' day";"NP NNSZ NP";3;1;0,008
+"aransas county";"NP NP";2;1;0,008
+"arizona 1";"NP CD";2;1;0,008
+"arizona and america";"NP CC NP";3;1;0,008
+"arizona state";"NP NP";2;1;0,008
+"arizona state football";"NP NP NN";3;1;0,008
+"arizona''s confectionery treats";"NPZ NN VVZ";3;1;0,008
+"arkham asylum";"NP NN";2;1;0,008
+"army baseball";"NP NP";2;1;0,008
+"army football";"NP NP";2;1;0,008
+"arrested development";"VVN NP";2;1;0,008
+"art criticism";"NP NP";2;1;0,008
+"article i";"NN PP";2;1;0,008
+"article one";"NP CD";2;1;0,008
+"article one";"NP NP";2;1;0,008
+"artillery one";"NN PP";2;1;0,008
+"arts tourism";"NNS NN";2;1;0,008
+"as roma";"IN NP";2;1;0,008
+"asia''s outlook";"NPZ NN";2;1;0,008
+"asian cocoa";"JJ NN";2;1;0,008
+"assassin''s creed";"NNZ NP";2;1;0,008
+"asset allocation";"NN NN";2;1;0,008
+"asset backed tokenisation";"NP VVD NP";3;1;0,008
+"asset forfeiture";"NP NN";2;1;0,008
+"aston villa";"NP NP";2;1;0,008
+"athens goth";"NP NP";2;1;0,008
+"athens-clarke county";"NP NP";2;1;0,008
+"atlantic county";"NP NP";2;1;0,008
+"attending football games";"VVG NN NNS";3;1;0,008
+"aussie open";"NN VV";2;1;0,008
+"aussie rugby";"NN NN";2;1;0,008
+"australia and america";"NP CC NP";3;1;0,008
+"australia and cairns";"NP CC NP";3;1;0,008
+"australia cricket team";"NP NP NP";3;1;0,008
+"australia day";"NP NP";2;1;0,008
+"australia robotically";"NP RB";2;1;0,008
+"australian boxing";"JJ NN";2;1;0,008
+"australian cricket";"NP NP";2;1;0,008
+"australian farmers";"JJ NNS";2;1;0,008
+"australian music";"NP NP";2;1;0,008
+"australian sport";"NP NP";2;1;0,008
+"auto sales";"NN NNS";2;1;0,008
+"auto shows";"NN NNS";2;1;0,008
+"auto shows";"NP NP";2;1;0,008
+"avian flu";"JJ NN";2;1;0,008
+"awards shows";"NNS VVZ";2;1;0,008
+"axl''s singing";"NPZ VVG";2;1;0,008
+"ayawaso west";"NP NP";2;1;0,008
+"bafana bafana";"NP NP";2;1;0,008
+"baker mayfield";"NP NP";2;1;0,008
+"ball park";"NP NP";2;1;0,008
+"ballot statements";"NN NNS";2;1;0,008
+"bank robberies";"NN NNS";2;1;0,008
+"bank stocks";"NN NNS";2;1;0,008
+"banking jobs";"NN NNS";2;1;0,008
+"banking overdraft fees";"NP NN NNS";3;1;0,008
+"bar exams";"NN NNS";2;1;0,008
+"barber shops";"NN NNS";2;1;0,008
+"barne barton";"NP NP";2;1;0,008
+"barton coliseum";"NN NN";2;1;0,008
+"basketball in australia";"NN IN NP";3;1;0,008
+"basketball sneakers";"NN NN";2;1;0,008
+"bathroom appliances";"NN NNS";2;1;0,008
+"battery life";"NN NN";2;1;0,008
+"battle creek";"NP NP";2;1;0,008
+"battle groups";"NN NNS";2;1;0,008
+"battle rap";"NP NN";2;1;0,008
+"bauchi state";"NP NP";2;1;0,008
+"bayside mlk";"NP NP";2;1;0,008
+"becky lynch";"NP NP";2;1;0,008
+"bedford falls";"NP VVZ";2;1;0,008
+"beef and pork";"NN CC NN";3;1;0,008
+"beer camp";"NN NN";2;1;0,008
+"beer pong";"NP NP";2;1;0,008
+"beer taste";"NN NN";2;1;0,008
+"being a luddite";"VBG DT JJ";3;1;0,008
+"being trump";"VBG NP";2;1;0,008
+"bell stands";"NN NNS";2;1;0,008
+"bengal pace-bowling";"NN NN";2;1;0,008
+"benji marshall";"NP NP";2;1;0,008
+"benue state";"NP NP";2;1;0,008
+"berkshire hathaway";"NP NP";2;1;0,008
+"best buy";"RBS VVP";2;1;0,008
+"beth''s boob ''s";"NPZ NN VBZ";3;1;0,008
+"bethesda rpgs";"NP NP";2;1;0,008
+"bible-believing christianity";"NP NN";2;1;0,008
+"big blue madness";"NP NP NN";3;1;0,008
+"big pharma";"NP NP";2;1;0,008
+"bilateral relations";"JJ NP";2;1;0,008
+"biodegradable straws";"JJ NNS";2;1;0,008
+"biotech etfs";"NP NP";2;1;0,008
+"birthday parties";"NN NNS";2;1;0,008
+"black helicopters";"NP NNS";2;1;0,008
+"black lung";"JJ NN";2;1;0,008
+"black lung";"NP NP";2;1;0,008
+"black people";"JJ NNS";2;1;0,008
+"black stars";"NP NP";2;1;0,008
+"black-jewish relations";"NP NPS";2;1;0,008
+"blackburn rovers";"NP NNS";2;1;0,008
+"blatantly disrespectful music";"RB JJ NN";3;1;0,008
+"bledisloe cup";"NP NP";2;1;0,008
+"bloody hills";"JJ NP";2;1;0,008
+"blue apron";"NP VV";2;1;0,008
+"blue states";"NP NPS";2;1;0,008
+"blues rock";"NNS VV";2;1;0,008
+"bob geldof''s song";"NP NPZ NN";3;1;0,008
+"boise state";"NP NP";2;1;0,008
+"bok rugby";"NP NP";2;1;0,008
+"bon soo";"NP NP";2;1;0,008
+"boones mill";"NP NP";2;1;0,008
+"border town";"NN NN";2;1;0,008
+"boris johnson''s britain";"NP NPZ NP";3;1;0,008
+"boston boxing";"NP VVG";2;1;0,008
+"both countries";"DT NNS";2;1;0,008
+"both nations";"DT NNS";2;1;0,008
+"both of these";"DT IN DT";3;1;0,008
+"both their countries";"CC PPZ NNS";3;1;0,008
+"bouldering films";"VVG NNS";2;1;0,008
+"bowl games";"NN NNS";2;1;0,008
+"bowl games";"NP NPS";2;1;0,008
+"box office";"NN NN";2;1;0,008
+"boxing in america";"NN IN NP";3;1;0,008
+"boxing in sweden";"NN IN NP";3;1;0,008
+"brady america";"NP NP";2;1;0,008
+"braggin rights";"NP NNS";2;1;0,008
+"breakfast tv";"NN NN";2;1;0,008
+"brick schools";"NP NNS";2;1;0,008
+"brighton beach";"NP NP";2;1;0,008
+"britain america";"NP NP";2;1;0,008
+"britain''s railways";"NPZ NNS";2;1;0,008
+"britain''s tour";"NPZ NN";2;1;0,008
+"britain''s workers";"NPZ NNS";2;1;0,008
+"british columbia";"NP NP";2;1;0,008
+"british farmers";"JJ NNS";2;1;0,008
+"british flowers";"JJ NNS";2;1;0,008
+"british football";"NP NP";2;1;0,008
+"british imperialism";"JJ NN";2;1;0,008
+"british jumping";"JJ VVG";2;1;0,008
+"british music";"JJ NN";2;1;0,008
+"british pop music";"JJ NN NN";3;1;0,008
+"british racing pink";"NP NP NP";3;1;0,008
+"british steel";"JJ NN";2;1;0,008
+"british steel";"NP NP";2;1;0,008
+"broad street hockey";"NP NP NP";3;1;0,008
+"broadcast journalism";"NP NP";2;1;0,008
+"broadcast tv";"NN NN";2;1;0,008
+"broncos defense";"NNS NN";2;1;0,008
+"brook park";"NP NP";2;1;0,008
+"brown ale";"JJ NN";2;1;0,008
+"brown immigrant children";"JJ NN NNS";3;1;0,008
+"bucs pass rush";"NN VV NN";3;1;0,008
+"build threads";"VV NNS";2;1;0,008
+"building coalitions";"NN NNS";2;1;0,008
+"bum fights";"NP VVZ";2;1;0,008
+"bumper stickers";"NN NNS";2;1;0,008
+"bureau valley";"NP NP";2;1;0,008
+"bus systems";"NN NNS";2;1;0,008
+"business lunches";"NP VVZ";2;1;0,008
+"business plans";"NP NPS";2;1;0,008
+"bysa softball";"NP NN";2;1;0,008
+"byu''s offense";"NPZ NN";2;1;0,008
+"caesar salad";"NN NN";2;1;0,008
+"cain dingle";"NP NP";2;1;0,008
+"california or texas";"NP CC NP";3;1;0,008
+"california republicans";"NP NPS";2;1;0,008
+"california''s presidential primaries";"NPZ JJ NNS";3;1;0,008
+"california''s presidential primary";"NPZ JJ JJ";3;1;0,008
+"call of duty";"NN IN NP";3;1;0,008
+"calling congress";"VVG NP";2;1;0,008
+"cambria county";"NP NP";2;1;0,008
+"camera angels";"NN NNS";2;1;0,008
+"camera angles";"NN NNS";2;1;0,008
+"cameroonian football";"JJ NN";2;1;0,008
+"campaign promises";"NP VVZ";2;1;0,008
+"campaign theme songs";"NP NN NNS";3;1;0,008
+"canada day";"NP NP";2;1;0,008
+"canada''s economy";"NPZ NN";2;1;0,008
+"canada''s military";"NPZ JJ";2;1;0,008
+"canada''s tech talent";"NPZ NN NN";3;1;0,008
+"canadian hockey";"NP NP";2;1;0,008
+"canadian jazz festivals";"JJ NN NNS";3;1;0,008
+"canadian mma";"JJ NNS";2;1;0,008
+"canadian oil";"JJ NN";2;1;0,008
+"canadian restaurants";"JJ NNS";2;1;0,008
+"canadian sports";"JJ NNS";2;1;0,008
+"canopy growth";"NN NN";2;1;0,008
+"cape breton";"NP NP";2;1;0,008
+"cape coral";"NP NP";2;1;0,008
+"cape town";"NN NN";2;1;0,008
+"cape town";"NP NP";2;1;0,008
+"capital markets";"NN NNS";2;1;0,008
+"car ads";"NN NNS";2;1;0,008
+"car buying";"NN VVG";2;1;0,008
+"car deals";"NN NNS";2;1;0,008
+"cardinals baserunning";"NNS VVG";2;1;0,008
+"carnival calabar";"NP NP";2;1;0,008
+"carrier pigeons";"NP NNS";2;1;0,008
+"cartoon network";"NN NP";2;1;0,008
+"casual sex";"JJ NN";2;1;0,008
+"cat stock";"NP NN";2;1;0,008
+"cayo south";"NP NP";2;1;0,008
+"celebrity apprentice";"NN NN";2;1;0,008
+"celebrity ballroom dancing";"NN NN VVG";3;1;0,008
+"cell 411";"NN CD";2;1;0,008
+"central marine";"NP NP";2;1;0,008
+"central park";"NP NP";2;1;0,008
+"certain neighbors";"JJ NNS";2;1;0,008
+"cfe and pemex";"NP CC NP";3;1;0,008
+"cfl referees";"NP NNS";2;1;0,008
+"cgi land yachts";"NP NN NNS";3;1;0,008
+"challenge cup";"NP NP";2;1;0,008
+"championship celebrations";"NN NNS";2;1;0,008
+"chapel street";"NP NP";2;1;0,008
+"chaplain corps";"NN NP";2;1;0,008
+"chargepoint holdings stock";"NP NPS NP";3;1;0,008
+"charlton athletic";"NP JJ";2;1;0,008
+"cheese pasta";"NP NN";2;1;0,008
+"cheltenham''s christmas";"NPZ NP";2;1;0,008
+"chester county";"NP NP";2;1;0,008
+"chestermere affordable and";"NP JJ CC";3;1;0,008
+"chicago really";"NP RB";2;1;0,008
+"chico athletics";"NP NNS";2;1;0,008
+"chigger mountain";"NN NP";2;1;0,008
+"child labor";"NP NP";2;1;0,008
+"child mortality";"NN NN";2;1;0,008
+"children''s entertainment";"NNSZ NN";2;1;0,008
+"chilean cherries";"JJ NNS";2;1;0,008
+"china''s global appeal";"NPZ JJ NN";3;1;0,008
+"china''s interest income";"NPZ NN NN";3;1;0,008
+"china''s rise";"NPZ NN";2;1;0,008
+"chinese people";"JJ NNS";2;1;0,008
+"chinese science";"JJ NN";2;1;0,008
+"chinese women''s football";"JJ NNSZ NN";3;1;0,008
+"chocolate taste";"NN NN";2;1;0,008
+"christmas eve";"NP NP";2;1;0,008
+"christmas films";"NP NPS";2;1;0,008
+"christmas movies";"NP NNS";2;1;0,008
+"christmas music";"NP NP";2;1;0,008
+"christmas ornaments";"NP NNS";2;1;0,008
+"christmas trees";"NP NNS";2;1;0,008
+"christopher nolan";"NP NP";2;1;0,008
+"chromium stalts";"NN NNS";2;1;0,008
+"church discipline";"NN NN";2;1;0,008
+"church music";"NP NP";2;1;0,008
+"churchill brothers";"NP NPS";2;1;0,008
+"cincinnati reds";"NP NNS";2;1;0,008
+"circuit riding";"NP NP";2;1;0,008
+"city center park";"NP NP NP";3;1;0,008
+"city halls";"NP NP";2;1;0,008
+"civil society";"JJ NN";2;1;0,008
+"civil society";"NP NP";2;1;0,008
+"clarke county";"NP NP";2;1;0,008
+"clash royale";"NN NN";2;1;0,008
+"class politics";"NN NNS";2;1;0,008
+"class-action lawsuits";"JJ NNS";2;1;0,008
+"classic lipsticks";"JJ NNS";2;1;0,008
+"classical music";"JJ NN";2;1;0,008
+"clayton summerfest";"NP NP";2;1;0,008
+"clearfield county";"NP NP";2;1;0,008
+"cleveland browns";"NP NPS";2;1;0,008
+"cleveland pizza";"NP NN";2;1;0,008
+"client generation";"NN NN";2;1;0,008
+"clyde shipbuilding";"NP NN";2;1;0,008
+"cobble hill";"NP NP";2;1;0,008
+"coffee drinking";"NP NN";2;1;0,008
+"coffee from yemen";"NN IN NP";3;1;0,008
+"coffee lid articles";"NN NN NNS";3;1;0,008
+"cold beer";"JJ NN";2;1;0,008
+"cold beer";"NP NP";2;1;0,008
+"cold pizza";"JJ NN";2;1;0,008
+"college dorms";"NN NNS";2;1;0,008
+"combat sports";"NN NNS";2;1;0,008
+"comedy on twitter";"NN IN NN";3;1;0,008
+"comments sections";"NNS NNS";2;1;0,008
+"commercial property";"JJ NN";2;1;0,008
+"common sense";"JJ NN";2;1;0,008
+"communism socialism";"NN NN";2;1;0,008
+"communist china";"JJ NP";2;1;0,008
+"communist china";"NP NP";2;1;0,008
+"community banking";"NN NN";2;1;0,008
+"community banks";"NN NNS";2;1;0,008
+"commuter cars";"NN NNS";2;1;0,008
+"compromise and collaboration";"NN CC NN";3;1;0,008
+"concealed carry";"VVN NP";2;1;0,008
+"concealed carry";"VVN VVP";2;1;0,008
+"coney island";"NP NP";2;1;0,008
+"conference calls";"NN NNS";2;1;0,008
+"conference usa";"NN NP";2;1;0,008
+"congress party";"NP NN";2;1;0,008
+"congressional hearings";"JJ NNS";2;1;0,008
+"conservative christianity";"JJ NN";2;1;0,008
+"console generations";"VV NNS";2;1;0,008
+"conspiracy theories";"NN NNS";2;1;0,008
+"constitution day";"NP NP";2;1;0,008
+"construction spending";"NN NN";2;1;0,008
+"conte and alumni";"NP CC NNS";3;1;0,008
+"conte forum";"NP NP";2;1;0,008
+"contributors'' notes";"NNSZ NP";2;1;0,008
+"copenhagen''s suburbs";"NPZ NNS";2;1;0,008
+"core issues";"NN NNS";2;1;0,008
+"core tripadvisor";"JJ NP";2;1;0,008
+"cork harbour";"NP NP";2;1;0,008
+"cornell hockey";"NP NN";2;1;0,008
+"coronation street";"NN NP";2;1;0,008
+"coronavirus vaccines";"NP NNS";2;1;0,008
+"corporate america";"JJ NP";2;1;0,008
+"corporate welfare";"JJ NN";2;1;0,008
+"countries or people";"NNS CC NNS";3;1;0,008
+"country x";"NN NN";2;1;0,008
+"country x";"NP NP";2;1;0,008
+"county 047";"NP CD";2;1;0,008
+"covid-19 transmission";"NP NN";2;1;0,008
+"crab war";"NN NN";2;1;0,008
+"crash bandicoot";"NN NN";2;1;0,008
+"crashing housing market";"VVG NN NN";3;1;0,008
+"creamery picnic";"NN NN";2;1;0,008
+"creative campaigns";"JJ NNS";2;1;0,008
+"credit card fraud";"NN NN NN";3;1;0,008
+"credit suisse";"NP NP";2;1;0,008
+"crenshaw mall";"NP NP";2;1;0,008
+"crissy field";"NP NP";2;1;0,008
+"crook county";"NP NP";2;1;0,008
+"crude financial swindles";"JJ JJ NNS";3;1;0,008
+"crummy schools";"JJ NP";2;1;0,008
+"cryo teams";"NP NNS";2;1;0,008
+"cryptocurrency gpu mining";"NN NP NN";3;1;0,008
+"cs go";"NP VVP";2;1;0,008
+"culinary diplomacy";"JJ NN";2;1;0,008
+"cultural appropriation";"JJ NN";2;1;0,008
+"cultural production";"NP NP";2;1;0,008
+"cursive handwriting";"JJ NN";2;1;0,008
+"customers feel";"NNS VVP";2;1;0,008
+"cutler bay";"NP NP";2;1;0,008
+"czech republic";"NP NP";2;1;0,008
+"d.c. dining";"NP VVG";2;1;0,008
+"dakota county";"NP NP";2;1;0,008
+"darren young";"NP JJ";2;1;0,008
+"data center";"NNS NN";2;1;0,008
+"data centers";"NN NNS";2;1;0,008
+"date night";"NN NN";2;1;0,008
+"dawody robotics";"NP NP";2;1;0,008
+"dawood university";"NP NP";2;1;0,008
+"day one";"NP NP";2;1;0,008
+"dc comics";"NP NNS";2;1;0,008
+"dead rising";"NP VVG";2;1;0,008
+"deadline day";"NN NN";2;1;0,008
+"deep space";"JJ NN";2;1;0,008
+"defamation laws";"NN NP";2;1;0,008
+"demarcus cousins";"NP NP";2;1;0,008
+"dental pr";"JJ NP";2;1;0,008
+"denton music";"NP NP";2;1;0,008
+"deposit rates";"NP NP";2;1;0,008
+"deshaun watson";"NP NP";2;1;0,008
+"detective pikachu";"JJ NP";2;1;0,008
+"detroit and america";"NP CC NP";3;1;0,008
+"detroit schools";"NP NNS";2;1;0,008
+"devon archer";"NP NP";2;1;0,008
+"dewi cryptos";"NP NNS";2;1;0,008
+"die linke";"VV NP";2;1;0,008
+"digital money transfer";"JJ NN NN";3;1;0,008
+"direct flights";"JJ NNS";2;1;0,008
+"disney animation";"NP NN";2;1;0,008
+"disney park hopping";"NP NN VVG";3;1;0,008
+"district 10";"NN CD";2;1;0,008
+"district 13";"NP CD";2;1;0,008
+"district 19";"NP CD";2;1;0,008
+"district 7";"NP CD";2;1;0,008
+"district one";"NP CD";2;1;0,008
+"district two";"NN CD";2;1;0,008
+"divisional championships";"JJ NNS";2;1;0,008
+"django fiber";"NP NN";2;1;0,008
+"dog whistles";"NN NNS";2;1;0,008
+"doing the laundry";"VVG DT NN";3;1;0,008
+"dolph ziggler";"NP NP";2;1;0,008
+"domestic shipbuilding";"JJ NN";2;1;0,008
+"dominica''s carnival";"NPZ NN";2;1;0,008
+"dominica''s carnival";"NPZ NP";2;1;0,008
+"donald j. trump";"NP NP NP";3;1;0,008
+"donald trump''s birthday";"NP NPZ NP";3;1;0,008
+"donald trump''s health";"NP NPZ NN";3;1;0,008
+"donald trump''s mailbox";"NP NPZ NN";3;1;0,008
+"donating blood";"VVG NN";2;1;0,008
+"donna''s knees";"NPZ NNS";2;1;0,008
+"double denim";"JJ NN";2;1;0,008
+"double dragon";"NP NP";2;1;0,008
+"downtown denver parking";"JJ NP NN";3;1;0,008
+"downtown flushing";"NN VVG";2;1;0,008
+"downtown not only";"NN RB RB";3;1;0,008
+"downtown utica";"JJ NN";2;1;0,008
+"dred scott";"NP NP";2;1;0,008
+"drop goals";"NN NNS";2;1;0,008
+"drug pricing";"NN NN";2;1;0,008
+"dry gas basins";"JJ NN NNS";3;1;0,008
+"dublin hurling";"NP VVG";2;1;0,008
+"dumpster diving";"NP NN";2;1;0,008
+"dungeon crawlers";"NN NNS";2;1;0,008
+"duquesne basketball";"NP NP";2;1;0,008
+"durban port";"NP NN";2;1;0,008
+"dusty rhodes park";"NP NP NP";3;1;0,008
+"dynamic energy";"JJ NN";2;1;0,008
+"dún laoghaire";"NP NP";2;1;0,008
+"e coli";"NN NNS";2;1;0,008
+"each other";"DT JJ";2;1;0,008
+"east germany";"NP NP";2;1;0,008
+"east orange";"NP NP";2;1;0,008
+"east wing";"NP NP";2;1;0,008
+"easter egg rolls";"NP NP NP";3;1;0,008
+"ebbing high school";"NP NP NP";3;1;0,008
+"economic risk";"JJ NN";2;1;0,008
+"education and empathy";"NN CC NN";3;1;0,008
+"education and empathy";"NP CC NN";3;1;0,008
+"education in kenya";"NN IN NP";3;1;0,008
+"education in n.c.";"NN IN NP";3;1;0,008
+"education reform";"NP NP";2;1;0,008
+"egg prices";"NN NNS";2;1;0,008
+"eggs benny";"NP NP";2;1;0,008
+"el norte";"NP NP";2;1;0,008
+"election day";"NN NN";2;1;0,008
+"election denial";"NN NN";2;1;0,008
+"election law";"NN NN";2;1;0,008
+"election parties";"NP NNS";2;1;0,008
+"election slogans";"NN NNS";2;1;0,008
+"election turnout";"NN NN";2;1;0,008
+"electoral systems";"JJ NNS";2;1;0,008
+"emerging-market economies";"NN NNS";2;1;0,008
+"emma''s doll";"NPZ NP";2;1;0,008
+"empire state building";"NP NP NP";3;1;0,008
+"energy and commerce";"NP CC NP";3;1;0,008
+"energy in america";"NP IN NP";3;1;0,008
+"england cricket";"NP NN";2;1;0,008
+"england''s side";"NPZ NN";2;1;0,008
+"england''s test team";"NPZ NN NN";3;1;0,008
+"english soccer";"JJ NN";2;1;0,008
+"enphase energy";"NP NP";2;1;0,008
+"entire world";"JJ NN";2;1;0,008
+"entrance music";"NN NN";2;1;0,008
+"eradicated diseases";"VVN NNS";2;1;0,008
+"eretz yisrael";"NP NP";2;1;0,008
+"erie county";"NP NP";2;1;0,008
+"escambia county";"NP NP";2;1;0,008
+"escape rooms";"VV NNS";2;1;0,008
+"esg scores";"NP NPS";2;1;0,008
+"ethereum classic";"NN JJ";2;1;0,008
+"ethereum classic";"NP NP";2;1;0,008
+"europe and romania";"NP CC NP";3;1;0,008
+"europe''s military";"NPZ JJ";2;1;0,008
+"europe''s tech ecosystem";"NPZ NN NN";3;1;0,008
+"european carmakers";"JJ NNS";2;1;0,008
+"european defense";"JJ NN";2;1;0,008
+"european industries";"JJ NNS";2;1;0,008
+"european industry";"JJ NN";2;1;0,008
+"european tech";"JJ NN";2;1;0,008
+"even this america";"RB DT NP";3;1;0,008
+"every american feel";"DT NP VVP";3;1;0,008
+"every country";"DT NN";2;1;0,008
+"every morning";"DT NN";2;1;0,008
+"every nation";"DT NN";2;1;0,008
+"every sport";"DT NN";2;1;0,008
+"everyone around us";"NN IN PP";3;1;0,008
+"everyone sexy and";"NN JJ CC";3;1;0,008
+"everything look";"NN VV";2;1;0,008
+"everything really";"NN RB";2;1;0,008
+"everything sexy and";"NN JJ CC";3;1;0,008
+"evidence based medicine";"NN VVN NN";3;1;0,008
+"f1 look";"NP VV";2;1;0,008
+"facebook actually";"NN RB";2;1;0,008
+"facebook advertising";"NN NN";2;1;0,008
+"factory jobs";"NN NNS";2;1;0,008
+"facts and reality";"NNS CC NN";3;1;0,008
+"faded quarterbacks";"VVN NNS";2;1;0,008
+"fair park";"NP NP";2;1;0,008
+"fairfax county";"NP NP";2;1;0,008
+"fairfield connecticut";"NP NP";2;1;0,008
+"fake art";"JJ NN";2;1;0,008
+"family life";"NN NN";2;1;0,008
+"fantasy baseball";"NP NP";2;1;0,008
+"fantasy football";"NP NP";2;1;0,008
+"fantasy hockey";"NN NN";2;1;0,008
+"far cry";"JJ NN";2;1;0,008
+"farmers and space";"NNS CC NN";3;1;0,008
+"farty look";"NP VV";2;1;0,008
+"fas etf";"NP NP";2;1;0,008
+"fast food";"JJ NN";2;1;0,008
+"fast food";"NP NP";2;1;0,008
+"fast food nation";"NP NP NP";3;1;0,008
+"fat chicks";"JJ NNS";2;1;0,008
+"fat patty ''s";"NP NP VBZ";3;1;0,008
+"faulty arithmetic";"JJ NN";2;1;0,008
+"feature phones";"NN NNS";2;1;0,008
+"federal buildings";"JJ NNS";2;1;0,008
+"feel russia";"VV NP";2;1;0,008
+"fertility rates";"NN NNS";2;1;0,008
+"fife flyers";"NP NNS";2;1;0,008
+"fijian boxing";"JJ NN";2;1;0,008
+"film criticism";"NP NP";2;1;0,008
+"final fantasy";"NP NP";2;1;0,008
+"finn balor";"NP NP";2;1;0,008
+"fire district 12";"NP NP CD";3;1;0,008
+"firing squad executions";"VVG NN NNS";3;1;0,008
+"first base";"JJ NN";2;1;0,008
+"first downs";"JJ NNS";2;1;0,008
+"first-class cricket";"JJ NN";2;1;0,008
+"first-division everton";"NN NP";2;1;0,008
+"fiscal policy";"JJ NN";2;1;0,008
+"fiscal responsibility";"JJ NN";2;1;0,008
+"fish fingers";"NN NNS";2;1;0,008
+"fit chicks";"JJ NNS";2;1;0,008
+"fitness chicks";"NN NNS";2;1;0,008
+"fk senica";"NP NP";2;1;0,008
+"flip phones";"JJ NNS";2;1;0,008
+"florida elections";"NP NNS";2;1;0,008
+"florida football";"NP NN";2;1;0,008
+"florida motocross";"NP NN";2;1;0,008
+"florida state";"NP NP";2;1;0,008
+"florida''s teams";"NPZ NNS";2;1;0,008
+"florida''s waters";"NPZ NNS";2;1;0,008
+"following canadian sports";"VVG JJ NNS";3;1;0,008
+"food insecurity";"NN NN";2;1;0,008
+"food taste";"NN NN";2;1;0,008
+"food waste";"NN NN";2;1;0,008
+"foreign bribery";"JJ NN";2;1;0,008
+"foreign goods";"NP NP";2;1;0,008
+"foreign universities";"NP NP";2;1;0,008
+"form validation";"NN NN";2;1;0,008
+"formerly great goalies";"RB JJ NNS";3;1;0,008
+"fort wayne";"NP NP";2;1;0,008
+"fortress cusack park";"NN NP NP";3;1;0,008
+"fps games";"NP NNS";2;1;0,008
+"frederick douglass";"NP NP";2;1;0,008
+"free agency";"JJ NN";2;1;0,008
+"free enterprise";"JJ NN";2;1;0,008
+"free state";"NP NP";2;1;0,008
+"french counter strike";"NP NP NP";3;1;0,008
+"french industry";"JJ NN";2;1;0,008
+"french wine";"JJ NN";2;1;0,008
+"frisco city";"NP NP";2;1;0,008
+"frivolous lawsuits";"JJ NNS";2;1;0,008
+"fruit juice";"NP NN";2;1;0,008
+"fund management speak";"NN NN VVP";3;1;0,008
+"fundamental constitutional principles";"JJ JJ NNS";3;1;0,008
+"future wars";"JJ NNS";2;1;0,008
+"galactic republic";"JJ NP";2;1;0,008
+"game 7";"NP CD";2;1;0,008
+"game night";"NN NN";2;1;0,008
+"game night";"NP NN";2;1;0,008
+"game of thrones";"NN IN NNS";3;1;0,008
+"garbage insurance";"NP NP";2;1;0,008
+"gary indiana";"NP NP";2;1;0,008
+"gas basins";"NN NNS";2;1;0,008
+"gas cans";"NN NNS";2;1;0,008
+"gay america";"JJ NP";2;1;0,008
+"geek hobbies";"NN NNS";2;1;0,008
+"genesee county";"NP NP";2;1;0,008
+"german conservatism";"JJ NN";2;1;0,008
+"germans army";"NPS NN";2;1;0,008
+"germany and italy";"NP CC NP";3;1;0,008
+"germany football";"NP NP";2;1;0,008
+"germany''s spd";"NPZ NP";2;1;0,008
+"getting home feel";"VVG NN VVP";3;1;0,008
+"ghana boxing";"NP VVG";2;1;0,008
+"ghana education";"NP NN";2;1;0,008
+"ghanaian football";"JJ NN";2;1;0,008
+"ghost town";"NN NN";2;1;0,008
+"gin tonic";"NN NN";2;1;0,008
+"girl power";"NN NN";2;1;0,008
+"github dashboard";"NP NN";2;1;0,008
+"giving up";"VVG RP";2;1;0,008
+"global financial crises";"JJ JJ NNS";3;1;0,008
+"global force wrestling";"NP NP VVG";3;1;0,008
+"gm''s luxury brand";"NPZ NN NN";3;1;0,008
+"goldman sachs";"NP NP";2;1;0,008
+"goldsboro police department";"NP NP NP";3;1;0,008
+"golf course";"NN NN";2;1;0,008
+"golf etiquette";"NN NN";2;1;0,008
+"gotham city";"NP NP";2;1;0,008
+"government buildings";"NP NNS";2;1;0,008
+"government contracts";"NN NNS";2;1;0,008
+"government transparency";"NP NN";2;1;0,008
+"govt schools";"NN NNS";2;1;0,008
+"gpu-based cryptomining";"JJ NN";2;1;0,008
+"grand bahama";"NP NP";2;1;0,008
+"grand haven township";"NP NP NP";3;1;0,008
+"grand junction";"NP NN";2;1;0,008
+"grassroots motorsport";"NNS NN";2;1;0,008
+"great american race";"NP NP NP";3;1;0,008
+"great lakes";"NP NP";2;1;0,008
+"great olympics";"JJ NNS";2;1;0,008
+"great scott tavern";"NP NP NN";3;1;0,008
+"greater israel";"NP NP";2;1;0,008
+"green bay";"NP NN";2;1;0,008
+"green chile";"NP NP";2;1;0,008
+"green really";"JJ RB";2;1;0,008
+"greenhouse emissions";"NN NNS";2;1;0,008
+"ground and pound";"NP CC NP";3;1;0,008
+"ground intelligence";"NN NN";2;1;0,008
+"groundhog day";"NP NP";2;1;0,008
+"gulf copper";"NP NP";2;1;0,008
+"gun control";"NN NN";2;1;0,008
+"gun owners";"NN NNS";2;1;0,008
+"gun violence";"NN NN";2;1;0,008
+"gwen stefani";"NP NP";2;1;0,008
+"h-1b visas";"NP VVZ";2;1;0,008
+"hair salons";"NP NNS";2;1;0,008
+"hakka food";"NP NN";2;1;0,008
+"half-life 2";"NN CD";2;1;0,008
+"halle berry";"NP NP";2;1;0,008
+"halloween candy";"NP NN";2;1;0,008
+"halo and fable";"NP CC VV";3;1;0,008
+"hamilton county";"NP NP";2;1;0,008
+"handheld games";"NN NNS";2;1;0,008
+"hanging pedophiles";"VVG NP";2;1;0,008
+"hannan street";"NP NP";2;1;0,008
+"hannity''s hair";"NPZ NN";2;1;0,008
+"happy hour";"NP NN";2;1;0,008
+"haram policing";"NP VVG";2;1;0,008
+"harare east";"NP NP";2;1;0,008
+"harland and wolff";"NP CC NP";3;1;0,008
+"harley davidson";"NP NP";2;1;0,008
+"harry potter";"NP NP";2;1;0,008
+"harvard and yale";"NP CC NP";3;1;0,008
+"harvard square";"NP NP";2;1;0,008
+"hastings pier";"NPS NP";2;1;0,008
+"hate crimes";"NN NNS";2;1;0,008
+"having fun";"VHG NN";2;1;0,008
+"having kids";"VHG NNS";2;1;0,008
+"hawaiian-shirt friday";"NP NP";2;1;0,008
+"headlight controls";"NN NNS";2;1;0,008
+"health care profession";"NN NN NN";3;1;0,008
+"health coverage";"NP NP";2;1;0,008
+"health insurance";"NN NN";2;1;0,008
+"healthy drinks taste";"JJ NNS VVP";3;1;0,008
+"heavy metal";"NP NP";2;1;0,008
+"heavyweight boxing";"JJ NN";2;1;0,008
+"hedge funds";"NP NPS";2;1;0,008
+"helena-west helena";"NP NP";2;1;0,008
+"hemp co-ops";"NN NNS";2;1;0,008
+"hepatitis b";"NP NP";2;1;0,008
+"her city''s team";"PPZ NNZ NN";3;1;0,008
+"her club";"PPZ NN";2;1;0,008
+"her county";"PPZ NN";2;1;0,008
+"her father''s birthday";"PPZ NNZ NN";3;1;0,008
+"her fries";"PPZ NNS";2;1;0,008
+"her kingdom";"PPZ NN";2;1;0,008
+"her people";"PPZ NNS";2;1;0,008
+"her scalp";"PPZ NN";2;1;0,008
+"her strong and";"PPZ JJ CC";3;1;0,008
+"her truly";"PPZ RB";2;1;0,008
+"herbert hoover";"NP NP";2;1;0,008
+"herself feel";"PP VV";2;1;0,008
+"high school";"NP NP";2;1;0,008
+"high school basketball";"JJ NN NN";3;1;0,008
+"high streets";"JJ NNS";2;1;0,008
+"high streets";"NP NPS";2;1;0,008
+"high-out-migration countries";"NN NNS";2;1;0,008
+"high-school films";"JJ NNS";2;1;0,008
+"higher ed";"JJR NP";2;1;0,008
+"highlanders fc";"NNS NP";2;1;0,008
+"hillary clinton";"NP NP";2;1;0,008
+"hillsdale county";"NP NP";2;1;0,008
+"him a world";"PP DT NN";3;1;0,008
+"him and france";"PP CC NP";3;1;0,008
+"him erica";"PP NP";2;1;0,008
+"hindu india";"NP NP";2;1;0,008
+"his acting career";"PPZ VVG NN";3;1;0,008
+"his america";"PPZ NP";2;1;0,008
+"his ancestral home";"PPZ JJ NN";3;1;0,008
+"his beleaguered country";"PPZ JJ NN";3;1;0,008
+"his body";"PPZ NN";2;1;0,008
+"his boyhood club";"PPZ NN NN";3;1;0,008
+"his campaign";"PPZ NP";2;1;0,008
+"his car";"PPZ NN";2;1;0,008
+"his chances";"PPZ NNS";2;1;0,008
+"his dad''s team";"PPZ NPZ NN";3;1;0,008
+"his division";"PPZ NN";2;1;0,008
+"his family";"PPZ NN";2;1;0,008
+"his family''s name";"PPZ NNZ NN";3;1;0,008
+"his films";"PPZ NNS";2;1;0,008
+"his game";"PPZ NN";2;1;0,008
+"his jaw";"PPZ NN";2;1;0,008
+"his kidneys";"PPZ NNS";2;1;0,008
+"his marriage";"PPZ NN";2;1;0,008
+"his menu";"PPZ NN";2;1;0,008
+"his motherland";"PPZ NN";2;1;0,008
+"his newcastle club";"PPZ NP NN";3;1;0,008
+"his own convention";"PPZ JJ NN";3;1;0,008
+"his own show";"PPZ JJ NN";3;1;0,008
+"his party";"PPZ NN";2;1;0,008
+"his presidency";"PPZ NN";2;1;0,008
+"his presidency";"PPZ NP";2;1;0,008
+"his program";"PPZ NN";2;1;0,008
+"his reit portfolio";"PPZ NP NN";3;1;0,008
+"his relationship";"PPZ NN";2;1;0,008
+"his republic";"PPZ NN";2;1;0,008
+"his respective country";"PPZ JJ NN";3;1;0,008
+"his russia";"PPZ NP";2;1;0,008
+"his slider";"PPZ NN";2;1;0,008
+"his state";"PPZ NN";2;1;0,008
+"his town";"PPZ NN";2;1;0,008
+"his village";"PPZ NN";2;1;0,008
+"his volume";"PPZ NN";2;1;0,008
+"his yard";"PPZ NP";2;1;0,008
+"historical fiction";"JJ NN";2;1;0,008
+"ho hunting";"NP NP";2;1;0,008
+"ho jo";"NP NP";2;1;0,008
+"holding americans hostage";"NP NPS NN";3;1;0,008
+"hollow tree''s resort";"NP NNZ NP";3;1;0,008
+"hollywood boulevard";"NP NP";2;1;0,008
+"hollywood cinema";"NP NN";2;1;0,008
+"home building";"NP NP";2;1;0,008
+"home cryptomining";"NN VVG";2;1;0,008
+"hong kong television";"NP NP NN";3;1;0,008
+"hong kong''s economy";"NP NPZ NN";3;1;0,008
+"hong kong''s ports";"NP NPZ NNS";3;1;0,008
+"hoosier nation";"NP NP";2;1;0,008
+"hope county";"NP NP";2;1;0,008
+"hoppers crossing";"NNS VVG";2;1;0,008
+"horror movies";"NN NNS";2;1;0,008
+"hot chicks";"NP NNS";2;1;0,008
+"hot rodding";"JJ NN";2;1;0,008
+"hot rodding";"NP NP";2;1;0,008
+"hotel laguna";"NP NP";2;1;0,008
+"house music";"NP NP";2;1;0,008
+"house of cards";"NP IN NP";3;1;0,008
+"houston county";"NP NP";2;1;0,008
+"how to videos";"WRB IN NNS";3;1;0,008
+"huawei flagships";"NP NNS";2;1;0,008
+"huddersfield town centre";"NP NN NN";3;1;0,008
+"human beings";"JJ NNS";2;1;0,008
+"human interaction";"JJ NN";2;1;0,008
+"human security teams";"JJ NN NNS";3;1;0,008
+"hundred acre wood";"CD NP NP";3;1;0,008
+"hungarian wines";"JJ NP";2;1;0,008
+"hunterdon central";"NP NP";2;1;0,008
+"hunting in america";"NN IN NP";3;1;0,008
+"huset''s speedway";"NPZ NN";2;1;0,008
+"i saw you";"PP VVD PP";3;1;0,008
+"ibrox side";"NP NN";2;1;0,008
+"idah federal constituency";"NP NP NN";3;1;0,008
+"ife land";"NP NP";2;1;0,008
+"igbo land";"NP NN";2;1;0,008
+"ihsa regionals";"NP NNS";2;1;0,008
+"illegal downloads";"JJ NNS";2;1;0,008
+"illegal immigration";"JJ NN";2;1;0,008
+"illinois cars";"NP NNS";2;1;0,008
+"ilocos norte";"NP NP";2;1;0,008
+"impact wrestling";"NP VVG";2;1;0,008
+"imperial russia";"JJ NP";2;1;0,008
+"in-car interfaces";"JJ NNS";2;1;0,008
+"in-game trading";"JJ NN";2;1;0,008
+"inaugural concerts";"JJ NNS";2;1;0,008
+"inauguration days";"NN NNS";2;1;0,008
+"independence day";"NP NP";2;1;0,008
+"index investing";"NN VVG";2;1;0,008
+"india cricket";"NP NN";2;1;0,008
+"indian hockey";"JJ NN";2;1;0,008
+"indian shipping";"JJ NN";2;1;0,008
+"indian socialism";"JJ NN";2;1;0,008
+"indiana basketball";"NP NN";2;1;0,008
+"indiana basketball";"NP NP";2;1;0,008
+"indiana plaza";"NP NP";2;1;0,008
+"indie film";"NP NP";2;1;0,008
+"indonesian rivers";"JJ NNS";2;1;0,008
+"indoor training";"JJ NP";2;1;0,008
+"infectious diseases";"JJ NNS";2;1;0,008
+"infinity ward";"NN NP";2;1;0,008
+"infrastructure week";"NN NN";2;1;0,008
+"ink painting";"NN NN";2;1;0,008
+"inka williams";"NP NP";2;1;0,008
+"insurance truly";"NN RB";2;1;0,008
+"intellectual property";"JJ NN";2;1;0,008
+"intellectual property";"NP NP";2;1;0,008
+"interest rates";"NP NP";2;1;0,008
+"interest-rate volatility";"JJ NN";2;1;0,008
+"internal combustion engines";"JJ NN NNS";3;1;0,008
+"international relations";"NP NPS";2;1;0,008
+"international speedway stock";"NP NN NP";3;1;0,008
+"investigating the president";"VVG DT NN";3;1;0,008
+"ios and android";"NNS CC JJ";3;1;0,008
+"iowa public schools";"NP JJ NNS";3;1;0,008
+"iowa state";"NP NP";2;1;0,008
+"ipswich town";"NP NP";2;1;0,008
+"iranian oil";"JJ NN";2;1;0,008
+"irish boxing";"JJ NN";2;1;0,008
+"irish football";"NP NP";2;1;0,008
+"islamic turkey";"NP NP";2;1;0,008
+"israel america";"NP NP";2;1;0,008
+"israeli football";"JJ NN";2;1;0,008
+"it compact and";"PP JJ CC";3;1;0,008
+"it crime-free and";"PP JJ CC";3;1;0,008
+"it feel";"PP VV";2;1;0,008
+"it make rare";"PP VV JJ";3;1;0,008
+"it so";"PP RB";2;1;0,008
+"it somehow";"PP RB";2;1;0,008
+"it something";"PP NN";2;1;0,008
+"it work and";"PP NN CC";3;1;0,008
+"italian food";"JJ NN";2;1;0,008
+"italian football";"JJ NP";2;1;0,008
+"italian tailor brioni";"JJ NP NP";3;1;0,008
+"its accounting practices";"PPZ NN NNS";3;1;0,008
+"its america";"PPZ NP";2;1;0,008
+"its conference";"PPZ NN";2;1;0,008
+"its dividends";"PPZ NNS";2;1;0,008
+"its dream";"PPZ NN";2;1;0,008
+"its economic growth";"PPZ JJ NN";3;1;0,008
+"its economic prospects";"PPZ JJ NNS";3;1;0,008
+"its evs";"PPZ NP";2;1;0,008
+"its fleet";"PPZ NN";2;1;0,008
+"its genre";"PPZ NN";2;1;0,008
+"its laptops";"PPZ NNS";2;1;0,008
+"its mid-size suv";"PPZ JJ NP";3;1;0,008
+"its share prices";"PPZ NN NNS";3;1;0,008
+"itself look";"PP VV";2;1;0,008
+"iu basketball";"NP NN";2;1;0,008
+"ivanka''s brand";"NPZ NN";2;1;0,008
+"izzi high school";"NP NP NP";3;1;0,008
+"j. edgar hoover";"NP NP NP";3;1;0,008
+"j.d. vance''s chances";"NP NPZ NNS";3;1;0,008
+"jackson county";"NP NP";2;1;0,008
+"jaguar cars look";"NP NNS VVP";3;1;0,008
+"jaguar cars look";"NP NPS NP";3;1;0,008
+"jamaica queens";"NP NP";2;1;0,008
+"jamaican herb";"JJ NN";2;1;0,008
+"jamaican music";"JJ NN";2;1;0,008
+"james bond movies";"NP NP NNS";3;1;0,008
+"james''s health";"NPZ NP";2;1;0,008
+"japan stocks";"NP NNS";2;1;0,008
+"japan''s global power";"NPZ JJ NN";3;1;0,008
+"japanese america";"JJ NP";2;1;0,008
+"jeep beach";"NN NN";2;1;0,008
+"jenelle''s show collection";"NPZ NP NP";3;1;0,008
+"jersey fouls";"NP NNS";2;1;0,008
+"jesus martinez";"NP NP";2;1;0,008
+"jewish-russian food";"NP NN";2;1;0,008
+"joe paterno";"NP NP";2;1;0,008
+"john hunter hospital";"NP NP NP";3;1;0,008
+"john st";"NP NP";2;1;0,008
+"jones day";"NP NP";2;1;0,008
+"judeo-christian values";"NP NNS";2;1;0,008
+"judicial elections";"JJ NNS";2;1;0,008
+"junk plans";"NN NNS";2;1;0,008
+"just about anything";"RB IN NN";3;1;0,008
+"justin bieber";"NP NP";2;1;0,008
+"k-12 education";"JJ NN";2;1;0,008
+"k-12 education";"NP NN";2;1;0,008
+"kaduna north";"NP NP";2;1;0,008
+"kaizer chiefs";"NP NPS";2;1;0,008
+"kano nigeria";"NP NP";2;1;0,008
+"ke hip hop";"NP NN NN";3;1;0,008
+"keeping america";"VVG NP";2;1;0,008
+"kela alon";"NP NP";2;1;0,008
+"kenny herzog";"NP NP";2;1;0,008
+"kentucky basketball";"NP NP";2;1;0,008
+"kenya''s tourism";"NPZ NP";2;1;0,008
+"kenyan music";"JJ NN";2;1;0,008
+"khomas perform";"NP VV";2;1;0,008
+"kilkenny camogie";"NP NP";2;1;0,008
+"killing hitler";"VVG NP";2;1;0,008
+"killing the messenger";"VVG DT NP";3;1;0,008
+"killing turtles";"VVG NPS";2;1;0,008
+"kim-style socialism";"NP NN";2;1;0,008
+"king cake";"NP NP";2;1;0,008
+"king coal";"NP NP";2;1;0,008
+"king faisal";"NP NP";2;1;0,008
+"king street";"NP NP";2;1;0,008
+"knicks defense";"NP NN";2;1;0,008
+"knott hall";"NP NP";2;1;0,008
+"kodak and polaroid";"NP CC NP";3;1;0,008
+"korea america";"NP NP";2;1;0,008
+"kurdistani seafood";"NP NN";2;1;0,008
+"kwara united";"NP NP";2;1;0,008
+"kyle field";"NP NP";2;1;0,008
+"kyrie irving";"NP NP";2;1;0,008
+"la crosse";"NP NP";2;1;0,008
+"la gauche";"DT JJ";2;1;0,008
+"labor day";"NP NP";2;1;0,008
+"labor force growth";"NN NN NN";3;1;0,008
+"labour and britain";"NP CC NP";3;1;0,008
+"lady techsters basketball";"NP NP NN";3;1;0,008
+"lafayette school";"NP NN";2;1;0,008
+"lagos work and";"NP NN CC";3;1;0,008
+"lake bistineau";"NP NP";2;1;0,008
+"lake cathie";"NP NP";2;1;0,008
+"land of opportunity";"NP IN NP";3;1;0,008
+"langtang south";"NP NP";2;1;0,008
+"late night";"RB RB";2;1;0,008
+"late-night tv";"JJ NN";2;1;0,008
+"latin america";"NP NP";2;1;0,008
+"latrell mitchell";"NP NP";2;1;0,008
+"law enforcement";"NN NN";2;1;0,008
+"lawless hotel";"NP NP";2;1;0,008
+"lawn care";"NP NP";2;1;0,008
+"learning history";"NP NN";2;1;0,008
+"lechia gdansk";"NP NP";2;1;0,008
+"lee ann womack";"NP NP NP";3;1;0,008
+"leeds rhinos";"NP NNS";2;1;0,008
+"legal immigration programs";"JJ NN NP";3;1;0,008
+"legal infrastructure";"JJ NN";2;1;0,008
+"lemonade stands";"NN NNS";2;1;0,008
+"lewes bonfire night";"NP NP NN";3;1;0,008
+"liberal democracies";"JJ NNS";2;1;0,008
+"lightweight laptops";"JJ NNS";2;1;0,008
+"limited government";"JJ NP";2;1;0,008
+"lions home games";"NP NP NPS";3;1;0,008
+"live commentary";"JJ NN";2;1;0,008
+"live music";"NP NP";2;1;0,008
+"live rock";"JJ NN";2;1;0,008
+"live sound";"NP NP";2;1;0,008
+"live theater";"JJ NN";2;1;0,008
+"lives better";"NNS RBR";2;1;0,008
+"local news";"JJ NN";2;1;0,008
+"local search";"JJ NN";2;1;0,008
+"longboat key";"NN JJ";2;1;0,008
+"loose women";"NP NNS";2;1;0,008
+"loot boxes";"VV NPS";2;1;0,008
+"louisiana elections";"NP NNS";2;1;0,008
+"loutraki water";"NP NN";2;1;0,008
+"lowell high school";"NP JJ NN";3;1;0,008
+"lowell high school";"NP NP NP";3;1;0,008
+"lsu basketball";"NN NN";2;1;0,008
+"lsu football";"NN NN";2;1;0,008
+"luke skywalker";"NP NP";2;1;0,008
+"luxury suvs";"NN NP";2;1;0,008
+"lyme look";"NP VV";2;1;0,008
+"mac laptops";"NP NNS";2;1;0,008
+"mac os x";"NP NN NN";3;1;0,008
+"mac the moose";"NP DT NP";3;1;0,008
+"macedonian content farms";"JJ JJ NNS";3;1;0,008
+"madison middle";"NP NP";2;1;0,008
+"magical thinking";"JJ NN";2;1;0,008
+"maharashtra economy";"NP NN";2;1;0,008
+"mahoning county";"NP NP";2;1;0,008
+"maine lobster";"NP NN";2;1;0,008
+"maine woods";"NP NP";2;1;0,008
+"mainstream anti-semitism";"NN NN";2;1;0,008
+"make canada";"NP NP";2;1;0,008
+"make final fantasy";"VV NP NP";3;1;0,008
+"make maths";"VV NNS";2;1;0,008
+"make the galaxy";"VV DT NN";3;1;0,008
+"make winter";"NP NP";2;1;0,008
+"malaysia''s defence";"NPZ NN";2;1;0,008
+"malaysian badminton";"JJ NN";2;1;0,008
+"malaysian education";"JJ NN";2;1;0,008
+"male masculinity";"JJ NN";2;1;0,008
+"malta''s reputation";"NPZ NN";2;1;0,008
+"man utd";"NP NP";2;1;0,008
+"manchester united";"NN VVN";2;1;0,008
+"mandatory minimums";"JJ NNS";2;1;0,008
+"mansfield town";"NP NP";2;1;0,008
+"manufacturing cities";"NN NNS";2;1;0,008
+"manufacturing in indiana";"NN IN NP";3;1;0,008
+"manufacturing jobs";"NP NP";2;1;0,008
+"maple ridge";"NP NP";2;1;0,008
+"mar-a-lago and america";"NP CC NP";3;1;0,008
+"marathi cinema";"JJ NN";2;1;0,008
+"mardi gras";"NP NP";2;1;0,008
+"mark penn";"NP NP";2;1;0,008
+"mark to market";"NN TO VV";3;1;0,008
+"market chaos";"NN NN";2;1;0,008
+"market interference";"NP NN";2;1;0,008
+"market volatility";"NN NN";2;1;0,008
+"market volatility";"NP NN";2;1;0,008
+"marketing in australia";"NN IN NP";3;1;0,008
+"marla maples";"NP NP";2;1;0,008
+"marlborough square";"NP NP";2;1;0,008
+"marseille truly";"NP RB";2;1;0,008
+"marvel vs. capcom";"NP CC NP";3;1;0,008
+"maryland education";"NP NN";2;1;0,008
+"maryland''s transportation";"NPZ NP";2;1;0,008
+"mass deportation";"JJ NN";2;1;0,008
+"mass deportation";"NP NN";2;1;0,008
+"mass murder";"NP NN";2;1;0,008
+"massachusetts thanksgiving football";"NP NP NN";3;1;0,008
+"matt hancock";"NP NP";2;1;0,008
+"matt hardy";"NP NP";2;1;0,008
+"matt''s career";"NPZ NN";2;1;0,008
+"maury povich";"NP NP";2;1;0,008
+"mckenzie arena concessions";"NP NP NNS";3;1;0,008
+"me feel";"PP VV";2;1;0,008
+"me feel";"PP VVP";2;1;0,008
+"meath men";"NP NNS";2;1;0,008
+"mecklenburg-western pomerania";"NP NP";2;1;0,008
+"medicine lodge";"NP NP";2;1;0,008
+"men''s wear";"NNSZ NN";2;1;0,008
+"menlo park";"NP NP";2;1;0,008
+"merivale''s area";"NPZ NP";2;1;0,008
+"meru county";"NP NP";2;1;0,008
+"mexican coke";"NP NP";2;1;0,008
+"mexico and usa";"NP CC NP";3;1;0,008
+"miami springs";"NP NP";2;1;0,008
+"michelle obama''s speech";"NP NPZ NN";3;1;0,008
+"mid-atlantic landslides";"NP NNS";2;1;0,008
+"mid-cap etfs";"NP NP";2;1;0,008
+"middle america";"JJ NP";2;1;0,008
+"midland city be";"NP NP VB";3;1;0,008
+"midwestern college football";"NP NP NP";3;1;0,008
+"mike matheny";"NP NP";2;1;0,008
+"military parades";"JJ NNS";2;1;0,008
+"milk bags";"NN NNS";2;1;0,008
+"mind control";"NN NN";2;1;0,008
+"minnesota''s iron range";"NPZ NP NP";3;1;0,008
+"miss america";"NP NP";2;1;0,008
+"mission viejo basketball";"NP NP NN";3;1;0,008
+"mississippi sec football";"NP NP NN";3;1;0,008
+"missouri basketball";"NP NN";2;1;0,008
+"mizzou softball";"NP NN";2;1;0,008
+"mizzou''s running game";"NPZ VVG NN";3;1;0,008
+"mlb all-star game";"NP JJ NN";3;1;0,008
+"mlb voting process";"NP NN NN";3;1;0,008
+"mobile apps";"JJ NNS";2;1;0,008
+"mobile photography";"JJ NN";2;1;0,008
+"mobile social";"JJ JJ";2;1;0,008
+"mobile web";"JJ NN";2;1;0,008
+"monarch football";"NP NN";2;1;0,008
+"monday night";"NP NN";2;1;0,008
+"monetary easing";"JJ VVG";2;1;0,008
+"money laundering";"NP NN";2;1;0,008
+"montgomery county";"NP NP";2;1;0,008
+"montgomery''s public schools";"NPZ JJ NNS";3;1;0,008
+"moorpark schools";"NP NNS";2;1;0,008
+"moose jaw";"NP VV";2;1;0,008
+"mortal kombat";"JJ NP";2;1;0,008
+"mortgage servicing";"NN VVG";2;1;0,008
+"mother earth";"NP NP";2;1;0,008
+"mother ghana";"NN NP";2;1;0,008
+"mother nigeria";"NN NP";2;1;0,008
+"mother russia";"NP NP";2;1;0,008
+"motor vehicles";"NN NNS";2;1;0,008
+"mount lavinia hotel";"NP NP NP";3;1;0,008
+"movie clubs";"NN NNS";2;1;0,008
+"movie theaters";"NN NNS";2;1;0,008
+"mr. putin";"NP NP";2;1;0,008
+"mr. robot";"NP NN";2;1;0,008
+"mro business";"NP NN";2;1;0,008
+"mrs. america";"NP NP";2;1;0,008
+"muddy hollows";"JJ NNS";2;1;0,008
+"mug shots";"NN NNS";2;1;0,008
+"multi-cuisine dining";"NN VVG";2;1;0,008
+"mumford sons";"NP NP";2;1;0,008
+"music videos";"NN NNS";2;1;0,008
+"muslim relations";"JJ NNS";2;1;0,008
+"my 401k";"PPZ JJ";2;1;0,008
+"my america";"PPZ NP";2;1;0,008
+"my art collection";"PPZ NP NP";3;1;0,008
+"my bank account";"NP NP NP";3;1;0,008
+"my bank account";"PPZ NN NN";3;1;0,008
+"my bob";"PPZ NN";2;1;0,008
+"my body";"PPZ NN";2;1;0,008
+"my body so";"PPZ NN RB";3;1;0,008
+"my budget";"PPZ NP";2;1;0,008
+"my business";"PPZ NN";2;1;0,008
+"my city";"PPZ NN";2;1;0,008
+"my country";"PPZ NP";2;1;0,008
+"my desktop";"PPZ NN";2;1;0,008
+"my family";"PPZ NP";2;1;0,008
+"my husband";"PPZ NN";2;1;0,008
+"my investment portfolio";"PPZ NN NN";3;1;0,008
+"my life";"PPZ NN";2;1;0,008
+"my life";"PPZ NP";2;1;0,008
+"my life prospects";"PPZ NP NNS";3;1;0,008
+"my little pony";"PPZ JJ NN";3;1;0,008
+"my look";"PPZ NN";2;1;0,008
+"my love life";"PPZ NN NN";3;1;0,008
+"my penis";"PPZ NN";2;1;0,008
+"my pilea";"PPZ NNS";2;1;0,008
+"my prostate";"PPZ NN";2;1;0,008
+"my recap title";"PPZ NN NN";3;1;0,008
+"my snack";"PPZ NN";2;1;0,008
+"my son";"PPZ NN";2;1;0,008
+"my tax returns";"PPZ NN NNS";3;1;0,008
+"my team";"PPZ NN";2;1;0,008
+"my titans";"PPZ NNS";2;1;0,008
+"my water flow";"PPZ NP NP";3;1;0,008
+"myself feel";"PP VV";2;1;0,008
+"n korea";"NP NP";2;1;0,008
+"n.y. carnival";"NP NP";2;1;0,008
+"nadi putra";"NP NP";2;1;0,008
+"nails''s dentures";"NPZ NNS";2;1;0,008
+"nairobi river";"NP NP";2;1;0,008
+"national anthem";"NP NN";2;1;0,008
+"national school";"JJ NN";2;1;0,008
+"national security";"JJ NN";2;1;0,008
+"national security";"NP NP";2;1;0,008
+"national signing day";"NP NN NN";3;1;0,008
+"natural gas";"JJ NN";2;1;0,008
+"naughty dog";"JJ NP";2;1;0,008
+"navajo nation";"NP NP";2;1;0,008
+"nawoj fct";"NP NP";2;1;0,008
+"nbc''s olympic coverage";"NPZ NP NP";3;1;0,008
+"need for speed";"NN IN NN";3;1;0,008
+"nelson bay";"NP NP";2;1;0,008
+"neocon magic";"NP NP";2;1;0,008
+"net neutrality";"JJ NN";2;1;0,008
+"new haven";"NP NP";2;1;0,008
+"new london";"NP NP";2;1;0,008
+"new mexico";"NP NP";2;1;0,008
+"new mushroomton";"NP NP";2;1;0,008
+"new orleans food";"NP NP NN";3;1;0,008
+"new plymouth";"NP NP";2;1;0,008
+"new rome";"NP NP";2;1;0,008
+"new year ''s";"JJ NN VBZ";3;1;0,008
+"new year''s eve";"NP NPZ NP";3;1;0,008
+"new york basketball";"NP NP NN";3;1;0,008
+"new york city";"NP NP NN";3;1;0,008
+"new york fashion";"NP NP NN";3;1;0,008
+"new york knicks";"NP NP NP";3;1;0,008
+"new york sports";"NP NP NNS";3;1;0,008
+"new york state";"NP NP NN";3;1;0,008
+"new york state";"NP VV NN";3;1;0,008
+"new zealand first";"NP NP NP";3;1;0,008
+"new zealand manufacturing";"NP NP NN";3;1;0,008
+"new zealand netball";"NP NP NN";3;1;0,008
+"new zild";"NP NP";2;1;0,008
+"newfoundland and labrador";"NP CC NP";3;1;0,008
+"newport beach";"NP NP";2;1;0,008
+"news notes";"NP NPS";2;1;0,008
+"next season";"JJ NN";2;1;0,008
+"nft game";"NP NN";2;1;0,008
+"nhl 17";"NP CD";2;1;0,008
+"niger state";"NP NP";2;1;0,008
+"nigeria and africa";"NP CC NP";3;1;0,008
+"nigeria athletics";"NP NNS";2;1;0,008
+"nigeria better and";"NP RBR CC";3;1;0,008
+"nigeria financially";"NP RB";2;1;0,008
+"nigeria football";"NP NN";2;1;0,008
+"nigeria football";"NP NP";2;1;0,008
+"nigeria safe and";"NP JJ CC";3;1;0,008
+"nigeria truly";"NP RB";2;1;0,008
+"nigeria''s football";"NPZ NN";2;1;0,008
+"nigeria''s soccer team";"NPZ NN NN";3;1;0,008
+"nigerian athletics";"JJ NNS";2;1;0,008
+"nigerian football";"JJ NN";2;1;0,008
+"nigerian soccer";"JJ NN";2;1;0,008
+"nigerian sports";"JJ NNS";2;1;0,008
+"night driving";"NN VVG";2;1;0,008
+"nilgiri teas";"NP NNS";2;1;0,008
+"ninth birthdays";"JJ NNS";2;1;0,008
+"nj cities";"NP NNS";2;1;0,008
+"nominal demand";"JJ NN";2;1;0,008
+"non-fiction production";"NN NN";2;1;0,008
+"non-us investors";"NN NNS";2;1;0,008
+"norma jean";"NP NP";2;1;0,008
+"north dakota schools";"NP NP NP";3;1;0,008
+"north grenville";"NP NP";2;1;0,008
+"north henderson high";"NP NP NP";3;1;0,008
+"north oxford";"NP NP";2;1;0,008
+"north street";"NP NP";2;1;0,008
+"north sydney";"NP NP";2;1;0,008
+"northern jumps racing";"JJ NNS VVG";3;1;0,008
+"northern ontario";"NP NP";2;1;0,008
+"northwest oklahoma racing";"NP NP VVG";3;1;0,008
+"northwestern medicine field";"NP NP NP";3;1;0,008
+"norwich city";"NP NP";2;1;0,008
+"not just america";"RB RB NP";3;1;0,008
+"nsw blues";"NP NP";2;1;0,008
+"nuclear arms control";"NP NP NP";3;1;0,008
+"nuclear energy";"JJ NN";2;1;0,008
+"nuclear medicine";"JJ NN";2;1;0,008
+"nuclear reactors";"JJ NNS";2;1;0,008
+"nuremberg code";"NP NP";2;1;0,008
+"oak brook";"NP NP";2;1;0,008
+"oatmeal raisin cookies";"JJ NN NNS";3;1;0,008
+"obama''s destroyed america";"NPZ VVD NP";3;1;0,008
+"obama''s iran deal";"NPZ NP NN";3;1;0,008
+"ocean pines";"NP NP";2;1;0,008
+"odell beckham jr.";"NP NP NP";3;1;0,008
+"oduduwa land";"NP VV";2;1;0,008
+"of america";"IN NP";2;1;0,008
+"off-shore manufacturing";"JJ NP";2;1;0,008
+"office coffee taste";"NP NP NN";3;1;0,008
+"office-based working";"JJ VVG";2;1;0,008
+"offshore oil";"JJ NN";2;1;0,008
+"ohio america";"NP NP";2;1;0,008
+"ohio and america";"NP CC NP";3;1;0,008
+"ohio hunting";"NP NP";2;1;0,008
+"ohio state";"NP NP";2;1;0,008
+"oil companies";"NN NNS";2;1;0,008
+"oil prices";"NN NNS";2;1;0,008
+"oil trading";"NN NN";2;1;0,008
+"old master art";"JJ NN NN";3;1;0,008
+"old places look";"JJ NNS VVP";3;1;0,008
+"older iphones";"JJR NNS";2;1;0,008
+"ole playing possum";"NP NN NN";3;1;0,008
+"ole playing possum";"NP VVG NN";3;1;0,008
+"oled screens";"JJ NNS";2;1;0,008
+"oligarchic america";"JJ NP";2;1;0,008
+"one america news";"CD NP NP";3;1;0,008
+"one bunny''s life";"CD NNZ NN";3;1;0,008
+"one pieces";"CD NP";2;1;0,008
+"one''s country";"CDZ NN";2;1;0,008
+"one''s nation";"CDZ NN";2;1;0,008
+"one-handed iphone use";"JJ NN NN";3;1;0,008
+"oneida county";"NP NP";2;1;0,008
+"online ads";"JJ NNS";2;1;0,008
+"online dating";"JJ VVG";2;1;0,008
+"online reviews";"JJ NNS";2;1;0,008
+"ontario hydro";"NP NN";2;1;0,008
+"open racism";"JJ NN";2;1;0,008
+"options trading";"NP NP";2;1;0,008
+"orange county";"NP NP";2;1;0,008
+"oregon football";"NP NN";2;1;0,008
+"oregon schools";"NP NNS";2;1;0,008
+"oscar season";"NP NP";2;1;0,008
+"other nations";"JJ NPS";2;1;0,008
+"ottoman turkey";"NP NP";2;1;0,008
+"our anthem";"PPZ NN";2;1;0,008
+"our area";"PPZ NN";2;1;0,008
+"our arguments";"PPZ NNS";2;1;0,008
+"our armed forces";"PPZ VVN NNS";3;1;0,008
+"our artistes";"PPZ NNS";2;1;0,008
+"our association";"PPZ NN";2;1;0,008
+"our association";"PPZ NP";2;1;0,008
+"our athletics";"PPZ NNS";2;1;0,008
+"our awards";"PPZ NNS";2;1;0,008
+"our base";"PPZ NN";2;1;0,008
+"our belittled country";"PPZ VVN NN";3;1;0,008
+"our beloved malaysia";"PPZ JJ NP";3;1;0,008
+"our beloved state";"PPZ JJ NN";3;1;0,008
+"our black stars";"PPZ NP NP";3;1;0,008
+"our border";"PPZ NN";2;1;0,008
+"our borough";"PPZ NN";2;1;0,008
+"our branches";"PPZ NNS";2;1;0,008
+"our britain";"PPZ NP";2;1;0,008
+"our british seaside";"PPZ JJ NN";3;1;0,008
+"our championships";"PPZ NNS";2;1;0,008
+"our city";"PPZ NP";2;1;0,008
+"our commenting section";"PPZ VVG NP";3;1;0,008
+"our common estate";"PPZ JJ NN";3;1;0,008
+"our company";"PPZ NN";2;1;0,008
+"our constituency";"PPZ NN";2;1;0,008
+"our continent";"PPZ NN";2;1;0,008
+"our countries";"PPZ NP";2;1;0,008
+"our country become";"PPZ NN VV";3;1;0,008
+"our country look";"PPZ NN VV";3;1;0,008
+"our country nigeria";"PPZ NN NP";3;1;0,008
+"our country''s economy";"PPZ NNZ NN";3;1;0,008
+"our countryside";"PPZ NN";2;1;0,008
+"our county";"PPZ NN";2;1;0,008
+"our courts";"PPZ NNS";2;1;0,008
+"our culture";"PPZ NN";2;1;0,008
+"our dear nation";"PPZ JJ NN";3;1;0,008
+"our defence forces";"PPZ NN NNS";3;1;0,008
+"our defense";"PPZ NN";2;1;0,008
+"our department";"PPZ NP";2;1;0,008
+"our dialogue";"PPZ NN";2;1;0,008
+"our district";"PPZ NN";2;1;0,008
+"our education system";"PPZ NN NN";3;1;0,008
+"our educational sector";"PPZ JJ NN";3;1;0,008
+"our estates";"PPZ NNS";2;1;0,008
+"our europe";"PPZ NP";2;1;0,008
+"our european agriculture";"PPZ JJ NN";3;1;0,008
+"our evergreen state";"PPZ NP NP";3;1;0,008
+"our expeditionary capability";"PPZ JJ NN";3;1;0,008
+"our fair city";"PPZ JJ NN";3;1;0,008
+"our farmer''s";"PPZ NPZ";2;1;0,008
+"our fight song";"PPZ NN NN";3;1;0,008
+"our flag''s sales";"PPZ NNZ NNS";3;1;0,008
+"our galaxy";"PPZ NN";2;1;0,008
+"our gardens smell";"PPZ NNS VVP";3;1;0,008
+"our government";"PPZ NP";2;1;0,008
+"our government institutions";"PPZ NN NNS";3;1;0,008
+"our great city";"PPZ JJ NN";3;1;0,008
+"our great nation";"PPZ JJ NN";3;1;0,008
+"our great state";"PPZ JJ NN";3;1;0,008
+"our hbcus";"PPZ NP";2;1;0,008
+"our health care";"PPZ NN NN";3;1;0,008
+"our health care";"PPZ NP NP";3;1;0,008
+"our health system";"PPZ NN NN";3;1;0,008
+"our healthcare system";"PPZ NN NN";3;1;0,008
+"our hemisphere";"PPZ NN";2;1;0,008
+"our high streets";"PPZ JJ NNS";3;1;0,008
+"our highways";"PPZ NNS";2;1;0,008
+"our homeland";"PPZ NN";2;1;0,008
+"our income";"PPZ NN";2;1;0,008
+"our inner cities";"PPZ JJ NNS";3;1;0,008
+"our internet";"PPZ NN";2;1;0,008
+"our jobs";"PPZ NNS";2;1;0,008
+"our lake";"PPZ NN";2;1;0,008
+"our lawn";"PPZ NN";2;1;0,008
+"our lawsuits";"PPZ NNS";2;1;0,008
+"our legal immigration";"PPZ JJ NN";3;1;0,008
+"our little town";"PPZ JJ NN";3;1;0,008
+"our markets";"PPZ NNS";2;1;0,008
+"our marriage be";"PPZ NN VB";3;1;0,008
+"our mental health";"PPZ JJ NN";3;1;0,008
+"our moose";"PPZ NN";2;1;0,008
+"our mssn oau";"PPZ NP NP";3;1;0,008
+"our music awards";"PPZ NN VVZ";3;1;0,008
+"our name";"PPZ NN";2;1;0,008
+"our national parks";"PPZ NP NP";3;1;0,008
+"our nations";"PPZ NP";2;1;0,008
+"our navy";"PPZ NP";2;1;0,008
+"our neighborhoods";"PPZ NNS";2;1;0,008
+"our oceans truly";"PPZ NNS RB";3;1;0,008
+"our olympic teams";"PPZ JJ NNS";3;1;0,008
+"our partnership";"PPZ NN";2;1;0,008
+"our party";"PPZ NP";2;1;0,008
+"our pensions";"PPZ NNS";2;1;0,008
+"our plane";"PPZ NN";2;1;0,008
+"our plant";"PPZ NN";2;1;0,008
+"our portfolios";"PPZ NNS";2;1;0,008
+"our promised land";"PPZ VVN NN";3;1;0,008
+"our public schools";"PPZ JJ NNS";3;1;0,008
+"our region";"PPZ NN";2;1;0,008
+"our relations";"PPZ NNS";2;1;0,008
+"our relationship";"PPZ NN";2;1;0,008
+"our restaurant";"PPZ NN";2;1;0,008
+"our retirements";"PPZ NNS";2;1;0,008
+"our rooms look";"PPZ NNS VVP";3;1;0,008
+"our royal navy";"PPZ NP NP";3;1;0,008
+"our rugby";"PPZ NN";2;1;0,008
+"our school";"PPZ NP";2;1;0,008
+"our school district";"PPZ NN NN";3;1;0,008
+"our school lunches";"PPZ NN NNS";3;1;0,008
+"our smart phones";"PPZ JJ NNS";3;1;0,008
+"our societies";"PPZ NNS";2;1;0,008
+"our society";"PPZ NN";2;1;0,008
+"our sporting world";"PPZ NN NN";3;1;0,008
+"our state''s economy";"PPZ NNZ NN";3;1;0,008
+"our states";"PPZ NNS";2;1;0,008
+"our streets";"PPZ NNS";2;1;0,008
+"our team";"PPZ NP";2;1;0,008
+"our terrorists";"PPZ NNS";2;1;0,008
+"our tm system";"PPZ JJ NN";3;1;0,008
+"our toilets";"PPZ NNS";2;1;0,008
+"our towns";"PPZ NNS";2;1;0,008
+"our tree lights";"PPZ NN NP";3;1;0,008
+"our va";"PPZ NP";2;1;0,008
+"our vice presidency";"PPZ JJ NN";3;1;0,008
+"our water";"PPZ NP";2;1;0,008
+"our waters";"PPZ NP";2;1;0,008
+"our weather industry";"PPZ NN NN";3;1;0,008
+"our welfare system";"PPZ NN NN";3;1;0,008
+"our wonderful country";"PPZ JJ NN";3;1;0,008
+"our yards";"PPZ NNS";2;1;0,008
+"our zimbabwe";"PPZ NP";2;1;0,008
+"our zoo";"PPZ NN";2;1;0,008
+"out bridge";"RP NN";2;1;0,008
+"out country";"RP NN";2;1;0,008
+"out make america";"RP NP NP";3;1;0,008
+"out planet";"IN NN";2;1;0,008
+"outdoor screenings";"JJ NNS";2;1;0,008
+"oval office addresses";"JJ NP NNS";3;1;0,008
+"owen farrell";"NP NP";2;1;0,008
+"owning a gun";"VVG DT NN";3;1;0,008
+"oxford nightlife";"NP NN";2;1;0,008
+"oyo state";"NP NN";2;1;0,008
+"packaged foods";"VVN NNS";2;1;0,008
+"paddy ''s";"NP VBZ";2;1;0,008
+"paden city";"NP NP";2;1;0,008
+"paint jobs";"NN NP";2;1;0,008
+"pakistan the";"NP DT";2;1;0,008
+"pakistani music";"JJ NN";2;1;0,008
+"palm beach";"NP NP";2;1;0,008
+"palm oil";"NP NP";2;1;0,008
+"palm pilots";"NP NNS";2;1;0,008
+"papa john ''s";"NP NP VBZ";3;1;0,008
+"papal drip";"JJ NN";2;1;0,008
+"paris fashion week";"NP NP NP";3;1;0,008
+"parisian fashion";"JJ NN";2;1;0,008
+"park city";"NP NP";2;1;0,008
+"park square";"NP NP";2;1;0,008
+"part of america";"NN IN NP";3;1;0,008
+"particular geographic areas";"JJ JJ NNS";3;1;0,008
+"parts of europe";"NNS IN NP";3;1;0,008
+"party conventions";"NN NNS";2;1;0,008
+"party games";"NN NNS";2;1;0,008
+"pat downs";"JJ NNS";2;1;0,008
+"patent courts";"NN NNS";2;1;0,008
+"patient look";"JJ NN";2;1;0,008
+"patty melts";"NP VVZ";2;1;0,008
+"pawleys creek";"NP NP";2;1;0,008
+"pc gaming";"NN NN";2;1;0,008
+"penn state football";"NP NP NP";3;1;0,008
+"penn station";"NP NP";2;1;0,008
+"pennsylvania avenue";"NP NP";2;1;0,008
+"pennsylvania republicans";"NP NPS";2;1;0,008
+"people movers";"NNS NNS";2;1;0,008
+"perry noble";"NP JJ";2;1;0,008
+"personal branding";"JJ VVG";2;1;0,008
+"personal data";"JJ NNS";2;1;0,008
+"pete rose";"NP NP";2;1;0,008
+"petrol engines";"NN NNS";2;1;0,008
+"pharma giant";"NN NN";2;1;0,008
+"philadelphia basketball";"NP NN";2;1;0,008
+"philadelphia sports";"NP NPS";2;1;0,008
+"phillies lineup";"NP NN";2;1;0,008
+"phoenix rally";"NP VV";2;1;0,008
+"phone cameras";"NN NNS";2;1;0,008
+"physical keyboards";"NP VVZ";2;1;0,008
+"pierogi fest";"NP NN";2;1;0,008
+"pima county";"NP NP";2;1;0,008
+"pine crest";"NP NP";2;1;0,008
+"pirates become";"NNS VV";2;1;0,008
+"pitt meadows";"NP NP";2;1;0,008
+"pizza and pasta";"NP CC NN";3;1;0,008
+"placeholder text";"NN NN";2;1;0,008
+"plaid shirts";"JJ NNS";2;1;0,008
+"plane food";"NP NP";2;1;0,008
+"plastic straws";"JJ NNS";2;1;0,008
+"plumbers'' merchants";"NNSZ NNS";2;1;0,008
+"poisoning men";"NN NNS";2;1;0,008
+"political parties";"NP VVZ";2;1;0,008
+"political party conventions";"JJ NN NNS";3;1;0,008
+"political science";"JJ NN";2;1;0,008
+"political science";"NP NP";2;1;0,008
+"politicians'' pockets";"NNSZ NNS";2;1;0,008
+"poole feel";"NP VV";2;1;0,008
+"poor old presidio";"JJ JJ NN";3;1;0,008
+"pop culture";"JJ NN";2;1;0,008
+"pop culture";"NP NP";2;1;0,008
+"pop music";"JJ NN";2;1;0,008
+"port alberni";"NP NP";2;1;0,008
+"port arthur";"NP NP";2;1;0,008
+"port dalhousie";"NP NP";2;1;0,008
+"port henry";"NP NP";2;1;0,008
+"port of spain";"NP IN NP";3;1;0,008
+"port richmond";"NP NP";2;1;0,008
+"portage and main";"NP CC NP";3;1;0,008
+"post office";"NP NP";2;1;0,008
+"post-pandemic america";"JJ NP";2;1;0,008
+"postal service";"NP NP";2;1;0,008
+"pow wow";"NP VV";2;1;0,008
+"power 90";"NP CD";2;1;0,008
+"power rangers";"NP NNS";2;1;0,008
+"precious metals";"JJ NNS";2;1;0,008
+"president''s america";"NPZ NP";2;1;0,008
+"presidential coin";"JJ NN";2;1;0,008
+"presidential health";"JJ NN";2;1;0,008
+"presidential libraries";"JJ NNS";2;1;0,008
+"presidential mercy";"JJ NN";2;1;0,008
+"press conferences";"NN NNS";2;1;0,008
+"pride month";"NP NN";2;1;0,008
+"primary care";"JJ NN";2;1;0,008
+"primary school";"JJ NP";2;1;0,008
+"prince albert";"NP NP";2;1;0,008
+"priority honda";"NP NP";2;1;0,008
+"privacy policies";"NN NNS";2;1;0,008
+"private prisons";"JJ NNS";2;1;0,008
+"probable cause hearings";"JJ NN NNS";3;1;0,008
+"product design";"NN NN";2;1;0,008
+"professional wrestling";"JJ VVG";2;1;0,008
+"prog rock";"NN NN";2;1;0,008
+"prog rock";"NP NP";2;1;0,008
+"prosperous nations";"JJ NNS";2;1;0,008
+"protein taste";"NN NN";2;1;0,008
+"public broadcasting";"JJ NN";2;1;0,008
+"public corruption";"JJ NN";2;1;0,008
+"public houses";"JJ NNS";2;1;0,008
+"public radio";"JJ NN";2;1;0,008
+"public relations";"JJ NNS";2;1;0,008
+"public school lunches";"JJ NN NNS";3;1;0,008
+"public works";"JJ NNS";2;1;0,008
+"pumpkin carving";"NN VVG";2;1;0,008
+"punjab agriculture";"NP NP";2;1;0,008
+"puppy mills";"NN NNS";2;1;0,008
+"puppy mills";"NN NP";2;1;0,008
+"pure bloods";"JJ NNS";2;1;0,008
+"python networking";"NN VVG";2;1;0,008
+"quantum indistinguishability";"NP NN";2;1;0,008
+"r. kelly";"NP NP";2;1;0,008
+"race liveries";"NN NNS";2;1;0,008
+"racial discrimination";"JJ NN";2;1;0,008
+"racial liberalism";"JJ NN";2;1;0,008
+"radamel falcao";"NP NP";2;1;0,008
+"radio websites";"NP NP";2;1;0,008
+"raising a family";"VVG DT NN";3;1;0,008
+"randall pearson";"NP NP";2;1;0,008
+"randy orton";"NP NP";2;1;0,008
+"ravens dbs";"NP NP";2;1;0,008
+"ray rice";"NP NP";2;1;0,008
+"raytheon''s stock prices";"NPZ NN NNS";3;1;0,008
+"reading fiction";"NN NN";2;1;0,008
+"real estate investing";"NP NP NN";3;1;0,008
+"real faces";"JJ NNS";2;1;0,008
+"real housewives";"JJ NNS";2;1;0,008
+"real valladolid";"NP NP";2;1;0,008
+"real women";"JJ NNS";2;1;0,008
+"red barn";"NP NP";2;1;0,008
+"red devils";"NP NP";2;1;0,008
+"redskins fans";"NNS NNS";2;1;0,008
+"reefer madness";"NN NN";2;1;0,008
+"religious freedom";"JJ NP";2;1;0,008
+"religious liberty";"JJ NN";2;1;0,008
+"remote work";"JJ NN";2;1;0,008
+"remote work";"JJ NP";2;1;0,008
+"renting if not";"VVG IN RB";3;1;0,008
+"republicans look";"NPS NP";2;1;0,008
+"retail banking";"JJ NN";2;1;0,008
+"revolutionary france";"JJ NP";2;1;0,008
+"rhythm action";"NN NP";2;1;0,008
+"richard nixon";"NP NP";2;1;0,008
+"rick astley";"NP NP";2;1;0,008
+"rio grande county";"NP NP NP";3;1;0,008
+"rio rancho";"NP NP";2;1;0,008
+"rip''s america";"NPZ NP";2;1;0,008
+"ripe durian";"JJ NN";2;1;0,008
+"rivers state";"NNS NN";2;1;0,008
+"rock music";"NP NN";2;1;0,008
+"rock ridge";"NP NP";2;1;0,008
+"rocket fuel";"NN NN";2;1;0,008
+"rocky ''s shorts";"JJ VBZ NNS";3;1;0,008
+"roger mukasa";"NP NP";2;1;0,008
+"rokel and salone";"NP CC NP";3;1;0,008
+"roller coasters";"NP NNS";2;1;0,008
+"roman civilization";"JJ NN";2;1;0,008
+"roman empire";"NP NP";2;1;0,008
+"romance and families";"NN CC NNS";3;1;0,008
+"rome america";"NP NP";2;1;0,008
+"ronald mcdonald look";"NP NP VVP";3;1;0,008
+"rooftop koreans";"NN NPS";2;1;0,008
+"rot this huge";"VV DT JJ";3;1;0,008
+"rotary aircraft";"JJ NP";2;1;0,008
+"round table";"NP NP";2;1;0,008
+"route 82 roundabout";"NP CD NN";3;1;0,008
+"royal cork";"NP NP";2;1;0,008
+"royals review";"NNS NP";2;1;0,008
+"rs 100 note";"NP CD NN";3;1;0,008
+"rss feeds";"NP VVZ";2;1;0,008
+"rule 11";"NP CD";2;1;0,008
+"rural india";"JJ NP";2;1;0,008
+"rural mexico";"JJ NP";2;1;0,008
+"russia not just";"NP RB RB";3;1;0,008
+"russia than america";"NP IN NP";3;1;0,008
+"russian ally china";"NP NP NP";3;1;0,008
+"russian tv";"NP NP";2;1;0,008
+"russian-american relations";"JJ NNS";2;1;0,008
+"russian-american relations";"NN NNS";2;1;0,008
+"russo-american relations";"NP NPS";2;1;0,008
+"rust-belt manufacturing";"NP NP";2;1;0,008
+"rutgers basketball";"NP NP";2;1;0,008
+"rye bread";"NN NN";2;1;0,008
+"s''pore football";"NP NN";2;1;0,008
+"s.c. primaries";"NP NNS";2;1;0,008
+"sabah and malaysia";"NP CC NP";3;1;0,008
+"safari rally";"NN NN";2;1;0,008
+"safe driving";"JJ NN";2;1;0,008
+"saint tropez";"NP NP";2;1;0,008
+"salt lake city";"NP NP NP";3;1;0,008
+"san bernardino";"NP NP";2;1;0,008
+"san fernando";"NP NP";2;1;0,008
+"san joaquin county";"NP NP NP";3;1;0,008
+"san jose";"NP NP";2;1;0,008
+"san juan county";"NP NP NN";3;1;0,008
+"san marcos";"NP NP";2;1;0,008
+"santa barbara";"NP NP";2;1;0,008
+"santa claus";"NP NP";2;1;0,008
+"santa cruz exceptionalism";"NP NP NN";3;1;0,008
+"santa monica";"NP NP";2;1;0,008
+"santa''s workshop";"NPZ NN";2;1;0,008
+"santo marco";"NP NP";2;1;0,008
+"sarasota bay";"NP NP";2;1;0,008
+"saturday night";"NP NN";2;1;0,008
+"saturday night live";"NP NN NP";3;1;0,008
+"saturday nights";"NP NNS";2;1;0,008
+"sawdust days";"NN NNS";2;1;0,008
+"sc villa";"NP NP";2;1;0,008
+"scholarly publishing";"JJ NN";2;1;0,008
+"school dress codes";"NN NN NNS";3;1;0,008
+"school food";"NN NN";2;1;0,008
+"school food";"NP NP";2;1;0,008
+"school shootings";"NN NNS";2;1;0,008
+"science fiction";"NP NN";2;1;0,008
+"scientific debate";"JJ NN";2;1;0,008
+"scottish education";"JJ NN";2;1;0,008
+"scottish schools";"JJ NNS";2;1;0,008
+"sean spicer";"NP NP";2;1;0,008
+"sears and kmart";"NP CC NP";3;1;0,008
+"seaside towns";"NN NNS";2;1;0,008
+"season 11";"NP CD";2;1;0,008
+"season edits";"NN VVZ";2;1;0,008
+"seattle cafes";"NP NNS";2;1;0,008
+"second place";"NP NP";2;1;0,008
+"secular israel";"JJ NP";2;1;0,008
+"securities fraud";"NPS NP";2;1;0,008
+"seminole football";"NP NN";2;1;0,008
+"senior sex";"JJ NN";2;1;0,008
+"serial killers";"JJ NNS";2;1;0,008
+"serve and volley";"VV CC VV";3;1;0,008
+"settler colonialism";"NN NN";2;1;0,008
+"sex discrimination";"NN NN";2;1;0,008
+"sex feel";"NN VVP";2;1;0,008
+"shad planking";"NP VVG";2;1;0,008
+"shah rukh''s films";"NP NPZ NNS";3;1;0,008
+"shareholder activism";"NN NN";2;1;0,008
+"shark fishing";"NP NN";2;1;0,008
+"shasta county";"NP NP";2;1;0,008
+"sheep prices";"NP NP";2;1;0,008
+"sheffield united";"NP NP";2;1;0,008
+"shenzhen comedy";"NP NN";2;1;0,008
+"shooting brakes";"VVG NNS";2;1;0,008
+"short course triathlon";"NP NP NP";3;1;0,008
+"short selling";"NP NP";2;1;0,008
+"short shorts";"JJ NNS";2;1;0,008
+"short-track racing";"NN VVG";2;1;0,008
+"shortwood united";"NP NP";2;1;0,008
+"shower heads";"NN NNS";2;1;0,008
+"sierra leone";"NN NN";2;1;0,008
+"silent films";"JJ NNS";2;1;0,008
+"silver springs";"NP NP";2;1;0,008
+"singapore football";"NP NP";2;1;0,008
+"singapore''s cbd";"NPZ JJ";2;1;0,008
+"sir christopher wren";"NP NP NP";3;1;0,008
+"six packs";"CD NNS";2;1;0,008
+"sixth street";"NP NP";2;1;0,008
+"skilled nursing";"JJ NN";2;1;0,008
+"skinny jeans";"JJ NNS";2;1;0,008
+"sky 14";"NP CD";2;1;0,008
+"slam dunks";"NN VVZ";2;1;0,008
+"sligo leader";"NP NP";2;1;0,008
+"small stockholders feel";"JJ NNS VVP";3;1;0,008
+"small suv sales";"JJ NP NNS";3;1;0,008
+"smartphone audio";"NP JJ";2;1;0,008
+"smartphone cameras";"NN NNS";2;1;0,008
+"sme exporting";"NP VVG";2;1;0,008
+"smk st. teresa";"NP NP NP";3;1;0,008
+"snake oil";"NN NN";2;1;0,008
+"snow clearing";"NN NN";2;1;0,008
+"snow clearing";"NN VVG";2;1;0,008
+"snow days";"NP NPS";2;1;0,008
+"social care";"JJ NN";2;1;0,008
+"social care";"NP NP";2;1;0,008
+"social conservatism";"NP NN";2;1;0,008
+"social secruity";"NP NP";2;1;0,008
+"some country";"DT NN";2;1;0,008
+"someone else";"NN RB";2;1;0,008
+"something as";"NN IN";2;1;0,008
+"something else";"NN RB";2;1;0,008
+"sonic the hedgehog";"JJ DT NN";3;1;0,008
+"south african cricket";"NP JJ NN";3;1;0,008
+"south african football";"JJ JJ NN";3;1;0,008
+"south amboy";"NP NP";2;1;0,008
+"south caucasus";"NP NP";2;1;0,008
+"south dakota";"NP NP";2;1;0,008
+"south park";"NP NP";2;1;0,008
+"southern baptists";"JJ NNS";2;1;0,008
+"southern california";"NP NP";2;1;0,008
+"southern ireland";"NP NP";2;1;0,008
+"soviet communism";"JJ NN";2;1;0,008
+"soviet propaganda";"JJ NN";2;1;0,008
+"soviet union";"NP NP";2;1;0,008
+"space exploration";"NN NN";2;1;0,008
+"space program";"NN NN";2;1;0,008
+"space warfare";"NN NN";2;1;0,008
+"spam filters";"NN NNS";2;1;0,008
+"special interests";"JJ NNS";2;1;0,008
+"special relationship";"JJ NN";2;1;0,008
+"spider-man video games";"NP NN NNS";3;1;0,008
+"spidey movies";"NP NNS";2;1;0,008
+"sports news";"NNS NN";2;1;0,008
+"sports talk";"NNS VV";2;1;0,008
+"sports talk";"NP NP";2;1;0,008
+"sports talk";"NPS NP";2;1;0,008
+"sports trades";"NPS VVZ";2;1;0,008
+"spring break";"NP VV";2;1;0,008
+"springfield township";"NP NP";2;1;0,008
+"square dancing";"JJ NN";2;1;0,008
+"sri lankan cricket";"NP NP NN";3;1;0,008
+"sri lankan fielding";"NP NP VVG";3;1;0,008
+"st george illawarra";"NP NP NP";3;1;0,008
+"st georges";"NP NPS";2;1;0,008
+"st james'' park";"NP NPZ NP";3;1;0,008
+"st patrick''s day";"NP NPZ NP";3;1;0,008
+"st. john ''s";"NP NP VBZ";3;1;0,008
+"stafford township";"NP NP";2;1;0,008
+"stand up";"VV RP";2;1;0,008
+"standard oil";"NP NP";2;1;0,008
+"standardized tests";"JJ NNS";2;1;0,008
+"star wars";"NP NNS";2;1;0,008
+"starling city";"NP NP";2;1;0,008
+"start-up america";"JJ NP";2;1;0,008
+"startups financing";"NNS VVG";2;1;0,008
+"state energy companies";"NN NN NNS";3;1;0,008
+"state legislatures";"NN NNS";2;1;0,008
+"state street";"NP NP";2;1;0,008
+"state-of-disaster-declared algonquin";"JJ JJ";2;1;0,008
+"station wagons";"NN NNS";2;1;0,008
+"sterling football";"NN NN";2;1;0,008
+"stock pickers";"NN NNS";2;1;0,008
+"stock splits";"NN NNS";2;1;0,008
+"stoke city";"NP NP";2;1;0,008
+"strawberry canyon";"NP NP";2;1;0,008
+"stylus input";"NN NN";2;1;0,008
+"such a dystopia";"PDT DT NN";3;1;0,008
+"such an dystopia";"PDT DT NN";3;1;0,008
+"summer camps not";"NN NNS RB";3;1;0,008
+"summer school";"NP NP";2;1;0,008
+"summit township";"NP NP";2;1;0,008
+"sunny isles";"NP NP";2;1;0,008
+"super bowl commercials";"NP NP NNS";3;1;0,008
+"super heroes";"JJ NNS";2;1;0,008
+"supersport united";"NP NP";2;1;0,008
+"supervised pretraining";"JJ NN";2;1;0,008
+"supply chains";"NP NNS";2;1;0,008
+"sure america gets";"JJ NP VVZ";3;1;0,008
+"sure everything feels";"JJ NN VVZ";3;1;0,008
+"sure it feels";"JJ PP VVZ";3;1;0,008
+"sure nrm becomes";"JJ NP VVZ";3;1;0,008
+"sure ohio is";"JJ NP VBZ";3;1;0,008
+"sure osun is";"JJ NP VBZ";3;1;0,008
+"survival games";"NN NNS";2;1;0,008
+"swiss made";"NP NP";2;1;0,008
+"sydney feel";"NP VV";2;1;0,008
+"sydney night-life";"NP NN";2;1;0,008
+"syracuse football";"NP NP";2;1;0,008
+"systemic risk";"JJ NN";2;1;0,008
+"tablet cameras";"NN NNS";2;1;0,008
+"taiping tourism";"NP NN";2;1;0,008
+"taking a dump";"VVG DT NN";3;1;0,008
+"tanga tanga";"NN NNS";2;1;0,008
+"tax inspectors";"NN NNS";2;1;0,008
+"tax policy";"NN NN";2;1;0,008
+"tax shelters";"NP NNS";2;1;0,008
+"taylor swift";"NP NP";2;1;0,008
+"teaching in n.c.";"NN IN NP";3;1;0,008
+"teardrop trailers";"NN NNS";2;1;0,008
+"tech bubbles";"NP NNS";2;1;0,008
+"tech ed classics";"NN NN NNS";3;1;0,008
+"tech gadgets";"NN NNS";2;1;0,008
+"tech upgrades";"NN NNS";2;1;0,008
+"teen mom";"JJ NP";2;1;0,008
+"teen pregnancy numbers";"JJ NN NNS";3;1;0,008
+"teen rebellion";"JJ NN";2;1;0,008
+"teen titans";"JJ NNS";2;1;0,008
+"telecom italia";"NP NP";2;1;0,008
+"terra state";"NP NP";2;1;0,008
+"test matches";"NN NNS";2;1;0,008
+"thai patterns";"JJ NNS";2;1;0,008
+"thanksgiving lessons";"NP NNS";2;1;0,008
+"that africa";"THAT NP";2;1;0,008
+"that bank accounts";"DT NN VVZ";3;1;0,008
+"that body";"DT NN";2;1;0,008
+"that brand";"THAT NN";2;1;0,008
+"that column";"DT NN";2;1;0,008
+"that company";"DT NN";2;1;0,008
+"that defense";"THAT NP";2;1;0,008
+"that defense look";"DT NN VVP";3;1;0,008
+"that destiny";"DT NN";2;1;0,008
+"that guy look";"DT NN VVP";3;1;0,008
+"that intersection";"DT NN";2;1;0,008
+"that look";"DT NN";2;1;0,008
+"that nipple";"DT NN";2;1;0,008
+"that place";"DT NN";2;1;0,008
+"that unit";"DT NN";2;1;0,008
+"that university";"DT NN";2;1;0,008
+"the 108";"DT CD";2;1;0,008
+"the 125-pound division";"DT JJ NN";3;1;0,008
+"the 135-pound division";"DT JJ NN";3;1;0,008
+"the 1800s";"DT NNS";2;1;0,008
+"the 1920s";"DT NNS";2;1;0,008
+"the 1950s";"DT NNS";2;1;0,008
+"the 19th century";"DT JJ NN";3;1;0,008
+"the 2018 camry";"DT CD NP";3;1;0,008
+"the 2nd amendment";"DT JJ NN";3;1;0,008
+"the 2nd amendment";"DT JJ NP";3;1;0,008
+"the 3-6-1 oilers";"DT CD NNS";3;1;0,008
+"the 49ers";"DT JJ";2;1;0,008
+"the 49ers offense";"DT JJ NN";3;1;0,008
+"the 49th precinct";"DT JJ NN";3;1;0,008
+"the 69rs";"DT JJ";2;1;0,008
+"the @nhl";"DT NNS";2;1;0,008
+"the a''s";"DT NPZ";2;1;0,008
+"the a.f.c.";"DT NP";2;1;0,008
+"the aca''s popularity";"DT NPZ NN";3;1;0,008
+"the acreage";"DT NN";2;1;0,008
+"the aes sedai";"DT NP NP";3;1;0,008
+"the afl";"DT NP";2;1;0,008
+"the african savannah";"DT JJ NN";3;1;0,008
+"the agriculture department";"DT NN NN";3;1;0,008
+"the ailing industry";"DT JJ NN";3;1;0,008
+"the air force";"DT NP NP";3;1;0,008
+"the algorithm";"DT NN";2;1;0,008
+"the all-star game";"DT JJ NP";3;1;0,008
+"the alpha quadrant";"DT NP NP";3;1;0,008
+"the amazon";"DT NP";2;1;0,008
+"the ambassador";"DT NP";2;1;0,008
+"the america''s cup";"DT NPZ NP";3;1;0,008
+"the america-hungary relation";"DT JJ NN";3;1;0,008
+"the america-israel relationship";"DT NP NN";3;1;0,008
+"the american";"DT JJ";2;1;0,008
+"the american";"DT NP";2;1;0,008
+"the american church";"DT NP NP";3;1;0,008
+"the american civilization";"DT JJ NN";3;1;0,008
+"the american herd";"DT NP NP";3;1;0,008
+"the american internet";"DT NP NP";3;1;0,008
+"the american left";"DT NP NP";3;1;0,008
+"the american military";"DT JJ JJ";3;1;0,008
+"the american musical";"DT JJ JJ";3;1;0,008
+"the american regime";"DT JJ NN";3;1;0,008
+"the american steel";"DT JJ NN";3;1;0,008
+"the american union";"DT JJ NN";3;1;0,008
+"the anc";"DT NP";2;1;0,008
+"the angels";"DT NPS";2;1;0,008
+"the anglo-american relationship";"DT JJ NN";3;1;0,008
+"the anglosphere";"DT NP";2;1;0,008
+"the anthill";"DT NN";2;1;0,008
+"the app";"DT NP";2;1;0,008
+"the app store";"NP NP NP";3;1;0,008
+"the arena";"DT NN";2;1;0,008
+"the arsht";"DT NP";2;1;0,008
+"the art world";"DT NP NP";3;1;0,008
+"the auto industry";"DT NN NN";3;1;0,008
+"the baggy green";"DT JJ NP";3;1;0,008
+"the bahamas";"DT NPS";2;1;0,008
+"the bailout";"DT NN";2;1;0,008
+"the bantamweight division";"DT NN NN";3;1;0,008
+"the bar";"DT NN";2;1;0,008
+"the bbc show";"DT NP NN";3;1;0,008
+"the bcci";"DT NP";2;1;0,008
+"the bdp";"DT NP";2;1;0,008
+"the beach";"DT NN";2;1;0,008
+"the bears'' defense";"DT NPSZ NN";3;1;0,008
+"the bengals";"DT NP";2;1;0,008
+"the bible";"DT NN";2;1;0,008
+"the big 12";"DT NP CD";3;1;0,008
+"the big 5";"DT NP CD";3;1;0,008
+"the big bash";"DT NP NP";3;1;0,008
+"the big east";"DT NP NP";3;1;0,008
+"the big mac";"DT NP NP";3;1;0,008
+"the big man";"DT JJ NN";3;1;0,008
+"the big orange";"DT NP NP";3;1;0,008
+"the bill";"DT NP";2;1;0,008
+"the black country";"DT NP NP";3;1;0,008
+"the black race";"DT JJ NN";3;1;0,008
+"the block";"DT NN";2;1;0,008
+"the blue oval";"DT NP NN";3;1;0,008
+"the blue party";"DT JJ NN";3;1;0,008
+"the blues";"DT NP";2;1;0,008
+"the bn";"DT NP";2;1;0,008
+"the bolts";"DT NNS";2;1;0,008
+"the booths";"DT NNS";2;1;0,008
+"the bop";"DT NN";2;1;0,008
+"the border";"DT NN";2;1;0,008
+"the boston celtics";"DT NP NNS";3;1;0,008
+"the bounce network";"DT NN NN";3;1;0,008
+"the bowl";"DT NP";2;1;0,008
+"the bowl season";"DT NN NN";3;1;0,008
+"the box";"DT NP";2;1;0,008
+"the boy scouts";"DT NP VVZ";3;1;0,008
+"the brand";"DT NP";2;1;0,008
+"the breakfast show";"DT NN NN";3;1;0,008
+"the brickyard";"DT NN";2;1;0,008
+"the brickyard 400";"DT NN CD";3;1;0,008
+"the brit awards";"DT NP NNS";3;1;0,008
+"the british empire";"DT JJ NN";3;1;0,008
+"the broadcast";"DT NP";2;1;0,008
+"the bronx";"DT NP";2;1;0,008
+"the bruins";"DT NP";2;1;0,008
+"the bsc space";"DT NP NN";3;1;0,008
+"the bubonic plague";"DT JJ NN";3;1;0,008
+"the buffalo bills";"DT NP NNS";3;1;0,008
+"the buffs";"DT NNS";2;1;0,008
+"the burgue";"DT NP";2;1;0,008
+"the business world";"DT NN NN";3;1;0,008
+"the byzantine empire";"DT JJ NP";3;1;0,008
+"the caley";"DT NP";2;1;0,008
+"the canadiens";"DT NP";2;1;0,008
+"the canes";"DT NP";2;1;0,008
+"the canucks";"DT NNS";2;1;0,008
+"the capital";"DT NN";2;1;0,008
+"the caps";"DT NNS";2;1;0,008
+"the car";"DT NN";2;1;0,008
+"the car look";"DT NN VVP";3;1;0,008
+"the caribbean";"DT NP";2;1;0,008
+"the caricom civilization";"DT NP NN";3;1;0,008
+"the carolinas";"DT NPS";2;1;0,008
+"the cattle business";"DT NNS NN";3;1;0,008
+"the cattle market";"DT NNS NN";3;1;0,008
+"the cavs";"DT NP";2;1;0,008
+"the ccii";"DT NP";2;1;0,008
+"the cdc";"DT NP";2;1;0,008
+"the cdu";"DT NP";2;1;0,008
+"the ceremonial";"DT JJ";2;1;0,008
+"the cfl";"DT NP";2;1;0,008
+"the chair";"DT NN";2;1;0,008
+"the chamber";"DT NN";2;1;0,008
+"the champions league";"DT NNS NP";3;1;0,008
+"the chaplain corps";"DT NN NN";3;1;0,008
+"the character";"DT NN";2;1;0,008
+"the chargers";"DT NNS";2;1;0,008
+"the charlotte hornets";"DT NP NNS";3;1;0,008
+"the cheese aisle";"DT NN NN";3;1;0,008
+"the chiefs";"DT NP";2;1;0,008
+"the chinese nation";"DT JJ NN";3;1;0,008
+"the chinese people";"DT JJ NNS";3;1;0,008
+"the cia";"DT NP";2;1;0,008
+"the city council";"DT NN NN";3;1;0,008
+"the city streets";"DT NN NNS";3;1;0,008
+"the classics";"DT NNS";2;1;0,008
+"the classrooms";"DT NNS";2;1;0,008
+"the club";"DT NP";2;1;0,008
+"the clubhouse";"DT NN";2;1;0,008
+"the cma awards";"DT NP NNS";3;1;0,008
+"the cnmi";"DT NP";2;1;0,008
+"the co-operative";"DT NN";2;1;0,008
+"the cobras";"DT NNS";2;1;0,008
+"the colony resort";"DT NP NP";3;1;0,008
+"the commonwealth";"DT NN";2;1;0,008
+"the commonwealth";"DT NP";2;1;0,008
+"the communist party";"DT NP NP";3;1;0,008
+"the community";"DT NP";2;1;0,008
+"the congressional picnic";"DT JJ NN";3;1;0,008
+"the constituency";"DT NN";2;1;0,008
+"the consumer division";"DT NN NN";3;1;0,008
+"the convention";"DT NN";2;1;0,008
+"the council";"DT NN";2;1;0,008
+"the country freedonia";"DT NN NP";3;1;0,008
+"the country really";"DT NN RB";3;1;0,008
+"the country''s game";"DT NNZ NN";3;1;0,008
+"the country''s kitchens";"DT NNZ NNS";3;1;0,008
+"the country''s past";"DT NNZ NN";3;1;0,008
+"the courts";"DT NNS";2;1;0,008
+"the cpdm";"DT NP";2;1;0,008
+"the credit card";"DT NN NN";3;1;0,008
+"the crocodile city";"DT NN NN";3;1;0,008
+"the cubs";"DT NP";2;1;0,008
+"the cultural exception";"DT JJ NN";3;1;0,008
+"the currie cup";"DT NP NP";3;1;0,008
+"the curved smartphone";"DT VVN NN";3;1;0,008
+"the czech republic";"DT JJ NN";3;1;0,008
+"the d-league";"DT NP";2;1;0,008
+"the da";"DT NN";2;1;0,008
+"the daily news";"DT NP NP";3;1;0,008
+"the daily stormer";"DT NP NP";3;1;0,008
+"the daleks";"DT NP";2;1;0,008
+"the dallas cowboys";"DT NP NPS";3;1;0,008
+"the dalmatian dog";"DT JJ NP";3;1;0,008
+"the dam";"DT NN";2;1;0,008
+"the dane";"DT NN";2;1;0,008
+"the danforth";"DT NP";2;1;0,008
+"the dark ages";"DT NP NPS";3;1;0,008
+"the davis cup";"DT NP NP";3;1;0,008
+"the dawsons";"DT NP";2;1;0,008
+"the dc universe";"DT NP NN";3;1;0,008
+"the dccu";"DT NP";2;1;0,008
+"the deadly practice";"DT JJ NN";3;1;0,008
+"the debates";"DT NNS";2;1;0,008
+"the defense";"DT NN";2;1;0,008
+"the democrats";"DT NPS";2;1;0,008
+"the denver broncos";"DT NP NNS";3;1;0,008
+"the depaul-marquette rivalry";"DT NP NN";3;1;0,008
+"the derby";"DT NP";2;1;0,008
+"the design";"DT NN";2;1;0,008
+"the desktop computer";"DT NP NP";3;1;0,008
+"the detroit tigers";"DT NP NNS";3;1;0,008
+"the dinner";"DT NN";2;1;0,008
+"the divided country";"DT VVN NN";3;1;0,008
+"the dock";"DT NP";2;1;0,008
+"the docks";"DT NNS";2;1;0,008
+"the dog pound";"DT NP NP";3;1;0,008
+"the doghouse";"DT NN";2;1;0,008
+"the dollar";"DT NP";2;1;0,008
+"the don";"DT NP";2;1;0,008
+"the donmar warehouse";"DT NP NP";3;1;0,008
+"the dow";"DT NP";2;1;0,008
+"the dunk contest";"DT VVP NN";3;1;0,008
+"the déise";"DT NP";2;1;0,008
+"the e.p.a.";"DT NP";2;1;0,008
+"the earth''s climate";"DT NNZ NN";3;1;0,008
+"the east";"DT JJ";2;1;0,008
+"the east village";"DT NP NP";3;1;0,008
+"the eastside band";"DT NP NN";3;1;0,008
+"the eclipse experience";"DT NP NN";3;1;0,008
+"the editorial page";"DT JJ NN";3;1;0,008
+"the education system";"DT NN NN";3;1;0,008
+"the el royale";"DT NP NP";3;1;0,008
+"the election";"DT NN";2;1;0,008
+"the electoral college";"DT JJ NP";3;1;0,008
+"the electorate";"DT NN";2;1;0,008
+"the embattled club";"DT JJ NN";3;1;0,008
+"the emmy ''s";"DT NP VBZ";3;1;0,008
+"the emmy awards";"DT NP NNS";3;1;0,008
+"the empire-builders'' world";"DT NNSZ NN";3;1;0,008
+"the ems strike";"DT NNS VVP";3;1;0,008
+"the energy business";"DT NN NN";3;1;0,008
+"the energy business";"DT NP NP";3;1;0,008
+"the energy department";"DT NP NP";3;1;0,008
+"the energy sector";"DT NN NN";3;1;0,008
+"the engine hum";"DT NN NN";3;1;0,008
+"the england team";"DT NP NN";3;1;0,008
+"the english language";"DT JJ NN";3;1;0,008
+"the english-speaking world";"DT JJ NN";3;1;0,008
+"the entire state";"DT JJ NN";3;1;0,008
+"the essay";"DT NN";2;1;0,008
+"the eu";"DT NP";2;1;0,008
+"the euro";"DT NN";2;1;0,008
+"the european economy";"DT JJ NN";3;1;0,008
+"the european science";"DT JJ NN";3;1;0,008
+"the european tour";"DT JJ NN";3;1;0,008
+"the european union";"DT JJ NP";3;1;0,008
+"the evans";"DT NP";2;1;0,008
+"the everglades";"DT NPS";2;1;0,008
+"the ex-im bank";"DT NP NP";3;1;0,008
+"the exclamation mark";"DT NN NN";3;1;0,008
+"the executive branch";"DT JJ NN";3;1;0,008
+"the export-import bank";"DT NP NP";3;1;0,008
+"the expressway";"DT NN";2;1;0,008
+"the f4";"DT NP";2;1;0,008
+"the fair";"DT JJ";2;1;0,008
+"the fallen giants";"DT VVN NNS";3;1;0,008
+"the fanposts";"DT NP";2;1;0,008
+"the fantastic four";"DT JJ NP";3;1;0,008
+"the farm";"DT NN";2;1;0,008
+"the fatherland";"DT NN";2;1;0,008
+"the fcc";"DT NP";2;1;0,008
+"the featherweight division";"DT NN NN";3;1;0,008
+"the feature";"DT NN";2;1;0,008
+"the federal bureaucracy";"DT JJ NN";3;1;0,008
+"the federal deficit";"DT JJ NN";3;1;0,008
+"the federal judiciary";"DT JJ NN";3;1;0,008
+"the festive season";"DT JJ NP";3;1;0,008
+"the filipino nation";"DT JJ NN";3;1;0,008
+"the first line";"DT JJ NN";3;1;0,008
+"the flash";"DT NP";2;1;0,008
+"the flu";"DT NN";2;1;0,008
+"the flyweight division";"DT NN NN";3;1;0,008
+"the football";"DT NN";2;1;0,008
+"the football program";"DT NN NN";3;1;0,008
+"the football team";"DT NN NN";3;1;0,008
+"the footy show";"DT NN NN";3;1;0,008
+"the force";"DT NP";2;1;0,008
+"the forex industry";"DT NN NN";3;1;0,008
+"the former truly";"DT JJ RB";3;1;0,008
+"the foundry";"DT NN";2;1;0,008
+"the fourteenth amendment";"DT JJ NP";3;1;0,008
+"the fps genre";"DT NP NN";3;1;0,008
+"the french nation";"DT JJ NN";3;1;0,008
+"the frontier";"DT NP";2;1;0,008
+"the fullback position";"DT NN NN";3;1;0,008
+"the fuller court";"DT NP NP";3;1;0,008
+"the future";"DT NN";2;1;0,008
+"the g.f.s.";"DT NP";2;1;0,008
+"the g.o.p.";"DT NP";2;1;0,008
+"the galaxy note";"DT NN NN";3;1;0,008
+"the gallows";"DT NNS";2;1;0,008
+"the gamelan";"DT NN";2;1;0,008
+"the games";"DT NPS";2;1;0,008
+"the gang";"DT NP";2;1;0,008
+"the gazette";"DT NP";2;1;0,008
+"the gdp";"DT NP";2;1;0,008
+"the genre";"DT NN";2;1;0,008
+"the german economy";"DT JJ NP";3;1;0,008
+"the german fatherland";"DT JJ NN";3;1;0,008
+"the german people";"DT JJ NP";3;1;0,008
+"the ghetto";"DT NN";2;1;0,008
+"the ghostbusters";"DT NNS";2;1;0,008
+"the giants";"DT NP";2;1;0,008
+"the giants offense";"DT NP NN";3;1;0,008
+"the glamour boys";"DT NN NNS";3;1;0,008
+"the global economy";"DT JJ NN";3;1;0,008
+"the global south";"DT NP NP";3;1;0,008
+"the gmx track";"DT NP NN";3;1;0,008
+"the gods";"DT NNS";2;1;0,008
+"the golden ratio";"DT NP NN";3;1;0,008
+"the golden state";"DT NP NP";3;1;0,008
+"the goldrush rally";"DT NN NP";3;1;0,008
+"the good place";"DT JJ NN";3;1;0,008
+"the gop convention";"DT NP NP";3;1;0,008
+"the grammys";"DT NP";2;1;0,008
+"the grampians";"DT NPS";2;1;0,008
+"the great basin";"DT NP NP";3;1;0,008
+"the great commission";"DT NP NP";3;1;0,008
+"the great hall";"DT NP NP";3;1;0,008
+"the great northeast";"DT NP NP";3;1;0,008
+"the great outdoors";"DT JJ RB";3;1;0,008
+"the great society";"DT JJ NN";3;1;0,008
+"the gses";"DT NNS";2;1;0,008
+"the gulf";"DT NN";2;1;0,008
+"the gun industry";"DT NN NN";3;1;0,008
+"the gunners";"DT NNS";2;1;0,008
+"the gyrojet";"DT NP";2;1;0,008
+"the halftime show";"DT NN NN";3;1;0,008
+"the hall";"DT NN";2;1;0,008
+"the hamburger";"DT NN";2;1;0,008
+"the han";"DT NP";2;1;0,008
+"the handmaid''s tale";"DT NNZ NP";3;1;0,008
+"the hashtag";"DT NN";2;1;0,008
+"the hdca";"DT NP";2;1;0,008
+"the heavyweight championship";"DT JJ NN";3;1;0,008
+"the heavyweight division";"DT JJ NP";3;1;0,008
+"the hegemon";"DT NP";2;1;0,008
+"the heritage foundation";"DT NP NP";3;1;0,008
+"the hev";"DT NP";2;1;0,008
+"the high school";"DT JJ NN";3;1;0,008
+"the high skies";"DT JJ NNS";3;1;0,008
+"the highlands";"DT NPS";2;1;0,008
+"the hilltop";"DT NN";2;1;0,008
+"the hogs";"DT NNS";2;1;0,008
+"the holiday";"DT NN";2;1;0,008
+"the hood";"NP NP";2;1;0,008
+"the hoosiers consistently";"DT NNS RB";3;1;0,008
+"the hornet";"DT NN";2;1;0,008
+"the hornets";"DT NNS";2;1;0,008
+"the horror genre";"DT NN NN";3;1;0,008
+"the hotel industry";"DT NN NN";3;1;0,008
+"the house smell";"DT NN NN";3;1;0,008
+"the hunger games";"DT NP NPS";3;1;0,008
+"the huskies";"DT NNS";2;1;0,008
+"the igbo nation";"DT NP NN";3;1;0,008
+"the indomitable lions";"DT JJ NP";3;1;0,008
+"the inland empire";"DT NP NP";3;1;0,008
+"the institution";"DT NP";2;1;0,008
+"the ipod";"DT NN";2;1;0,008
+"the iron range";"DT NP NP";3;1;0,008
+"the ironborn";"DT JJ";2;1;0,008
+"the islamic world";"DT JJ NN";3;1;0,008
+"the islanders";"DT NNS";2;1;0,008
+"the israeli left";"DT JJ VVN";3;1;0,008
+"the israelites";"DT NNS";2;1;0,008
+"the jackson name";"DT NP NN";3;1;0,008
+"the jaguars";"DT NNS";2;1;0,008
+"the jetigen";"DT NN";2;1;0,008
+"the jobs";"DT NNS";2;1;0,008
+"the jobs report";"DT NP NP";3;1;0,008
+"the joker";"DT NN";2;1;0,008
+"the jube";"DT NN";2;1;0,008
+"the justice league";"DT NP NP";3;1;0,008
+"the kalenjin nation";"DT NP NP";3;1;0,008
+"the kardashians";"DT NP";2;1;0,008
+"the kc area";"DT NP NN";3;1;0,008
+"the kick return";"DT NN NN";3;1;0,008
+"the kirov";"DT NP";2;1;0,008
+"the kitchen";"DT NN";2;1;0,008
+"the klingon empire";"DT NP NP";3;1;0,008
+"the kmt";"DT NP";2;1;0,008
+"the knights";"DT NP";2;1;0,008
+"the korean peninsula";"DT JJ NP";3;1;0,008
+"the kosel plaza";"DT NP NN";3;1;0,008
+"the kosel plaza";"DT NP NP";3;1;0,008
+"the kremlin";"DT NP";2;1;0,008
+"the la lakers";"DT NP NNS";3;1;0,008
+"the la times";"DT NP NP";3;1;0,008
+"the labor dept";"DT NP NP";3;1;0,008
+"the lake";"DT NP";2;1;0,008
+"the lakers'' franchise";"DT NNSZ NN";3;1;0,008
+"the landfill";"DT NN";2;1;0,008
+"the latter";"DT JJ";2;1;0,008
+"the league";"DT NN";2;1;0,008
+"the league";"DT NP";2;1;0,008
+"the league cup";"DT NP NP";3;1;0,008
+"the left";"DT NN";2;1;0,008
+"the legal profession";"DT JJ NN";3;1;0,008
+"the liberals";"DT NNS";2;1;0,008
+"the likud";"DT NP";2;1;0,008
+"the linebackers";"DT NNS";2;1;0,008
+"the lio";"DT NP";2;1;0,008
+"the lions";"DT NP";2;1;0,008
+"the literature";"DT NN";2;1;0,008
+"the liturgy";"DT NN";2;1;0,008
+"the living room";"DT VVG NN";3;1;0,008
+"the lodge";"DT NN";2;1;0,008
+"the long-running series";"DT JJ NN";3;1;0,008
+"the lpga tour";"DT NP NP";3;1;0,008
+"the m.t.a.";"DT NP";2;1;0,008
+"the macbook air";"DT NP NP";3;1;0,008
+"the macbook pro";"DT NP NP";3;1;0,008
+"the mafia";"DT NP";2;1;0,008
+"the maga man";"DT NP NN";3;1;0,008
+"the magazine";"DT NN";2;1;0,008
+"the magazine experience";"DT NN NN";3;1;0,008
+"the magpies";"DT NNS";2;1;0,008
+"the mail";"DT NN";2;1;0,008
+"the mailbag";"DT NN";2;1;0,008
+"the male";"DT JJ";2;1;0,008
+"the mall";"DT NP";2;1;0,008
+"the maltese presidency";"DT JJ NN";3;1;0,008
+"the maps";"DT NNS";2;1;0,008
+"the marina";"DT NN";2;1;0,008
+"the mariners";"DT NNS";2;1;0,008
+"the maritime industry";"DT NP NP";3;1;0,008
+"the maritimes";"DT NP";2;1;0,008
+"the markets";"DT NP";2;1;0,008
+"the marque";"DT NN";2;1;0,008
+"the martin bridge";"DT NP NP";3;1;0,008
+"the marvel fandom";"DT NP NN";3;1;0,008
+"the mas program";"DT NNS NN";3;1;0,008
+"the mass";"DT NP";2;1;0,008
+"the massgop";"DT NP";2;1;0,008
+"the mavericks";"DT NNS";2;1;0,008
+"the mca";"DT NP";2;1;0,008
+"the mcu";"DT NP";2;1;0,008
+"the medium";"DT NN";2;1;0,008
+"the memphis grizzlies";"DT NP NNS";3;1;0,008
+"the messiah";"DT NP";2;1;0,008
+"the met";"DT NP";2;1;0,008
+"the metropolitan opera";"DT NP NP";3;1;0,008
+"the mia airport";"DT NP NN";3;1;0,008
+"the miami heat";"DT NP NP";3;1;0,008
+"the michigan wolverines";"DT JJ NNS";3;1;0,008
+"the middle class";"DT NP NP";3;1;0,008
+"the middle earth";"DT NP NP";3;1;0,008
+"the middle east";"DT NN RB";3;1;0,008
+"the middle finger";"DT NP NP";3;1;0,008
+"the middle ground";"DT JJ NN";3;1;0,008
+"the middle kingdom";"DT NP NP";3;1;0,008
+"the military";"DT NP";2;1;0,008
+"the milky way";"DT JJ NN";3;1;0,008
+"the minority";"DT NP";2;1;0,008
+"the mint 400";"DT NP CD";3;1;0,008
+"the mississippi fairgrounds";"DT NP NNS";3;1;0,008
+"the mither kirk";"DT NN NP";3;1;0,008
+"the moma ''s";"DT NP VBZ";3;1;0,008
+"the money";"DT NN";2;1;0,008
+"the money pool";"DT NP NP";3;1;0,008
+"the monroe doctrine";"DT NP NP";3;1;0,008
+"the moral universe";"DT JJ NN";3;1;0,008
+"the motherland";"DT NN";2;1;0,008
+"the mountain state";"DT NP NP";3;1;0,008
+"the moves to";"DT NNS IN";3;1;0,008
+"the movie";"DT NN";2;1;0,008
+"the movies";"DT NNS";2;1;0,008
+"the mta";"DT NN";2;1;0,008
+"the mullet";"DT NN";2;1;0,008
+"the multistrada";"DT NP";2;1;0,008
+"the music brand";"DT NN NN";3;1;0,008
+"the music industry";"DT NN NN";3;1;0,008
+"the music industry";"DT NP NP";3;1;0,008
+"the musket";"DT NN";2;1;0,008
+"the mustangs";"DT NNS";2;1;0,008
+"the médoc";"DT NP";2;1;0,008
+"the naira";"DT NN";2;1;0,008
+"the nairobi assembly";"DT NP NP";3;1;0,008
+"the nation";"DT NP";2;1;0,008
+"the nation''s capital";"DT NNZ NN";3;1;0,008
+"the nation''s cybersecurity";"DT NNZ NN";3;1;0,008
+"the nato";"DT NP";2;1;0,008
+"the nba";"DT NN";2;1;0,008
+"the new world";"DT NP NP";3;1;0,008
+"the new year";"DT JJ NN";3;1;0,008
+"the news";"DT NN";2;1;0,008
+"the nfl''s ratings";"DT NPZ NNS";3;1;0,008
+"the niger delta";"DT NP NP";3;1;0,008
+"the nigerian economy";"DT JJ NN";3;1;0,008
+"the night rod";"DT NN NP";3;1;0,008
+"the night''s watch";"DT NNZ NN";3;1;0,008
+"the niners";"DT NNS";2;1;0,008
+"the niners defense";"DT NNS NN";3;1;0,008
+"the nlrb less";"DT NP RBR";3;1;0,008
+"the nomads";"DT NNS";2;1;0,008
+"the nondelegation doctrine";"DT NN NP";3;1;0,008
+"the north";"DT RB";2;1;0,008
+"the north pole";"DT NP NP";3;1;0,008
+"the note";"DT NN";2;1;0,008
+"the note family";"DT NN NN";3;1;0,008
+"the note series";"DT NN NN";3;1;0,008
+"the npfl";"DT NN";2;1;0,008
+"the nsc";"DT NP";2;1;0,008
+"the nsw waratahs";"DT JJ NNS";3;1;0,008
+"the nuggets";"DT NPS";2;1;0,008
+"the ocean";"DT NN";2;1;0,008
+"the offensive line";"DT JJ NN";3;1;0,008
+"the oil industry";"DT NN NN";3;1;0,008
+"the oilpatch";"DT NN";2;1;0,008
+"the old world";"DT JJ NN";3;1;0,008
+"the old world";"DT NP NP";3;1;0,008
+"the oluyole warriors";"DT NP NNS";3;1;0,008
+"the olympic games";"DT NP NPS";3;1;0,008
+"the olympics";"DT NPS";2;1;0,008
+"the on-field product";"DT NP NN";3;1;0,008
+"the once-grand home";"DT NN NN";3;1;0,008
+"the once-great plains";"DT NN NNS";3;1;0,008
+"the onion";"DT NN";2;1;0,008
+"the opera house";"DT NP NP";3;1;0,008
+"the organisation";"DT NN";2;1;0,008
+"the organization";"DT NN";2;1;0,008
+"the orioles";"DT NP";2;1;0,008
+"the ost";"DT NP";2;1;0,008
+"the ottoman empire";"DT NP NP";3;1;0,008
+"the our nation";"DT PPZ NN";3;1;0,008
+"the outdoors";"DT RB";2;1;0,008
+"the outfit";"DT NN";2;1;0,008
+"the oval office";"DT JJ NP";3;1;0,008
+"the pacific northwest";"DT NP NP";3;1;0,008
+"the pack";"DT NP";2;1;0,008
+"the papacy";"DT NN";2;1;0,008
+"the papal states";"DT JJ NP";3;1;0,008
+"the parade";"DT NN";2;1;0,008
+"the parking lot";"DT NN NN";3;1;0,008
+"the parliament";"DT NN";2;1;0,008
+"the parliament";"DT NP";2;1;0,008
+"the pass rush";"DT NN NN";3;1;0,008
+"the past";"DT JJ";2;1;0,008
+"the pathfinder";"DT NN";2;1;0,008
+"the patriots''";"DT NNSZ";2;1;0,008
+"the pdp";"DT NN";2;1;0,008
+"the people";"DT NNS";2;1;0,008
+"the pets";"DT NNS";2;1;0,008
+"the pga";"DT NP";2;1;0,008
+"the philadelphia 76ers";"DT NP NP";3;1;0,008
+"the philippines'' economy";"DT NPSZ NN";3;1;0,008
+"the phills";"DT NP";2;1;0,008
+"the philly gop";"DT NP NP";3;1;0,008
+"the philly shipyard";"DT NP NN";3;1;0,008
+"the phobians";"DT NP";2;1;0,008
+"the phoenix suns";"DT NP NPS";3;1;0,008
+"the picture-land";"DT NN";2;1;0,008
+"the pirates'' bullpen";"DT NNSZ NN";3;1;0,008
+"the pivot";"DT NN";2;1;0,008
+"the pixel";"DT NP";2;1;0,008
+"the pixel display";"DT NP NN";3;1;0,008
+"the pizza";"DT NN";2;1;0,008
+"the place look";"DT NN VVP";3;1;0,008
+"the places";"DT NNS";2;1;0,008
+"the playoffs";"DT NNS";2;1;0,008
+"the pleasure beach";"DT NP NP";3;1;0,008
+"the plebeians";"DT NNS";2;1;0,008
+"the pm''s xi";"DT NPZ NP";3;1;0,008
+"the pnc";"DT NP";2;1;0,008
+"the poa";"DT NP";2;1;0,008
+"the polish army";"DT JJ NN";3;1;0,008
+"the position";"DT NN";2;1;0,008
+"the post-apocalypse";"DT NN";2;1;0,008
+"the pound";"DT NN";2;1;0,008
+"the powerpc";"DT NP";2;1;0,008
+"the present";"DT JJ";2;1;0,008
+"the presidents cup";"DT NP NP";3;1;0,008
+"the pride lands";"DT NP NP";3;1;0,008
+"the prius";"DT NP";2;1;0,008
+"the profile";"DT NN";2;1;0,008
+"the project";"DT NN";2;1;0,008
+"the project";"DT NP";2;1;0,008
+"the pub";"DT NN";2;1;0,008
+"the public domain";"DT NP NP";3;1;0,008
+"the public schools";"DT JJ NNS";3;1;0,008
+"the pulpit";"DT NN";2;1;0,008
+"the pumpkin";"DT NN";2;1;0,008
+"the purge";"DT NN";2;1;0,008
+"the purleigh shop";"DT NP NP";3;1;0,008
+"the pusd";"DT NN";2;1;0,008
+"the pussy posse";"DT JJ NP";3;1;0,008
+"the putnam challenge";"DT NP NP";3;1;0,008
+"the qmu";"DT NP";2;1;0,008
+"the r-store";"DT NP";2;1;0,008
+"the rabbitohs";"DT NNS";2;1;0,008
+"the race";"DT NN";2;1;0,008
+"the racing";"DT VVG";2;1;0,008
+"the racing industry";"DT VVG NN";3;1;0,008
+"the racism";"DT NN";2;1;0,008
+"the radisson fair";"DT NP NP";3;1;0,008
+"the rain forest";"DT NP NP";3;1;0,008
+"the rangers squad";"DT NNS NN";3;1;0,008
+"the rap game";"DT NN NN";3;1;0,008
+"the ravens";"DT NP";2;1;0,008
+"the ravens defense";"DT NP NN";3;1;0,008
+"the razr";"DT NP";2;1;0,008
+"the real madrid";"DT NP NP";3;1;0,008
+"the red sea";"DT NP NP";3;1;0,008
+"the red wings";"DT NP NP";3;1;0,008
+"the redskins";"DT NNS";2;1;0,008
+"the register";"DT NN";2;1;0,008
+"the reich";"DT NP";2;1;0,008
+"the republican party";"DT JJ NN";3;1;0,008
+"the resort";"DT NN";2;1;0,008
+"the results";"DT NNS";2;1;0,008
+"the retail business";"DT JJ NN";3;1;0,008
+"the rez";"DT NP";2;1;0,008
+"the riders";"DT NNS";2;1;0,008
+"the riot club";"DT NN NP";3;1;0,008
+"the river aire";"DT NP NP";3;1;0,008
+"the roast dinner";"DT NN NN";3;1;0,008
+"the rockets defense";"DT NNS NN";3;1;0,008
+"the rockies";"DT NNS";2;1;0,008
+"the roman empire";"DT NP NP";3;1;0,008
+"the roman papacy";"DT NP NN";3;1;0,008
+"the rose garden";"DT NP NP";3;1;0,008
+"the royal family";"DT NP NP";3;1;0,008
+"the royal rumble";"DT NP NP";3;1;0,008
+"the royals";"DT NNS";2;1;0,008
+"the running backs";"DT VVG NNS";3;1;0,008
+"the running game";"DT VVG NN";3;1;0,008
+"the russia";"DT NP";2;1;0,008
+"the russia-us axis";"DT NN NN";3;1;0,008
+"the russian military";"DT JJ JJ";3;1;0,008
+"the rust belt";"DT JJ NN";3;1;0,008
+"the sa";"DT NP";2;1;0,008
+"the saints offense";"DT NNS NN";3;1;0,008
+"the saratoga backstretch";"DT NP NN";3;1;0,008
+"the satellite band";"DT NN NN";3;1;0,008
+"the saxons";"DT NNS";2;1;0,008
+"the scg";"DT NP";2;1;0,008
+"the scouts";"DT NNS";2;1;0,008
+"the sdlp";"DT NP";2;1;0,008
+"the seahawks offense";"DT NP NN";3;1;0,008
+"the second amendment";"DT JJ NN";3;1;0,008
+"the secret service";"DT NP NP";3;1;0,008
+"the sector";"DT NN";2;1;0,008
+"the sedan";"DT NN";2;1;0,008
+"the service";"DT NN";2;1;0,008
+"the settlement enterprise";"DT NN NN";3;1;0,008
+"the sfuo";"DT NP";2;1;0,008
+"the sharks";"DT NNS";2;1;0,008
+"the sheriff''s office";"DT NNZ NN";3;1;0,008
+"the ship";"DT NN";2;1;0,008
+"the show";"DT NP";2;1;0,008
+"the side";"DT NN";2;1;0,008
+"the sidewalk";"DT NP";2;1;0,008
+"the single market";"DT JJ NN";3;1;0,008
+"the situation";"DT NN";2;1;0,008
+"the six nations";"DT CD NPS";3;1;0,008
+"the sixers";"DT NNS";2;1;0,008
+"the sl";"DT NP";2;1;0,008
+"the slate belt";"DT NP NP";3;1;0,008
+"the smithsonian";"DT NP";2;1;0,008
+"the soap";"DT NN";2;1;0,008
+"the society";"DT NN";2;1;0,008
+"the south";"DT NP";2;1;0,008
+"the southeastern conference";"DT NP NP";3;1;0,008
+"the southeastern state";"DT JJ NN";3;1;0,008
+"the southern tier";"DT NP NP";3;1;0,008
+"the space agency";"DT NN NN";3;1;0,008
+"the space program";"DT NN NN";3;1;0,008
+"the spd";"DT JJ";2;1;0,008
+"the speedster";"DT NN";2;1;0,008
+"the spfl";"DT NP";2;1;0,008
+"the sport ministry";"DT NP NP";3;1;0,008
+"the spring";"DT NN";2;1;0,008
+"the springbok";"DT NNS";2;1;0,008
+"the springbok team";"DT NN NN";3;1;0,008
+"the springboks";"DT NP";2;1;0,008
+"the stadium experience";"DT NN NN";3;1;0,008
+"the starting rotation";"DT VVG NN";3;1;0,008
+"the streets";"DT NNS";2;1;0,008
+"the strip mall";"DT NP NP";3;1;0,008
+"the student section";"DT NN NN";3;1;0,008
+"the sun";"DT NP";2;1;0,008
+"the suns";"DT NNS";2;1;0,008
+"the supposed dbu";"DT VVN NP";3;1;0,008
+"the swamp";"DT NN";2;1;0,008
+"the sydney kings";"DT NP NP";3;1;0,008
+"the symphony";"DT NN";2;1;0,008
+"the tahs";"DT NP";2;1;0,008
+"the tararuas";"DT NP";2;1;0,008
+"the taste";"DT NN";2;1;0,008
+"the team atmosphere";"DT NN NN";3;1;0,008
+"the terrain park";"DT NN NN";3;1;0,008
+"the terrapins";"DT NNS";2;1;0,008
+"the test team";"DT NN NN";3;1;0,008
+"the texans";"DT NPS";2;1;0,008
+"the texans o-line";"DT NPS NN";3;1;0,008
+"the thing";"DT NN";2;1;0,008
+"the tigers";"DT NNS";2;1;0,008
+"the tigers bullpen";"DT NNS NN";3;1;0,008
+"the toilet bowls";"DT NN VVZ";3;1;0,008
+"the toilet smell";"DT NN NN";3;1;0,008
+"the tories";"DT NNS";2;1;0,008
+"the tories";"DT NP";2;1;0,008
+"the toss";"DT NN";2;1;0,008
+"the toupee industry";"DT NN NN";3;1;0,008
+"the town look";"DT NN VVP";3;1;0,008
+"the trading floor";"DT NN NN";3;1;0,008
+"the train";"DT NN";2;1;0,008
+"the trans-atlantic relationship";"DT JJ NN";3;1;0,008
+"the transatlantic bond";"DT JJ NN";3;1;0,008
+"the travel experience";"DT NN NN";3;1;0,008
+"the tree";"DT NN";2;1;0,008
+"the tri-state";"DT NP";2;1;0,008
+"the trillium";"DT NN";2;1;0,008
+"the triple-double";"DT NN";2;1;0,008
+"the trump campaign";"DT NP NN";3;1;0,008
+"the trump empire";"DT NP NP";3;1;0,008
+"the trump name";"DT NP NN";3;1;0,008
+"the trumpsters";"DT NP";2;1;0,008
+"the try";"DT VVP";2;1;0,008
+"the ttfa";"DT NP";2;1;0,008
+"the turnaround agenda";"DT NN NN";3;1;0,008
+"the two-party system";"DT JJ NN";3;1;0,008
+"the u.s. brand";"DT NP NN";3;1;0,008
+"the u.s. economy";"DT NP NN";3;1;0,008
+"the u.s. marines";"DT NP NPS";3;1;0,008
+"the u.s. military";"DT NP JJ";3;1;0,008
+"the u.s. military";"DT NP NN";3;1;0,008
+"the u.s. navy";"DT NP NN";3;1;0,008
+"the u.s. open";"DT NP NP";3;1;0,008
+"the u.s. passport";"DT NP NN";3;1;0,008
+"the u.s.a.";"DT NN";2;1;0,008
+"the u.s.s.r.";"DT NP";2;1;0,008
+"the uca";"DT NP";2;1;0,008
+"the uganda-rwanda relations";"DT NP NNS";3;1;0,008
+"the uk markets";"DT NP NNS";3;1;0,008
+"the uk shipping";"DT NP VVG";3;1;0,008
+"the ukrainian gts";"DT JJ NP";3;1;0,008
+"the union";"DT NP";2;1;0,008
+"the united states";"DT NP NNS";3;1;0,008
+"the university";"DT NN";2;1;0,008
+"the unp";"DT NP";2;1;0,008
+"the us military";"DT NP JJ";3;1;0,008
+"the us open";"DT NP NP";3;1;0,008
+"the us passport";"DT NP NN";3;1;0,008
+"the us presidency";"DT NP NN";3;1;0,008
+"the us title";"DT NP NN";3;1;0,008
+"the us title";"DT NP NP";3;1;0,008
+"the us-flag fleet";"DT NP NP";3;1;0,008
+"the us-israel relationship";"DT NP NN";3;1;0,008
+"the us-israeli relationship";"DT NP NN";3;1;0,008
+"the usga";"DT NP";2;1;0,008
+"the usps";"DT NNS";2;1;0,008
+"the va hospital";"DT NP NN";3;1;0,008
+"the vale";"DT NP";2;1;0,008
+"the valley";"DT NP";2;1;0,008
+"the vatican";"DT NP";2;1;0,008
+"the voice";"DT NP";2;1;0,008
+"the voice assistant";"DT NN NN";3;1;0,008
+"the warehouse";"DT NN";2;1;0,008
+"the warriors";"DT NNS";2;1;0,008
+"the warriors'' defense";"DT NNSZ NN";3;1;0,008
+"the weather";"DT NN";2;1;0,008
+"the website";"DT NN";2;1;0,008
+"the west indies";"DT NP NP";3;1;0,008
+"the west side";"DT NP NP";3;1;0,008
+"the western hemisphere";"DT NP NP";3;1;0,008
+"the western highway";"DT NP NP";3;1;0,008
+"the western world";"DT JJ NN";3;1;0,008
+"the whitsundays";"DT NPS";2;1;0,008
+"the whole uk";"DT JJ NP";3;1;0,008
+"the wissahickon";"DT NP";2;1;0,008
+"the wizarding world";"DT NN NN";3;1;0,008
+"the wizarding world";"DT NP NP";3;1;0,008
+"the woking team";"DT NP NN";3;1;0,008
+"the wolverines";"DT NNS";2;1;0,008
+"the world cup";"DT NP NP";3;1;0,008
+"the world game";"DT NN NN";3;1;0,008
+"the wow factor";"DT NN NN";3;1;0,008
+"the wpial playoffs";"DT JJ NNS";3;1;0,008
+"the wrong site";"DT JJ NN";3;1;0,008
+"the wsl tour";"DT NP NN";3;1;0,008
+"the wyoming valley";"DT NN NN";3;1;0,008
+"the x-files";"DT NP";2;1;0,008
+"the xbox";"DT NN";2;1;0,008
+"the xfl";"DT NP";2;1;0,008
+"the yorker";"DT NP";2;1;0,008
+"the youtube app";"DT NP NP";3;1;0,008
+"the zoo";"DT NN";2;1;0,008
+"the zw";"DT JJ";2;1;0,008
+"thee dollhouse";"NP NP";2;1;0,008
+"their army";"PPZ NN";2;1;0,008
+"their bank accounts";"PPZ NN NNS";3;1;0,008
+"their browsers";"PPZ NNS";2;1;0,008
+"their christmas trees";"PPZ NP NNS";3;1;0,008
+"their christmas trees";"PPZ NP NP";3;1;0,008
+"their club";"PPZ NN";2;1;0,008
+"their communities";"PPZ NNS";2;1;0,008
+"their community";"PPZ NN";2;1;0,008
+"their country";"PPZ NP";2;1;0,008
+"their defense";"PPZ NN";2;1;0,008
+"their dreams";"PPZ NNS";2;1;0,008
+"their elections";"PPZ NNS";2;1;0,008
+"their empire";"PPZ NN";2;1;0,008
+"their firms";"PPZ NNS";2;1;0,008
+"their forgotten america";"PPZ JJ NP";3;1;0,008
+"their friendship";"PPZ NN";2;1;0,008
+"their future";"PPZ JJ";2;1;0,008
+"their greatest asset";"PPZ JJS NN";3;1;0,008
+"their gutters";"PPZ NNS";2;1;0,008
+"their hats";"PPZ NNS";2;1;0,008
+"their holiday";"PPZ NP";2;1;0,008
+"their home";"PPZ NN";2;1;0,008
+"their hometown";"PPZ NN";2;1;0,008
+"their hometowns";"PPZ NNS";2;1;0,008
+"their land";"PPZ NN";2;1;0,008
+"their marriage";"PPZ NN";2;1;0,008
+"their miserable lives";"PPZ JJ NNS";3;1;0,008
+"their mornings";"PPZ NNS";2;1;0,008
+"their networks";"PPZ NNS";2;1;0,008
+"their party";"PPZ NP";2;1;0,008
+"their people";"PPZ NNS";2;1;0,008
+"their peoples lives";"PPZ NNS VVZ";3;1;0,008
+"their pocketbooks";"PPZ NNS";2;1;0,008
+"their power play";"PPZ NN VV";3;1;0,008
+"their ratings";"PPZ NNS";2;1;0,008
+"their region";"PPZ NN";2;1;0,008
+"their relationship";"PPZ NN";2;1;0,008
+"their respective country";"PPZ JJ NN";3;1;0,008
+"their respective economies";"PPZ JJ NNS";3;1;0,008
+"their respective tribes";"PPZ JJ NNS";3;1;0,008
+"their savings accounts";"PPZ NN NNS";3;1;0,008
+"their show";"PPZ NN";2;1;0,008
+"their side";"PPZ NN";2;1;0,008
+"their situation";"PPZ NN";2;1;0,008
+"their small towns";"PPZ JJ NNS";3;1;0,008
+"their special relationship";"PPZ JJ NN";3;1;0,008
+"their special teams";"PPZ JJ NNS";3;1;0,008
+"their sport";"PPZ NN";2;1;0,008
+"their state";"PPZ NN";2;1;0,008
+"their teams";"PPZ NNS";2;1;0,008
+"their teeth";"PPZ NNS";2;1;0,008
+"their town";"PPZ NN";2;1;0,008
+"their university";"PPZ NN";2;1;0,008
+"their unraveling party";"PPZ NN NN";3;1;0,008
+"their war brand";"PPZ NP NP";3;1;0,008
+"their website";"PPZ NN";2;1;0,008
+"their websites";"PPZ NNS";2;1;0,008
+"their whiteness";"PPZ NN";2;1;0,008
+"them look";"NP NP";2;1;0,008
+"them taste";"PP VV";2;1;0,008
+"these brands";"DT NNS";2;1;0,008
+"these civilisations";"DT NNS";2;1;0,008
+"these comment boards";"DT NN NNS";3;1;0,008
+"these companies";"DT NNS";2;1;0,008
+"these countries";"DT NNS";2;1;0,008
+"these courses";"DT NNS";2;1;0,008
+"these depressed areas";"DT JJ NNS";3;1;0,008
+"these films";"DT NNS";2;1;0,008
+"these message boards";"DT NN NNS";3;1;0,008
+"these producers";"DT NNS";2;1;0,008
+"these role-playing games";"DT NN NNS";3;1;0,008
+"these united states";"DT NP NPS";3;1;0,008
+"these weapons feel";"DT NNS VVP";3;1;0,008
+"these windows look";"DT NNS VVP";3;1;0,008
+"this abandoned property";"DT VVN NP";3;1;0,008
+"this aircraft carrier";"DT NN NN";3;1;0,008
+"this airport";"DT NN";2;1;0,008
+"this american election";"DT JJ NN";3;1;0,008
+"this area";"DT NN";2;1;0,008
+"this article";"DT NN";2;1;0,008
+"this bar";"DT NN";2;1;0,008
+"this brand";"DT NN";2;1;0,008
+"this britain";"DT NP";2;1;0,008
+"this browser";"DT NN";2;1;0,008
+"this bullpen";"DT NN";2;1;0,008
+"this car look";"DT NN VVP";3;1;0,008
+"this carnival";"DT NN";2;1;0,008
+"this carpet";"DT NN";2;1;0,008
+"this cemetery";"DT NN";2;1;0,008
+"this citadel";"DT NN";2;1;0,008
+"this community";"DT NN";2;1;0,008
+"this conference";"DT NN";2;1;0,008
+"this convention";"DT NN";2;1;0,008
+"this convicted felon";"DT VVN NN";3;1;0,008
+"this cookie";"DT NP";2;1;0,008
+"this country so";"DT NN RB";3;1;0,008
+"this country''s infrastructure";"DT NNZ NN";3;1;0,008
+"this county";"DT NN";2;1;0,008
+"this crossing";"DT VVG";2;1;0,008
+"this district";"DT NN";2;1;0,008
+"this dystopic america";"DT JJ NP";3;1;0,008
+"this event";"DT NN";2;1;0,008
+"this facility";"DT NN";2;1;0,008
+"this faltering country";"DT VVG NN";3;1;0,008
+"this family";"DT NN";2;1;0,008
+"this festival";"DT NN";2;1;0,008
+"this football club";"DT NN NN";3;1;0,008
+"this forest";"DT NN";2;1;0,008
+"this god-forsaken country";"DT JJ NN";3;1;0,008
+"this golf course";"DT NN NN";3;1;0,008
+"this guy";"DT NN";2;1;0,008
+"this hemisphere";"DT NN";2;1;0,008
+"this hemisphere";"DT NP";2;1;0,008
+"this hotel";"DT NN";2;1;0,008
+"this icon";"DT NN";2;1;0,008
+"this island";"DT NN";2;1;0,008
+"this island";"DT NP";2;1;0,008
+"this kindle";"DT VVP";2;1;0,008
+"this kingdom";"DT NN";2;1;0,008
+"this leveraged etf";"DT JJ NP";3;1;0,008
+"this line";"DT NN";2;1;0,008
+"this marriage";"DT NN";2;1;0,008
+"this mastic beach";"DT NN NN";3;1;0,008
+"this module";"DT NN";2;1;0,008
+"this momentum etf";"DT NN NP";3;1;0,008
+"this motherfucker";"DT NN";2;1;0,008
+"this music";"DT NN";2;1;0,008
+"this nation be";"DT NN VB";3;1;0,008
+"this nation nigeria";"DT NN NP";3;1;0,008
+"this newsletter";"DT NN";2;1;0,008
+"this newspaper";"DT NP";2;1;0,008
+"this office";"DT NN";2;1;0,008
+"this or that";"DT CC DT";3;1;0,008
+"this our country";"DT PPZ NN";3;1;0,008
+"this paper";"DT NN";2;1;0,008
+"this park";"DT NN";2;1;0,008
+"this party exceedingly";"DT NN RB";3;1;0,008
+"this plane";"DT NN";2;1;0,008
+"this planet";"DT NP";2;1;0,008
+"this pub something";"DT NN NN";3;1;0,008
+"this public space";"DT JJ NN";3;1;0,008
+"this pump";"DT NN";2;1;0,008
+"this relationship";"DT NN";2;1;0,008
+"this show";"DT NN";2;1;0,008
+"this sleeping giant";"DT VVG NN";3;1;0,008
+"this smart game";"DT JJ NN";3;1;0,008
+"this special club";"DT JJ NN";3;1;0,008
+"this spot";"DT NN";2;1;0,008
+"this steel town";"DT NN NN";3;1;0,008
+"this theater";"DT NN";2;1;0,008
+"this thing";"DT NN";2;1;0,008
+"this tournament";"DT NN";2;1;0,008
+"this townhouse";"DT NN";2;1;0,008
+"this ummah";"DT NP";2;1;0,008
+"this unit";"DT NN";2;1;0,008
+"this united star";"DT NP NN";3;1;0,008
+"this village";"DT NP";2;1;0,008
+"this website";"DT NN";2;1;0,008
+"this welterweight division";"DT NN NN";3;1;0,008
+"this whole country";"DT JJ NN";3;1;0,008
+"this word";"DT NN";2;1;0,008
+"thompson school district";"NP NP NP";3;1;0,008
+"those bank account";"DT NN NN";3;1;0,008
+"those countries";"DT NNS";2;1;0,008
+"those insurance rates";"DT NN NNS";3;1;0,008
+"those social apps";"DT JJ NNS";3;1;0,008
+"thoughts and prayers";"NNS CC NNS";3;1;0,008
+"three rivers";"CD NP";2;1;0,008
+"three-judge panels";"JJ NNS";2;1;0,008
+"thsi computer";"NN NN";2;1;0,008
+"tiv nation";"NP NN";2;1;0,008
+"tke into something";"NP IN NN";3;1;0,008
+"tna impact wrestling";"NP NP VVG";3;1;0,008
+"to america";"IN NP";2;1;0,008
+"to get";"TO VV";2;1;0,008
+"to make america";"TO VV NP";3;1;0,008
+"to make france";"TO VV NP";3;1;0,008
+"toasted sandwiches";"VVD NNS";2;1;0,008
+"together algeria";"RB NP";2;1;0,008
+"toilets and dishwashers";"NNS CC NNS";3;1;0,008
+"tolerance and trust";"NN CC NN";3;1;0,008
+"tony snell";"NP NP";2;1;0,008
+"torture and racism";"NN CC NN";3;1;0,008
+"tour edge";"NP NP";2;1;0,008
+"town and country";"NN CC NN";3;1;0,008
+"toxic water supplies";"JJ NP NNS";3;1;0,008
+"toy story";"NP NP";2;1;0,008
+"trackball mice";"NN NNS";2;1;0,008
+"trade setups";"NN NNS";2;1;0,008
+"trafalgar square";"NP NP";2;1;0,008
+"traffic gridlock";"NN NN";2;1;0,008
+"traffic laws";"NN NNS";2;1;0,008
+"trailer parks";"NN NP";2;1;0,008
+"transatlantic relations";"JJ NNS";2;1;0,008
+"transatlantic trade";"JJ NP";2;1;0,008
+"transcanada corporation";"NP NP";2;1;0,008
+"transgender bathrooms";"NP NNS";2;1;0,008
+"transparency in government";"NN IN NN";3;1;0,008
+"traveling with family";"VVG IN NP";3;1;0,008
+"treasury bonds";"NP NNS";2;1;0,008
+"treasury wine";"NP NP";2;1;0,008
+"trickle-down economics";"NN NNS";2;1;0,008
+"trinidad and tobago";"NP CC NP";3;1;0,008
+"trips to usa";"NNS IN NP";3;1;0,008
+"triune russia";"JJ NP";2;1;0,008
+"trout fishing";"NN NN";2;1;0,008
+"trucker hats";"NP NNS";2;1;0,008
+"trump america";"NP NP";2;1;0,008
+"trump birth home";"NP NN NN";3;1;0,008
+"trump hotels";"NP NPS";2;1;0,008
+"trump memes";"NP NNS";2;1;0,008
+"trump org";"NP NP";2;1;0,008
+"trump park";"NP NP";2;1;0,008
+"trump''s america";"NPZ NP";2;1;0,008
+"trump''s communications";"NPZ NNS";2;1;0,008
+"trump''s crimes";"NPZ NNS";2;1;0,008
+"trump''s debate performances";"NPZ NN NNS";3;1;0,008
+"trump''s makeup";"NPZ NN";2;1;0,008
+"trump''s numbers";"NPZ NNS";2;1;0,008
+"trump''s ukraine crimes";"NPZ NP NP";3;1;0,008
+"trumpian america";"NP NP";2;1;0,008
+"tuesday comedy";"NP NN";2;1;0,008
+"turkey life";"NN NN";2;1;0,008
+"turkey''s team";"NPZ NN";2;1;0,008
+"turkish-american relations";"NP NNS";2;1;0,008
+"turtle island";"NP NP";2;1;0,008
+"tv ads";"NN NNS";2;1;0,008
+"twitter feuds";"NN NNS";2;1;0,008
+"twitter mocking";"NN VVG";2;1;0,008
+"twitter taunts";"NN NNS";2;1;0,008
+"twitter trolls";"NN VVZ";2;1;0,008
+"two-factor authentication";"NP NN";2;1;0,008
+"twtr stock";"NP NN";2;1;0,008
+"u of l";"NP IN NP";3;1;0,008
+"u.s. aviation";"NP NP";2;1;0,008
+"u.s. coal";"NP NP";2;1;0,008
+"u.s. corporations";"NP NNS";2;1;0,008
+"u.s. foreign policy";"NP JJ NN";3;1;0,008
+"u.s. global strategy";"NP JJ NN";3;1;0,008
+"u.s. golf";"NP NN";2;1;0,008
+"u.s. lng shipping";"NP NP NP";3;1;0,008
+"u.s. maritime";"NP NP";2;1;0,008
+"u.s. music business";"NP NP NP";3;1;0,008
+"u.s. skiing";"NP VVG";2;1;0,008
+"u.s. so";"NP RB";2;1;0,008
+"u.s. space";"NP NN";2;1;0,008
+"u.s. steel";"NP NP";2;1;0,008
+"uasin gishu county";"NP NP NN";3;1;0,008
+"uber story";"NP NP";2;1;0,008
+"ubisoft''s series";"NPZ NN";2;1;0,008
+"ucla football";"NP NN";2;1;0,008
+"ufc 248";"NP CD";2;1;0,008
+"ufc on espn";"NP IN NP";3;1;0,008
+"uganda''s health sector";"NPZ NN NN";3;1;0,008
+"uganda-rwanda relations";"NP NNS";2;1;0,008
+"uk car manufacturing";"NP NN NN";3;1;0,008
+"uk energy production";"NP NN NN";3;1;0,008
+"uk indie";"NP NN";2;1;0,008
+"uk listings";"NP NNS";2;1;0,008
+"uk steel";"NP NN";2;1;0,008
+"ukambani soccer";"NP NN";2;1;0,008
+"ukraine''s energy grid";"NPZ NN NN";3;1;0,008
+"ulinzi stars";"NP NP";2;1;0,008
+"umdoni municipality";"NP NN";2;1;0,008
+"uncle sam''s land";"NP NPZ NP";3;1;0,008
+"union square";"NP NP";2;1;0,008
+"union street";"NP NP";2;1;0,008
+"united nations";"NP NPS";2;1;0,008
+"united side";"NP NN";2;1;0,008
+"united states";"NP NNS";2;1;0,008
+"up it is";"RB PP VBZ";3;1;0,008
+"up the";"RP DT";2;1;0,008
+"upper wombatville";"NP NP";2;1;0,008
+"upstate new york";"RB JJ VVP";3;1;0,008
+"urban america";"JJ NP";2;1;0,008
+"urban america";"NP NP";2;1;0,008
+"urban cycling";"JJ NN";2;1;0,008
+"us copper smelting";"NP NN VVG";3;1;0,008
+"us cybersecurity";"NP NP";2;1;0,008
+"us economically";"PP RB";2;1;0,008
+"us imperialism";"NP NN";2;1;0,008
+"us imperialism";"PP NN";2;1;0,008
+"us mfg";"NP NP";2;1;0,008
+"us safe and";"PP JJ CC";3;1;0,008
+"us soccer";"PP NN";2;1;0,008
+"us steel";"NP NP";2;1;0,008
+"us tennis";"NP NN";2;1;0,008
+"us tennis";"NP NP";2;1;0,008
+"us truly";"PP RB";2;1;0,008
+"us whole and";"PP JJ CC";3;1;0,008
+"us-french relationship";"JJ NN";2;1;0,008
+"usa and uk";"NP CC NP";3;1;0,008
+"usc football";"NP NP";2;1;0,008
+"utah and america";"NP CC NP";3;1;0,008
+"utah lake";"NP NP";2;1;0,008
+"utah''s senators";"NPZ NNS";2;1;0,008
+"uw baseball";"NP NP";2;1;0,008
+"valentines day";"NNS NN";2;1;0,008
+"valentines day";"NNS NP";2;1;0,008
+"valley football";"NP NP";2;1;0,008
+"van halen";"NP NP";2;1;0,008
+"veggie burgers";"NP NNS";2;1;0,008
+"vehicular death";"JJ NP";2;1;0,008
+"venezuela''s economy";"NPZ NN";2;1;0,008
+"veteran fundraising";"NN VVG";2;1;0,008
+"veterans'' health care";"NPSZ NP NP";3;1;0,008
+"vice city";"JJ NN";2;1;0,008
+"vice city";"NP NP";2;1;0,008
+"vicious vulture capitalism";"JJ NN NN";3;1;0,008
+"victorian manufacturing";"JJ NN";2;1;0,008
+"video games";"JJ NNS";2;1;0,008
+"video gaming";"JJ NN";2;1;0,008
+"vietnam and mexico";"NP CC NP";3;1;0,008
+"view image button";"NN NN NN";3;1;0,008
+"virginia''s public schools";"NPZ JJ NNS";3;1;0,008
+"visible underwear waistbands";"JJ NN NNS";3;1;0,008
+"visuals and commercials";"NNS CC NNS";3;1;0,008
+"vocational training";"JJ NN";2;1;0,008
+"voice of america";"NP IN NP";3;1;0,008
+"voter fraud";"NN NN";2;1;0,008
+"vp elections";"JJ NNS";2;1;0,008
+"vulnerability management";"NN NN";2;1;0,008
+"wa state";"NP NP";2;1;0,008
+"waffle irons";"NP NP";2;1;0,008
+"wage labor";"NN NN";2;1;0,008
+"waitaki boys";"NP NPS";2;1;0,008
+"walking between classes";"VVG IN NNS";3;1;0,008
+"wall street bonuses";"NP NP NNS";3;1;0,008
+"walnut hills";"NP NP";2;1;0,008
+"war crimes";"NP NP";2;1;0,008
+"war criminals";"NP NNS";2;1;0,008
+"ward 9";"VV CD";2;1;0,008
+"ward melville";"NP NP";2;1;0,008
+"warped tour";"VVD NP";2;1;0,008
+"warped tour";"VVN NP";2;1;0,008
+"washington college";"NP NP";2;1;0,008
+"washington dc";"NP NP";2;1;0,008
+"washington scandals";"NP NNS";2;1;0,008
+"washington''s birthday";"NPZ NP";2;1;0,008
+"washington''s streets";"NPZ NNS";2;1;0,008
+"washington''s swamps";"NPZ NNS";2;1;0,008
+"watching party gatherings";"VVG NN NNS";3;1;0,008
+"water fights";"NN NNS";2;1;0,008
+"water pressure";"NN NN";2;1;0,008
+"water pressure";"NP NN";2;1;0,008
+"water supply planning";"NN NN VVG";3;1;0,008
+"wealth generation";"NN NN";2;1;0,008
+"weather predictions";"NN NNS";2;1;0,008
+"web life";"NN NN";2;1;0,008
+"wedding-dress shopping";"NP NP";2;1;0,008
+"week night dinners";"NN NN NNS";3;1;0,008
+"weimar ss";"NP NP";2;1;0,008
+"weldon valley";"NP NP";2;1;0,008
+"welfare reform";"NN NN";2;1;0,008
+"welsh rugby";"JJ NN";2;1;0,008
+"west coast";"NP NP";2;1;0,008
+"west ham united";"NP NP NP";3;1;0,008
+"west hollywood";"NP NP";2;1;0,008
+"west india";"NP NP";2;1;0,008
+"west indies";"NP NP";2;1;0,008
+"west wicklow";"NP NP";2;1;0,008
+"west''s name";"NPZ NN";2;1;0,008
+"western ag";"JJ NN";2;1;0,008
+"western nigeria";"NP NP";2;1;0,008
+"western wear";"JJ NN";2;1;0,008
+"westfield high";"NP NP";2;1;0,008
+"what was america";"WP VBD NP";3;1;0,008
+"whatever country";"WDT NN";2;1;0,008
+"whatsapp bundles";"NP NNS";2;1;0,008
+"whining hyperbole";"VVG NN";2;1;0,008
+"white america feel";"NP NP VVP";3;1;0,008
+"white business";"JJ NN";2;1;0,008
+"white businesses";"JJ NNS";2;1;0,008
+"white christian nationalism";"JJ JJ NN";3;1;0,008
+"white identity extremism";"JJ NN NN";3;1;0,008
+"white males";"JJ NNS";2;1;0,008
+"white men";"JJ NNS";2;1;0,008
+"white nationalism";"JJ NN";2;1;0,008
+"white people feel";"JJ NNS VVP";3;1;0,008
+"white sox baseball";"NP NP NP";3;1;0,008
+"white sox baseball";"NP NPS NN";3;1;0,008
+"white supremacy";"NP NN";2;1;0,008
+"white working-class males";"NP JJ NPS";3;1;0,008
+"white-collar crime";"JJ NN";2;1;0,008
+"whole foods";"JJ NP";2;1;0,008
+"whole milk";"JJ NN";2;1;0,008
+"whooping cough";"JJ NN";2;1;0,008
+"widnes town centre";"NP NN NN";3;1;0,008
+"will smith";"NP NP";2;1;0,008
+"willow lawn";"NP NP";2;1;0,008
+"wilson eagles football";"NP NP NN";3;1;0,008
+"win 7";"NP CD";2;1;0,008
+"windows 10";"NNS CD";2;1;0,008
+"windows 10 mobile";"NNS CD NP";3;1;0,008
+"wine and cheese";"NP CC NP";3;1;0,008
+"wintel force";"NP VV";2;1;0,008
+"winter games";"NP NPS";2;1;0,008
+"winter style";"NP NN";2;1;0,008
+"witch hunts";"NN NNS";2;1;0,008
+"women''s day";"NNSZ NN";2;1;0,008
+"women''s rights";"NNSZ NNS";2;1;0,008
+"women''s wrestling";"NNSZ VVG";2;1;0,008
+"wonder woman";"NP NP";2;1;0,008
+"wood river";"NP NP";2;1;0,008
+"woodland hills";"NP NP";2;1;0,008
+"wordpress pingback";"NP NP";2;1;0,008
+"workers'' union";"NNSZ NN";2;1;0,008
+"workers'' union";"NPZ NP";2;1;0,008
+"workforce growth";"NN NN";2;1;0,008
+"working in healthcare";"VVG IN NN";3;1;0,008
+"world pvp";"NP NP";2;1;0,008
+"wp os";"NP NN";2;1;0,008
+"wwe smackdown live";"NP NP NP";3;1;0,008
+"wyoming''s energy industry";"NPZ NN NN";3;1;0,008
+"x country";"NP NN";2;1;0,008
+"xenophobia and racism";"NN CC NN";3;1;0,008
+"ya music";"NP NP";2;1;0,008
+"yacht week";"NP NP";2;1;0,008
+"yard sales";"NN NNS";2;1;0,008
+"yellow fizzy beer";"JJ JJ NN";3;1;0,008
+"yellow springs";"NP NP";2;1;0,008
+"you and america";"PP CC NP";3;1;0,008
+"you chicken year";"PP NN NN";3;1;0,008
+"you goats";"PP NNS";2;1;0,008
+"you keep america";"PP VV NN";3;1;0,008
+"you-know-who look";"NP VV";2;1;0,008
+"your android phone";"PPZ JJ NN";3;1;0,008
+"your bathroom";"PPZ NN";2;1;0,008
+"your bathroom visits";"PPZ NN NNS";3;1;0,008
+"your beard hair";"PPZ NN NN";3;1;0,008
+"your bed";"PPZ NN";2;1;0,008
+"your bicycle";"PPZ NN";2;1;0,008
+"your birthday";"PPZ NN";2;1;0,008
+"your birthday";"PPZ NP";2;1;0,008
+"your blood";"PPZ NN";2;1;0,008
+"your body temperature";"PPZ NN NN";3;1;0,008
+"your bone";"PPZ NP";2;1;0,008
+"your breath";"PPZ NN";2;1;0,008
+"your bumble profile";"PPZ NN NN";3;1;0,008
+"your business";"PPZ NP";2;1;0,008
+"your car";"PPZ NN";2;1;0,008
+"your car collection";"PPZ NP NP";3;1;0,008
+"your car look";"PPZ NN VV";3;1;0,008
+"your career";"PPZ NN";2;1;0,008
+"your carpet look";"PPZ NN VV";3;1;0,008
+"your chicken year";"PPZ NP NP";3;1;0,008
+"your child";"PPZ NN";2;1;0,008
+"your cinema grotto";"PPZ NN NN";3;1;0,008
+"your code";"PPZ NN";2;1;0,008
+"your coffee";"PPZ NN";2;1;0,008
+"your coffee table";"PPZ NN NN";3;1;0,008
+"your condo";"PPZ NN";2;1;0,008
+"your countries";"PPZ NP";2;1;0,008
+"your credit";"PPZ NN";2;1;0,008
+"your credit history";"PPZ NN NN";3;1;0,008
+"your culture";"PPZ NN";2;1;0,008
+"your curls";"PPZ NNS";2;1;0,008
+"your day";"PPZ NP";2;1;0,008
+"your dick";"PPZ NP";2;1;0,008
+"your dining area";"PPZ NN NN";3;1;0,008
+"your dining room";"PPZ NN NN";3;1;0,008
+"your documents";"PPZ NNS";2;1;0,008
+"your documents look";"PPZ NNS VV";3;1;0,008
+"your electricity";"PPZ NN";2;1;0,008
+"your eyes feel";"PPZ NNS VVP";3;1;0,008
+"your facebook experience";"PPZ NN NN";3;1;0,008
+"your family";"PPZ NN";2;1;0,008
+"your favourite rapper";"PPZ JJ NN";3;1;0,008
+"your feet";"PPZ NNS";2;1;0,008
+"your figurines";"PPZ NNS";2;1;0,008
+"your financial future";"PPZ JJ NN";3;1;0,008
+"your food";"PPZ NN";2;1;0,008
+"your game nights";"PPZ NN NNS";3;1;0,008
+"your glock";"PPZ NP";2;1;0,008
+"your grater";"PPZ NP";2;1;0,008
+"your grates look";"PPZ NP NP";3;1;0,008
+"your hair look";"PPZ NN VV";3;1;0,008
+"your halloween";"PPZ NP";2;1;0,008
+"your halloween party";"PPZ NP NP";3;1;0,008
+"your hats look";"PPZ NNS VVP";3;1;0,008
+"your hockey pool";"PPZ NN NN";3;1;0,008
+"your holidays";"PPZ NNS";2;1;0,008
+"your home look";"PPZ NN VV";3;1;0,008
+"your house";"PPZ NN";2;1;0,008
+"your house";"PPZ NP";2;1;0,008
+"your images";"PPZ NNS";2;1;0,008
+"your income";"PPZ NN";2;1;0,008
+"your investment portfolio";"PPZ NN NN";3;1;0,008
+"your laptops";"PPZ NNS";2;1;0,008
+"your lips";"PPZ NNS";2;1;0,008
+"your loo";"PPZ NN";2;1;0,008
+"your lunch";"PPZ NN";2;1;0,008
+"your mall";"PPZ NN";2;1;0,008
+"your mantle";"PPZ NN";2;1;0,008
+"your meeting";"PPZ NN";2;1;0,008
+"your miserable lives";"PPZ JJ NNS";3;1;0,008
+"your monday";"PPZ NP";2;1;0,008
+"your mondays";"PPZ NNS";2;1;0,008
+"your money";"PPZ NN";2;1;0,008
+"your music";"PPZ NP";2;1;0,008
+"your music collection";"PPZ NN NN";3;1;0,008
+"your mysql";"PPZ NP";2;1;0,008
+"your nation";"PPZ NN";2;1;0,008
+"your nations";"PPZ NP";2;1;0,008
+"your neighbourhood";"PPZ NN";2;1;0,008
+"your nokia 3310";"PPZ NP CD";3;1;0,008
+"your own country";"PPZ JJ NN";3;1;0,008
+"your pets";"PPZ NNS";2;1;0,008
+"your phone";"PPZ NN";2;1;0,008
+"your phone look";"PPZ NN VV";3;1;0,008
+"your photos";"PPZ NNS";2;1;0,008
+"your picture";"PPZ NN";2;1;0,008
+"your pr";"PPZ NP";2;1;0,008
+"your private time";"PPZ JJ NN";3;1;0,008
+"your property";"PPZ NN";2;1;0,008
+"your reddit feed";"PPZ NP NN";3;1;0,008
+"your rental look";"PPZ JJ NN";3;1;0,008
+"your responses";"PPZ NNS";2;1;0,008
+"your romantic life";"PPZ JJ NP";3;1;0,008
+"your school board";"PPZ NN NN";3;1;0,008
+"your selfies";"PPZ NNS";2;1;0,008
+"your servers";"PPZ NNS";2;1;0,008
+"your shithole country";"PPZ NN NN";3;1;0,008
+"your site";"PPZ NN";2;1;0,008
+"your solo sex";"PPZ JJ NN";3;1;0,008
+"your spine";"PPZ NP";2;1;0,008
+"your state";"PPZ NN";2;1;0,008
+"your station";"PPZ NP";2;1;0,008
+"your stomach";"PPZ NN";2;1;0,008
+"your student life";"PPZ NN NN";3;1;0,008
+"your summer parties";"PPZ NN NNS";3;1;0,008
+"your t-levels";"PPZ NP";2;1;0,008
+"your team";"PPZ NN";2;1;0,008
+"your teeth";"PPZ NNS";2;1;0,008
+"your television";"PPZ NN";2;1;0,008
+"your thanksgiving";"PPZ NP";2;1;0,008
+"your thought process";"PPZ NN NN";3;1;0,008
+"your town";"PPZ NN";2;1;0,008
+"your trading account";"PPZ NN NN";3;1;0,008
+"your truck";"PPZ NN";2;1;0,008
+"your university";"PPZ NP";2;1;0,008
+"your vacation";"PPZ NN";2;1;0,008
+"your veto pen";"PPZ NN NN";3;1;0,008
+"your waistline";"PPZ NN";2;1;0,008
+"your walk";"PPZ NN";2;1;0,008
+"your wall look";"PPZ NN VV";3;1;0,008
+"your wallet";"PPZ NP";2;1;0,008
+"your wallets";"PPZ NNS";2;1;0,008
+"your world";"PPZ NN";2;1;0,008
+"youth group";"NP NP";2;1;0,008
+"youth sports";"NP NPS";2;1;0,008
+"zambian football";"JJ NN";2;1;0,008
+"ze planet";"JJ NN";2;1;0,008
+"zynga stock";"NP NP";2;1;0,008
+"éire óg";"NP NP";2;1;0,008

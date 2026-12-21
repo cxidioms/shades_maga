@@ -1,0 +1,7 @@
+"np_supercategory";"included_np_types";"types_n";"tokens_n";"types_percent";"tokens_percent"
+"Determiners";"article NP, demonstrative NP, possessive NP";1049;6045;26,192;50,438
+"Proper names";"proper-name sequence, proper-noun-modified NP";1097;2698;27,391;22,511
+"Complex hybrid NPs";"complex hybrid NP";1035;1766;25,843;14,735
+"Attributes";"adjective-modified NP";461;873;11,511;7,284
+"Compounds";"noun-noun compound";304;527;7,591;4,397
+"Other";"other NP";59;76;1,473;0,634

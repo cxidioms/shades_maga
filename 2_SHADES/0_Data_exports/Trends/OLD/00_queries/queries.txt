@@ -1,0 +1,5 @@
+English Trends (2014-today) via SketchEngine
+Query date: 11.09.2025
+
+CQL query:
+"[Ff]ifty|50" "[Ss]hades" "of" [word!="[Gg]r[ea]y.*"] 

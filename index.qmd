@@ -1,0 +1,22 @@
+---
+title: "The life cycle of snowclones"
+format:
+  html:
+    toc: false
+knitr:
+  opts_chunk:
+    collapse: false
+editor: visual
+execute:
+  warning: false
+  error: false
+---
+
+This repository contains data and code from a project on two "snowclones", [Make X great again]/[Make America X again] as well as [NOUN(CARD) shades of X].
+
+The HTML versions of the Quarto Markdown scripts can be found here:
+
+[Make X great again](1_MAGA/analysis.html)
+
+[NOUN(CARD) shades of X](2_SHADES/analysis.html)
+

@@ -1,0 +1,725 @@
+---
+title: "shades of X"
+format:
+  html:
+    toc: true
+knitr:
+  opts_chunk:
+    collapse: false
+editor: visual
+execute:
+  warning: false
+  error: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+options(scipen = 999)
+options(dplyr.summarise.inform = FALSE)
+dir.create("results", showWarnings = FALSE)
+```
+
+# PACKAGES
+
+```{r load-packages}
+library(tidyverse)
+library(gridExtra)
+library(grid)
+library(patchwork)
+library(english)
+# remotes::install_github("benmarwick/words2number")
+library(words2number)
+library(collostructions)
+library(ggbeeswarm)
+library(scales)
+library(fastTextR)
+library(Rtsne)
+library(pbapply)
+library(cluster)
+library(ggrepel)
+library(proxy)
+# remotes::install_github("hartmast/wizard")
+library(gganimate)
+```
+
+# READ DATA
+
+```{r read-data}
+# read data
+shades <- map(
+  list.files(
+    "0_Data_exports/Trends/",
+    pattern = "\\.csv$",
+    full.names = T
+  ),
+  ~ read_csv(.x, skip = 4, show_col_types = FALSE, guess_max = 10000)
+) %>% list_rbind()
+
+# get annotations from columns
+get_annos <- function(x, k = 1) {
+  if (length(x) > 1) {
+    y <- character(length(x))
+    for (j in seq_along(x)) {
+      cur <- unlist(strsplit(x[j], " "))
+      cur <- cur[which(cur != "")]
+      y[j] <- paste0(
+        sapply(seq_along(cur), function(i) unlist(strsplit(cur[i], "/"))[k]),
+        collapse = " "
+      )
+    }
+  } else {
+    cur <- unlist(strsplit(x, " "))
+    cur <- cur[which(cur != "")]
+    y <- paste0(
+      sapply(seq_along(cur), function(i) unlist(strsplit(cur[i], "/"))[k]),
+      collapse = " "
+    )
+  }
+  return(y)
+}
+
+shades$Left_raw <- get_annos(shades$Left)
+shades$kwic_raw <- get_annos(shades$KWIC)
+shades$Right_raw <- get_annos(shades$Right)
+```
+
+We exclude the data from the current year (2026) because it is incomplete.
+
+```{r restrict-years}
+shades <- shades %>%
+  rename_with(tolower) %>%
+  mutate(year = str_sub(reference, 1, 4)) %>%
+  filter(str_detect(year, "^\\d{4}$")) %>%
+  filter(year != 2026)
+```
+
+# ANNOTATION
+
+The following functions extract the slot filler from the KWIC lines.
+
+```{r}
+# get slot fillers
+shades$card_filler <- gsub(" .*", "", shades$kwic)
+shades$n_filler <- tolower(gsub(".* ", "", shades$kwic))
+
+# long versions of POS tags
+description_map <- tribble(
+  ~pos_tag, ~description,
+  "JJ",  "adjective",
+  "JJR", "comparative adjective",
+  "NN",  "singular common noun",
+  "NNS", "plural common noun",
+  "NP",  "proper noun",
+  "NPS", "plural proper noun",
+  "VV",  "lexical verb, base form",
+  "VVD", "lexical verb, past tense",
+  "VVG", "lexical verb, -ing form / participle",
+  "VVN", "lexical verb, past participle",
+  "VVP", "lexical verb, present tense",
+  "VVZ", "lexical verb, 3rd person singular",
+  "MD",  "modal verb",
+  "RB",  "adverb",
+  "RBR", "comparative adverb",
+  "DT",  "determiner",
+  "CC",  "coordinating conjunction",
+  "IN",  "preposition / subordinating conjunction",
+  "CD",  "other / check manually",
+  "PP",  "other / check manually",
+  "PPZ", "other / check manually",
+  "NPZ", "other / check manually",
+  "NNZ", "other / check manually",
+  "WP",  "other / check manually",
+  "FW",  "other / check manually",
+  "RP",  "other / check manually",
+  "WDT", "other / check manually",
+  "VB",  "other / check manually"
+)
+```
+
+```{r prepare-slot-datasets}
+shades <- shades %>%
+  separate_wider_delim(
+    card_filler,
+    delim = "/",
+    names = c("card_filler_word", "card_filler_lemma", "card_filler_pos"),
+    too_many = "merge",
+    cols_remove = FALSE
+  ) %>%
+  separate_wider_delim(
+    n_filler,
+    delim = "/",
+    names = c("n_filler_word", "n_filler_lemma", "n_filler_pos"),
+    too_many = "merge",
+    cols_remove = FALSE
+  )
+
+# add information from word column where lemma
+# is [number]
+shades <- mutate(
+  shades,
+  card_filler_lemma2 = case_when(
+    card_filler_lemma == "[number]" ~ card_filler_word,
+    .default = card_filler_lemma
+  )
+)
+
+# add column with numeric CARD filler
+
+shades_unique_card_fillers <- select(shades, card_filler_lemma2)
+shades_unique_card_fillers$card_filler_numeric <- NA
+shades_unique_card_fillers <- unique(shades_unique_card_fillers)
+shades_unique_card_fillers$card_filler_lemma2 <- gsub(
+  "[[:punct:]]", "", shades_unique_card_fillers$card_filler_lemma2
+)
+
+for (i in 1:nrow(shades_unique_card_fillers)) {
+  # skip all that are already numeric
+  skip_to_next <- FALSE
+  tryCatch(
+    to_number(shades_unique_card_fillers$card_filler_lemma2[i]),
+    error = function(e) {
+      skip_to_next <<- TRUE
+    }
+  )
+
+  if (skip_to_next) {
+    next
+  } else {
+    shades_unique_card_fillers$card_filler_numeric[i] <- unname(
+      to_number(shades_unique_card_fillers$card_filler_lemma2[i])
+    )
+  }
+}
+
+shades_unique_card_fillers[which(duplicated(shades_unique_card_fillers$card_filler_lemma2)), ]
+
+shades_unique_card_fillers <- unique(shades_unique_card_fillers)
+
+shades <- left_join(shades, shades_unique_card_fillers, by = "card_filler_lemma2")
+```
+
+# FREQUENCIES OVER TIME
+
+This section tracks the overall development of the pattern.
+
+## Token frequency
+
+```{r token-frequencies-development}
+shades$card_filler_word <- as.english(shades$card_filler_numeric)
+
+shades$card_filler_word <- as.character(shades$card_filler_word)
+
+# add filler type column
+shades <- shades %>% mutate(
+  filler_type = case_when(
+    card_filler_word == "fifty" &
+      n_filler_lemma %in% c("gray", "grey") ~ "50 - grey",
+    card_filler_word != "fifty" &
+      n_filler_lemma %in% c("gray", "grey") ~ "other - grey",
+    card_filler_word == "fifty" &
+      !n_filler_lemma %in% c("gray", "grey") &
+      n_filler_lemma %in% colors() ~ "50 - color",
+    card_filler_word != "fifty" &
+      !n_filler_lemma %in% c("gray", "grey") &
+      n_filler_lemma %in% colors() ~ "other - color",
+    card_filler_word == "fifty" & !n_filler_lemma %in% colors() ~ "50 - other",
+    card_filler_word != "fifty" & !n_filler_lemma %in% colors() ~ "other - other"
+  )
+)
+
+# change factor levels
+shades$filler_type <- factor(
+  shades$filler_type,
+  levels = c(
+    "50 - grey", "50 - color", "50 - other",
+    "other - grey", "other - color", "other - other"
+  )
+)
+
+wizard::qbarplot(shades, year, filler_type) +
+  scale_fill_manual(values = c("lightgrey", "blue", "lightpink", "darkgrey", "green", "orange")) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  xlab("Year") +
+  guides(fill = guide_legend(title = "Type"))
+
+ggsave("results/shades_types.png", width = 11, height = 6)
+
+# token frequencies
+shades %>%
+  group_by(year, filler_type) %>%
+  summarise(
+    n = n()
+  ) %>%
+  ggplot(aes(x = year, y = n, fill = filler_type, label = n)) +
+  geom_col() +
+  scale_fill_manual(values = c("lightgrey", "blue", "lightpink", "darkgrey", "green", "orange")) +
+  theme_bw() +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18)) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  ylab("Absolute frequency") +
+  xlab("Year") +
+  geom_text(position = position_stack(vjust = 0.5), cex = 3) +
+  guides(fill = guide_legend(title = "Filler type"))
+
+ggsave("results/shades_abs_freq.png", width = 9, height = 8)
+```
+
+## Normalized token frequency
+
+Since the corpus contains varying amounts of data per year, we calculate normalized token frequencies per million words.
+
+```{r normalized-token-frequencies-development}
+# load total corpus frequencies per year
+trends_freq <- read_csv(
+  "../1_MAGA/0_Data_exports/trends_frequency_list.csv",
+  skip = 2,
+  show_col_types = FALSE
+) %>%
+  rename_with(tolower) %>%
+  select(item, tokens) %>%
+  mutate(item = as.character(item))
+
+colnames(trends_freq) = c("year", "tokens_all")
+
+# token frequency by year
+shades_tokens <- shades %>%
+  group_by(year) %>%
+  summarise(
+    n = n()
+  )
+
+left_join(shades_tokens, trends_freq) %>%
+  mutate(fpmw = (n / tokens_all) * 1e6) %>%
+  ggplot(aes(x = year, y = fpmw, group = 1)) +
+  geom_point() +
+  geom_line() +
+  theme_bw() +
+  ylab("Frequency per million words") +
+  xlab("Year") +
+  ggtitle("Token frequency") +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+ggsave("results/shades_frequencies.png")
+
+# frequency by type
+shades_tokens2 <- shades %>%
+  group_by(year, filler_type) %>%
+  summarise(
+    n = n()
+  )
+
+# frequencies with and without 50 shades of grey
+(p1 <- left_join(shades_tokens2, trends_freq) %>%
+  mutate(fpmw = (n / tokens_all) * 1e6) %>%
+  ggplot(aes(x = year, y = fpmw, group = filler_type, col = filler_type)) +
+  geom_point() +
+  geom_line() +
+  theme_bw() +
+  scale_colour_viridis_d() +
+  ylab("Frequency per million words") +
+  xlab("Year") +
+  guides(col = guide_legend(title = "Filler type")) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  ggtitle(expression(paste("Frequencies - ", italic("shades"))))
+)
+ggsave("results/shades_frequencies_types01.png")
+
+(p2 <- left_join(shades_tokens2, trends_freq) %>%
+  mutate(fpmw = (n / tokens_all) * 1e6) %>%
+  filter(filler_type != "50 - grey") %>%
+  ggplot(aes(x = year, y = fpmw, group = filler_type, col = filler_type)) +
+  geom_point() +
+  geom_line() +
+  theme_bw() +
+  scale_colour_viridis_d() +
+  ylab("Frequency per million words") +
+  xlab("Year") +
+  guides(col = guide_legend(title = "Filler type")) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  ggtitle(expression(paste("Frequencies - without", italic(" 50 shades of grey"))))
+)
+ggsave("results/shades_frequencies_types02.png")
+
+p1 + p2
+ggsave("results/frequencies_shades.png", width = 12, height = 5)
+```
+
+## Type frequency
+
+```{r type-frequencies-development}
+# add combined slot filler column
+
+shades <- shades %>% mutate(slot_fillers_combined = paste0(card_filler_word, "_", n_filler_lemma))
+
+shades %>%
+  group_by(year) %>%
+  summarise(
+    type_freq = n_distinct(slot_fillers_combined),
+    token_freq = n()
+  ) %>%
+  ggplot(aes(x = year, y = type_freq, group = 1)) +
+  geom_point() +
+  geom_line() +
+  theme_bw() +
+  xlab("Year") +
+  ylab("Types") +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18)) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12))
+ggsave("results/shades_types_by_year.png")
+
+# bootstrapping for type-token ratio
+iter = 5000
+sample_size = min(table(shades$year)) # 1878
+set.seed(2000)
+
+# for (i in 1:iter) {
+#   # take sample
+#   cur_spl <- lapply(1:length(levels(factor(shades$year))), function(j) {
+#     filter(shades, year == levels(factor(shades$year))[j])[
+#       sample(
+#         1:nrow(filter(shades, year == levels(factor(shades$year))[j])),
+#         sample_size
+#       ),
+#     ]
+#   }) |> bind_rows()
+#
+#   # types, tokens, hapax legomena
+#   # hapax legomena in the current set
+#   cur_hapaxes <- cur_spl %>%
+#     group_by(slot_fillers_combined) %>%
+#     summarise(
+#       n = n()
+#     ) %>% filter(
+#       n == 1
+#     ) %>% select(slot_fillers_combined) %>%
+#     as_vector() %>% unname()
+#
+#   # types and tokens
+#   cur_typestokens <- cur_spl %>%
+#     group_by(year) %>%
+#     summarise(
+#       n_types = n_distinct(slot_fillers_combined),
+#       n_tokens = n(),
+#       n_hapaxes = length(which(slot_fillers_combined %in% cur_hapaxes)),
+#       rel_types = n_types / n_tokens,
+#       rel_hapaxes = n_hapaxes / n_tokens
+#     )
+#
+#   # add to list of results
+#   if (i == 1) {
+#     l <- list()
+#   }
+#
+#   # add to list; track progress
+#   l[[i]] <- cur_typestokens
+#   print(i)
+# }
+
+# export list for reuse
+# saveRDS(l, "results/typestokens_list.Rds")
+
+# read in list again
+l <- readRDS("results/typestokens_list.Rds")
+
+# get TTR & pot. prod. for each year
+
+# standard error function
+se <- function(x) sqrt(var(x) / length(x))
+
+# collector df
+ttr_pot_prod <- tibble(
+  years = l[[1]]$year,
+  ttr = numeric(nrow(l[[1]])),
+  ttr_se = numeric(nrow(l[[1]])),
+  pot_prod = numeric(nrow(l[[1]])),
+  pot_prod_se = numeric(nrow(l[[1]]))
+)
+
+# fill table
+for (j in 1:nrow(l[[1]])) {
+  ttr_pot_prod$ttr[j] <- mean(sapply(1:length(l), function(i) l[[i]][j, ]$rel_types))
+  ttr_pot_prod$pot_prod[j] <- se(sapply(1:length(l), function(i) l[[i]][j, ]$rel_types))
+  ttr_pot_prod$pot_prod[j] <- mean(sapply(1:length(l), function(i) l[[i]][j, ]$rel_hapaxes))
+  ttr_pot_prod$pot_prod_se <- se(sapply(1:length(l), function(i) l[[i]][1, ]$rel_hapaxes))
+
+}
+
+(p1 <- ttr_pot_prod %>%
+  ggplot(aes(x = years, y = ttr, group = 1)) +
+  geom_point(col = "darkblue") +
+  geom_line(col = "darkblue", lwd = 1) +
+  theme_bw() +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18)) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  xlab("Year") +
+  ylab("Type-Token Ratio") +
+  ggtitle("TTR") +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+)
+ggsave("results/ttr_shades.png")
+
+(p2 <- ttr_pot_prod %>%
+  mutate(
+    min = pot_prod - pot_prod_se,
+    max = pot_prod + pot_prod_se
+  ) %>%
+  ggplot(aes(x = years, y = pot_prod, group = 1)) +
+  geom_point(col = "darkblue") +
+  geom_line(col = "darkblue", lwd = 1) +
+  # geom_errorbar(aes(ymin = min, ymax = max), width = .5) +
+  theme_bw() +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18)) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  xlab("Year") +
+  ylab("Potential productivity") +
+  ggtitle("Potential productivity") +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+)
+
+p1 + p2
+ggsave("results/ttr_pot_prod_shades.png", width = 10, height = 5)
+```
+
+## Slot fillers
+
+Diachronic distinctive collexeme analysis: before 2018 vs. after 2018
+
+```{r}
+shades %>%
+  mutate(
+    slice = case_when(
+      year < 2018 ~ "before 2018",
+      .default = "from 2018 onwards"
+    )
+  ) %>%
+  select(slice, slot_fillers_combined) %>%
+  as.data.frame() %>%
+  collex.dist(raw = TRUE) %>%
+  DT::datatable()
+```
+
+## numbers
+
+```{r}
+shades %>%
+  filter(card_filler_word != "fifty") %>%
+  ggplot(aes(x = year, y = card_filler_numeric, group = 1)) +
+  geom_line(stat = "summary", fun = "mean") +
+  geom_smooth() +
+  ylab("Slot filler (≠ 50)") +
+  xlab("Year") +
+  ggtitle("Fillers in CARD slot when CARD ≠ 50") +
+  theme_bw()
+
+shades %>%
+  filter(card_filler_word != "fifty") %>%
+  filter(card_filler_numeric > 50) %>%
+  ggplot(aes(x = year, y = card_filler_numeric, color = filler_type, group = 1)) +
+  geom_beeswarm() +
+  scale_y_continuous(
+    trans = "log1p",
+    breaks = c(0, 50, 500, 1000, 5000, 100000, 200000, 400000, 600000),
+    labels = comma_format()
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, size = 12)) +
+  guides(y = "axis_logticks") +
+  ylab("Filler") +
+  xlab("Year") +
+  scale_color_manual(values = c("grey", "blue", "darkgreen")) +
+  geom_boxplot(
+    aes(x = year, y = card_filler_numeric, group = factor(year)),
+    alpha = 0.5,
+    col = "darkgrey"
+  ) +
+  guides(color = guide_legend(title = "Type")) +
+  ggtitle("Fillers in CARD slot when CARD ≠ 50") +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5)) +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+ggsave("results/CARD_slot.png", width = 8, height = 5)
+```
+
+# VECTOR-SPACE ANALYSIS
+
+```{r}
+# load pretrained vectors -------------------------------------------------
+model <- ft_load(file = "../semanticvectors/cc.en.300.bin")
+
+# words by year
+shades_by_year <- shades %>%
+  group_by(year, n_filler_lemma) %>%
+  summarise(
+    n = n()
+  ) %>%
+  arrange(desc(n))
+
+# unique words
+words <- unique(c(shades_by_year$n_filler_lemma))
+words <- words[-grep("[^[:alpha:]]", words)]
+
+# model to matrix ---------------------------------------------------------
+vecs_raw <- ft_word_vectors(model, words)
+
+# normalize: cosine similarity = dot-product
+vecs <- vecs_raw / sqrt(rowSums(vecs_raw^2))
+
+# build distance matrix ---------------------------------------------------
+
+# cosine similarity matrix
+sim_mat <- vecs %*% t(vecs)
+
+# convert to distance matrix
+dist_mat <- 1 - sim_mat
+
+# turn into dist object
+dist_obj <- as.dist(dist_mat)
+
+# get t-SNE
+set.seed(42)
+tsne_res <- Rtsne(dist_obj, is_distance = TRUE, perplexity = 5, dims = 2)
+tsne_df <- tibble(word = words, X = tsne_res$Y[, 1], Y = tsne_res$Y[, 2])
+
+# clustering with partitioning around medoids
+tsne_df$clustering <- pam(dist_obj, k = 15)$clustering
+
+# add tsne values to words-by-year dataframes
+shades_by_year <- left_join(shades_by_year, tsne_df, by = c("n_filler_lemma" = "word"))
+
+shades_by_year <- shades_by_year %>% mutate(word = ifelse(n > 5, n_filler_lemma, ""))
+
+shades_by_year <- left_join(shades_by_year, tsne_df, by = c("n_filler_lemma" = "word"))
+shades_by_year$year <- as.integer(shades_by_year$year)
+
+# plot each year
+vectors_by_year <- function(cur_year) {
+  p <- shades_by_year %>%
+    filter(year == cur_year) %>%
+    ggplot() +
+    geom_text(
+      aes(x = X.x, y = Y.x, size = log1p(n), label = word, color = clustering.x, alpha = 0.3),
+      show.legend = FALSE
+    ) +
+    scale_size(range = c(0.1, 10)) +
+    xlab("X") +
+    ylab("Y") +
+    labs(title = paste0("Shades - ", cur_year)) +
+    theme_bw()
+
+  return(p)
+}
+
+(vectors_by_year(2014) | vectors_by_year(2015)) /
+  (vectors_by_year(2016) | vectors_by_year(2017)) /
+  (vectors_by_year(2018) | vectors_by_year(2019)) /
+  (vectors_by_year(2020) | vectors_by_year(2021)) /
+  (vectors_by_year(2022) | vectors_by_year(2023)) /
+  (vectors_by_year(2024) | vectors_by_year(2025))
+
+ggsave("fillers/fillers_by_year.png", width = 12, height = 16)
+```
+
+```{r}
+#| eval: false
+
+#  animated plot
+# (For fps: Choose an fps that divides 100, e.g. 10, 20, 25, 50 or 100)
+p <- ggplot(shades_by_year) +
+  geom_text(
+    aes(x = X.x, y = Y.x, size = log1p(n), label = word, color = clustering.x, alpha = 0.3),
+    show.legend = FALSE
+  ) +
+  scale_size(range = c(2, 12)) +
+  labs(title = "Shades - Year: {current_frame}") +
+  theme_bw()
+
+# non-cumulative
+anim <- p +
+  transition_manual(year, cumulative = TRUE) +
+  enter_fade() +
+  exit_fade()
+
+animate(
+  anim,
+  nframes = length(unique(shades_by_year$year)) * 10,
+  fps = 20,
+  width = 800,
+  height = 600
+)
+
+# anim_save("gganimate-1.gif", anim) # doesn't work
+# save from preview panel instead
+
+anim <- p +
+  transition_manual(year, cumulative = FALSE) +
+  enter_fade() +
+  exit_fade()
+
+animate(
+  anim,
+  nframes = length(unique(shades_by_year$year)) * 20,
+  fps = 20,
+  width = 800,
+  height = 600
+)
+
+# anim_save("fillers/fillers_by_year.gif", anim)
+```
+
+![](fillers/fillers_by_year.gif)
+
+```{r}
+#| eval: false
+
+# cumulative
+anim <- p +
+  transition_manual(year, cumulative = TRUE) +
+  enter_fade() +
+  exit_fade()
+
+animate(
+  anim,
+  nframes = length(unique(shades_by_year$year)) * 10,
+  fps = 20,
+  width = 800,
+  height = 600
+)
+
+# anim_save("gganimate-2.gif", anim)
+```
+
+![](fillers/fillers_by_year_cumulative.gif)
+
+```{r}
+grateful::cite_packages(out.dir = "bib")
+```
+
+##TODO: calculate type-token ratio for shades

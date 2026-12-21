@@ -1,0 +1,9 @@
+"category";"tags";"tokens";"percent"
+"Proper nouns";"NP, NPS, NPZ";16390;69,7
+"Common nouns";"NN, NNS, NNZ";3655;15,6
+"Pronouns";"PP, PPZ, WP";1630;6,9
+"Verbs";"VV, VVG, VVP, VVZ, MD, VB";772;3,3
+"Adjectives";"JJ";759;3,2
+"Cardinal numbers";"CD";260;1,1
+"Adverbs";"RB";21;0,1
+"Other";"DT, CC, IN, RP, FW, WDT";15;0,1

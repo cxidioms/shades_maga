@@ -1,0 +1,24 @@
+"pos_tag";"description";"tokens";"percent"
+"NP";"proper noun";16702;69,059
+"NN";"singular common noun";2521;10,424
+"PP";"personal pronoun";1601;6,62
+"NNS";"plural common noun";1254;5,185
+"JJ";"adjective";760;3,142
+"VVG";"lexical verb, -ing form / present participle";606;2,506
+"CD";"cardinal number";262;1,083
+"NPS";"plural proper noun";188;0,777
+"VV";"lexical verb, base form";96;0,397
+"VVZ";"lexical verb, present tense, 3rd person singular";66;0,273
+"PPZ";"possessive personal pronoun";38;0,157
+"NPZ";"genitive proper noun";31;0,128
+"RB";"adverb";22;0,091
+"VVP";"lexical verb, present tense";11;0,045
+"DT";"determiner";9;0,037
+"NNZ";"genitive common noun";6;0,025
+"WP";"wh-pronoun";3;0,012
+"CC";"coordinating conjunction";2;0,008
+"FW";"foreign word";2;0,008
+"MD";"modal verb";2;0,008
+"IN";"preposition / subordinating conjunction";1;0,004
+"RP";"particle";1;0,004
+"WDT";"wh-determiner";1;0,004

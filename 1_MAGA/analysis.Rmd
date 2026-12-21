@@ -1,0 +1,3818 @@
+---
+title: "Snowclone analysis of the MAGA-cxn – extended version"
+author: "AUTHOR (anonymized)"
+date: "2026-04"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+This is the analysis script for the study on \[Make America X again\] and \[Make X great again\] as reported on in the paper "The life cycle of snowclones".
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+options(scipen = 999)
+options(dplyr.summarise.inform = FALSE)
+dir.create("results", showWarnings = FALSE)
+```
+
+# Preliminaries
+
+## load packages
+
+```{r load-packages}
+library(tidyverse)
+library(gridExtra)
+library(grid)
+library(patchwork)
+library(fastTextR)
+# library(PsychWordVec)
+library(Rtsne)
+library(pbapply)
+library(cluster)
+library(ggrepel)
+library(proxy)
+# library(ggiraph)
+library(gganimate)
+```
+
+## read data
+
+This script expects the following three data folders: - data/make_America_great_again - data/make_x_great_again - data/make_America_x_again
+
+```{r read-data}
+america_great <- map(
+  list.files(
+    "0_Data_exports/make_America_great_again/",
+    pattern = "^trends_en.*\\.csv$",
+    full.names = TRUE
+  ),
+  ~ read_csv(.x, skip = 4, show_col_types = FALSE, guess_max = 10000)
+) %>%
+  list_rbind()
+
+x_great <- map(
+  list.files(
+    "0_Data_exports/make_x_great_again",
+    pattern = "^trends_en.*\\.csv$",
+    full.names = TRUE
+  ),
+  ~ read_csv(.x, skip = 4, show_col_types = FALSE, guess_max = 10000)
+) %>%
+  list_rbind()
+
+america_x <- map(
+  list.files(
+    "0_Data_exports/make_America_x_again",
+    pattern = "^trends_en.*\\.csv$",
+    full.names = TRUE
+  ),
+  ~ read_csv(.x, skip = 4, show_col_types = FALSE, guess_max = 10000)
+) %>%
+  list_rbind()
+```
+
+We exclude the data from the current year (2026) because it is incomplete.
+
+```{r restrict-years}
+america_great <- america_great %>%
+  rename_with(tolower) %>%
+  mutate(year = str_sub(reference, 1, 4)) %>%
+  filter(str_detect(year, "^\\d{4}$")) %>%
+  filter(year != 2026)
+
+x_great <- x_great %>%
+  rename_with(tolower) %>%
+  mutate(year = str_sub(reference, 1, 4)) %>%
+  filter(str_detect(year, "^\\d{4}$")) %>%
+  filter(year != 2026)
+
+america_x <- america_x %>%
+  rename_with(tolower) %>%
+  mutate(year = str_sub(reference, 1, 4)) %>%
+  filter(str_detect(year, "^\\d{4}$")) %>%
+  filter(year != 2026)
+```
+
+# Data overview
+
+For \[*Make* X *great again*\], we found `r nrow(x_great)` attestations; for \[*Make America* X *again*\], `r nrow(america_x)` instances were found; and the original slogan *Make America Great Again* is attested `r nrow(america_great)` times in the corpus.
+
+# Annotation
+
+The following functions extract information from the KWIC lines: - the slot filler as a word sequence - the POS sequence in the slot - the number of words in the slot.
+
+For \[Make X great again\], the first word and the last two words are removed. For \[Make America X again\], the first two words and the last word are removed.
+
+```{r helper-functions}
+clean_kwic <- function(x) {
+  x %>%
+    tolower() %>%
+    str_remove_all("<[^>]+>")
+}
+
+parse_kwic_tokens <- function(kwic_string) {
+  raw_tokens <- str_split(clean_kwic(kwic_string), "\\s+")[[1]]
+
+  tibble(
+    raw = raw_tokens,
+    word = str_extract(raw_tokens, "^[^/]+"),
+    pos = str_to_upper(str_extract(raw_tokens, "[^/]+$"))
+  )
+}
+
+extract_slot_info <- function(kwic_string, pattern) {
+  tokens <- parse_kwic_tokens(kwic_string)
+  n <- nrow(tokens)
+
+  if (n <= 3) {
+    return(tibble(
+      slot_filler = NA_character_,
+      slot_pos_sequence = NA_character_,
+      n_words_in_slot = NA_integer_
+    ))
+  }
+
+  keep_idx <- if (pattern == "x_great") {
+    setdiff(seq_len(n), c(1, n - 1, n))
+  } else if (pattern == "america_x") {
+    setdiff(seq_len(n), c(1, 2, n))
+  } else {
+    stop("Unknown pattern.")
+  }
+
+  slot_tokens <- tokens %>%
+    slice(keep_idx) %>%
+    filter(str_detect(word, "[[:alnum:]]|^#$"))
+
+  if (nrow(slot_tokens) == 0) {
+    return(tibble(
+      slot_filler = NA_character_,
+      slot_pos_sequence = NA_character_,
+      n_words_in_slot = NA_integer_
+    ))
+  }
+
+  tibble(
+    slot_filler = paste(slot_tokens$word, collapse = " "),
+    slot_pos_sequence = paste(slot_tokens$pos, collapse = " "),
+    n_words_in_slot = nrow(slot_tokens)
+  )
+}
+
+description_map <- tribble(
+  ~pos_tag, ~description,
+  "JJ",  "adjective",
+  "JJR", "comparative adjective",
+  "NN",  "singular common noun",
+  "NNS", "plural common noun",
+  "NP",  "proper noun",
+  "NPS", "plural proper noun",
+  "VV",  "lexical verb, base form",
+  "VVD", "lexical verb, past tense",
+  "VVG", "lexical verb, -ing form / participle",
+  "VVN", "lexical verb, past participle",
+  "VVP", "lexical verb, present tense",
+  "VVZ", "lexical verb, 3rd person singular",
+  "MD",  "modal verb",
+  "RB",  "adverb",
+  "RBR", "comparative adverb",
+  "DT",  "determiner",
+  "CC",  "coordinating conjunction",
+  "IN",  "preposition / subordinating conjunction",
+  "CD",  "other / check manually",
+  "PP",  "other / check manually",
+  "PPZ", "other / check manually",
+  "NPZ", "other / check manually",
+  "NNZ", "other / check manually",
+  "WP",  "other / check manually",
+  "FW",  "other / check manually",
+  "RP",  "other / check manually",
+  "WDT", "other / check manually",
+  "VB",  "other / check manually"
+)
+```
+
+```{r prepare-slot-datasets}
+x_great <- x_great %>%
+  mutate(slot_data = map(kwic, ~ extract_slot_info(.x, "x_great"))) %>%
+  unnest(slot_data) %>%
+  filter(!is.na(slot_filler), slot_filler != "")
+
+america_x <- america_x %>%
+  mutate(slot_data = map(kwic, ~ extract_slot_info(.x, "america_x"))) %>%
+  unnest(slot_data) %>%
+  filter(!is.na(slot_filler), slot_filler != "")
+```
+
+# OVERALL FREQUENCIES
+
+# FREQUENCIES OVER TIME
+
+This section tracks the overall development of:
+
+\- america x again
+
+\- x great again
+
+\- make america great again (only for token frequencies)
+
+## Token frequency
+
+```{r overall-token-freq}
+all_data_clean <- bind_rows(
+  x_great %>% mutate(construction = "X_great"),
+  america_x %>% mutate(construction = "America_X"),
+  america_great %>% mutate(construction = "America_great")
+)  %>%
+  mutate(construction = fct_relevel(construction, "America_great", "X_great", "America_X"))
+
+token_frequencies = all_data_clean %>%
+  count(construction)
+
+token_frequencies
+```
+
+```{r token-frequencies-development}
+token_timeline <- all_data_clean %>%
+  count(year, construction, name = "token_freq")
+
+plot_token_timeline <- ggplot(
+  token_timeline,
+  aes(
+    x = as.numeric(year),
+    y = token_freq,
+    color = construction,
+    group = construction
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#009E73", "#E69F00", "#56B4E9")) +
+  labs(
+    title = "Token frequency over time",
+    x = "Year",
+    y = "Tokens",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+plot_token_timeline +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+ggsave(
+  filename = "results/frequencies/token_freq_timeline.png",
+  plot = plot_token_timeline,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## Normalized token frequency
+
+Since the corpus contains varying amounts of data per year, we calculate normalized token frequencies per million words.
+
+```{r normalized-token-frequencies-development}
+# load total corpus frequencies per year
+trends_freq <- read_csv("0_Data_exports/trends_frequency_list.csv", skip = 2, show_col_types = FALSE) %>%
+  rename_with(tolower) %>%
+  select(item, tokens) %>%
+  mutate(item = as.character(item))
+
+# get normalized frequency
+token_timeline_norm <- left_join(token_timeline, 
+                                trends_freq, 
+                                by = join_by(year == item)) %>%
+  mutate(token_freq_norm = token_freq / tokens * 1000000)
+
+
+# add "make America healthy again"
+america_healthy <- filter(all_data_clean, construction == "America_X" & slot_filler=="healthy") %>% group_by(year) %>% summarise(
+  token_freq = n()
+)
+
+america_healthy <- left_join(america_healthy, trends_freq,
+          by = join_by(year == item)) %>% mutate(token_freq_norm = token_freq / tokens * 1000000) %>% mutate(construction = "America_healthy") %>% select(year, construction, token_freq, tokens, token_freq_norm)
+
+plot_token_timeline_norm <- rbind(token_timeline_norm, america_healthy) %>%
+  mutate(lwd = case_when(construction == "America_healthy" ~ .5,
+                           construction == "X_great" ~ 1,
+                           construction == "America_X" ~ 1,
+                           construction == "America_great" ~ 1)) %>%
+  mutate(lty = case_when(construction == "America_healthy" ~ 2,
+                         .default = 1)) %>%
+  ggplot(aes(
+    x = as.numeric(year),
+    y = token_freq_norm,
+    group = construction,
+    color = construction,
+    lty = lty,
+    lwd = lwd
+  )) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#009E73", "#E69F00", "#56B4E9", "red")) +
+  scale_linetype_identity() +
+  scale_linewidth_identity() +
+  labs(
+    title = "Normalized token frequency over time",
+    x = "Year",
+    y = "Tokens per million",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+
+
+p01 <- plot_token_timeline_norm +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+p01
+ggsave(
+  filename = "results/frequencies/token_freq_norm_timeline.png",
+  plot = plot_token_timeline_norm,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## Type frequency
+
+```{r overall-type-freq}
+types_both_cxns <- bind_rows(
+  x_great %>% mutate(construction = "X_great"),
+  america_x %>% mutate(construction = "America_X")
+) %>%
+  mutate(construction = fct_relevel(construction, "X_great", "America_X"))
+
+type_frequencies = types_both_cxns %>%
+  group_by(construction) %>%
+  summarise(type_freq = n_distinct(slot_filler))
+
+type_frequencies
+```
+
+```{r type-frequencies-development}
+type_timeline <- types_both_cxns %>%
+  group_by(year, construction) %>%
+  summarise(type_freq = n_distinct(slot_filler))
+
+
+
+plot_type_timeline <- ggplot(
+  type_timeline,
+  aes(
+    x = as.numeric(year),
+    y = type_freq,
+    color = construction,
+    group = construction
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#E69F00", "#56B4E9")) +
+  labs(
+    title = "Type frequency over time",
+    x = "Year",
+    y = "Types",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+p02 <- plot_type_timeline +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+
+
+p02
+ggsave(
+  filename = "results/frequencies/type_freq_timeline.png",
+  plot = plot_type_timeline,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+```{r}
+# Both plots side by side
+
+(p01 | p02)
+ggsave("results/frequencies/tokens_types_maga.png",
+       width = 16, height = 5, bg = "white")
+```
+
+## Hapax frequency
+
+```{r annotate-hapaxes}
+x_great <- x_great %>%
+  add_count(slot_filler) %>% 
+  mutate(is_hapax = if_else(n == 1, "yes", "no")) %>% 
+  select(-n)
+
+america_x <- america_x %>%
+  add_count(slot_filler) %>% 
+  mutate(is_hapax = if_else(n == 1, "yes", "no")) %>% 
+  select(-n)
+```
+
+```{r overall-hapax-freq}
+hapaxes_both_cxns <- bind_rows(
+  x_great %>% mutate(construction = "X_great"),
+  america_x %>% mutate(construction = "America_X")
+) %>%
+  mutate(construction = fct_relevel(construction, "X_great", "America_X"))
+
+hapax_frequencies = hapaxes_both_cxns %>%
+  group_by(construction) %>%
+  filter(is_hapax == "yes") %>%
+  count(construction, name = "hapax_freq")
+
+hapax_frequencies
+```
+
+```{r hapax-frequencies-development}
+hapaxes_both_cxns <- bind_rows(
+  x_great %>% mutate(construction = "X_great"),
+  america_x %>% mutate(construction = "America_X")
+) %>%
+  mutate(construction = fct_relevel(construction, "X_great", "America_X"))
+
+hapax_timeline <- hapaxes_both_cxns %>%
+  group_by(year, construction) %>%
+  filter(is_hapax == "yes") %>%
+  count(construction, year, name = "hapax_freq")
+
+plot_hapax_timeline <- ggplot(
+  hapax_timeline,
+  aes(
+    x = as.numeric(year),
+    y = hapax_freq,
+    color = construction,
+    group = construction
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#E69F00", "#56B4E9")) +
+  labs(
+    title = "Hapax frequency over time",
+    x = "Year",
+    y = "Hapaxes",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+plot_hapax_timeline +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+ggsave(
+  filename = "results/frequencies/hapax_freq_timeline.png",
+  plot = plot_hapax_timeline,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## Slot filler counts
+
+The table shows counts for each construction over the full period and by year. A hapax is a filler that occurs only once in that construction across the full period. Annual rows show the year of that occurrence. A filler can contribute to the type count in several years.
+
+```{r slot-filler-counts}
+count_fillers <- function(data) {
+  data %>%
+    summarise(
+      Types = n_distinct(slot_filler),
+      Tokens = n(),
+      `Hapax legomena` = sum(is_hapax == "yes"),
+      .groups = "drop"
+    )
+}
+
+filler_counts <- bind_rows(
+  hapaxes_both_cxns %>%
+    group_by(construction) %>%
+    count_fillers() %>%
+    mutate(year = "All years"),
+  hapaxes_both_cxns %>%
+    group_by(year, construction) %>%
+    count_fillers()
+) %>%
+  select(Year = year, Construction = construction, Types, Tokens, `Hapax legomena`)
+
+DT::datatable(
+  filler_counts,
+  rownames = FALSE,
+  options = list(order = list(), pageLength = 10)
+)
+```
+
+## Normalized type-token and hapax-type ratios
+
+Since token frequencies vary across years, type frequencies are not comparable. To adjust for this, we calculate normalized type-token ratios and hapax-type ratios by repeatedly down-sampling each year's data to the smallest annual token count and averaging the measures across samples.
+
+During the process, we exclude the data from 2014 because token frequencies are too low.
+
+```{r normalized-ratios-over-time}
+n_iter <- 5000
+
+# use smallest yearly sample size
+x_great_min_tokens <- x_great %>%
+  group_by(year) %>%
+  summarise(token_freq = n(), .groups = "drop") %>%
+  # exclude 2014 because token frequency is too low
+  filter(year != 2014) %>%
+  summarise(x_great_min_tokens = min(token_freq)) %>%
+  pull(x_great_min_tokens)
+
+america_x_min_tokens <- america_x %>%
+  group_by(year) %>%
+  summarise(token_freq = n(), .groups = "drop") %>%
+  # exclude 2014 because token frequency is too low
+  filter(year != 2014) %>%
+  summarise(america_x_min_tokens = min(token_freq)) %>%
+  pull(america_x_min_tokens)
+
+sample_size = min(x_great_min_tokens, america_x_min_tokens)
+
+# calculate normalized ratios
+x_great_ratios_normalized <- map_dfr(1:n_iter, function(i) {
+  x_great %>%
+    group_by(year) %>%
+    slice_sample(n = sample_size) %>%
+    summarise(TTR = n_distinct(slot_filler) / n(),
+              hapax_ratio = sum(table(slot_filler) == 1) / n_distinct(slot_filler),
+              .groups = "drop") %>%
+    mutate(iter = i)
+}) %>%
+  group_by(year) %>%
+  summarise(TTR_downsampled = mean(TTR),
+            hapax_ratio_downsampled = mean(hapax_ratio))
+
+america_x_ratios_normalized <- map_dfr(1:n_iter, function(i) {
+  america_x %>%
+    group_by(year) %>%
+    slice_sample(n = sample_size) %>%
+    summarise(TTR = n_distinct(slot_filler) / n(),
+              hapax_ratio = sum(table(slot_filler) == 1) / n_distinct(slot_filler),
+              .groups = "drop") %>%
+    mutate(iter = i)
+}) %>%
+  group_by(year) %>%
+  summarise(TTR_downsampled = mean(TTR),
+            hapax_ratio_downsampled = mean(hapax_ratio))
+```
+
+```{r type-token-ratio-development}
+both_ratios <- bind_rows(
+  x_great_ratios_normalized %>% mutate(construction = "X_great"),
+  america_x_ratios_normalized %>% mutate(construction = "America_X"),
+) %>%
+  mutate(construction = fct_relevel(construction, "X_great", "America_X")) %>%
+  # exclude 2014 because token frequency is too low
+  filter(year != 2014)
+
+plot_TTR_subsampled_timeline <- ggplot(
+  both_ratios,
+  aes(
+    x = as.numeric(year),
+    y = TTR_downsampled,
+    color = construction,
+    group = construction
+  )
+) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1) +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#E69F00", "#56B4E9")) +
+  labs(
+    title = "Sub-sampled type-token ratio over time",
+    x = "Year",
+    y = "Sub-sampled TTR",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+plot_TTR_subsampled_timeline
+
+ggsave(
+  filename = "results/frequencies/TTR_subsampled_timeline.png",
+  plot = plot_TTR_subsampled_timeline,
+  width = 6,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+```{r hapax-ratio-development}
+plot_hapax_ratio_subsampled_timeline <- ggplot(
+  both_ratios,
+  aes(
+    x = as.numeric(year),
+    y = hapax_ratio_downsampled,
+    color = construction,
+    group = construction
+  )
+) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1) +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  scale_color_manual(values = c("#E69F00", "#56B4E9")) +
+  labs(
+    title = "Sub-sampled hapax ratio over time",
+    x = "Year",
+    y = "Sub-sampled hapax-type ratio",
+    color = "Construction"
+  ) +
+  theme_minimal()
+
+plot_hapax_ratio_subsampled_timeline
+
+ggsave(
+  filename = "results/frequencies/hapax_ratio_subsampled_timeline.png",
+  plot = plot_hapax_ratio_subsampled_timeline,
+  width = 6,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+# SPLIT SINGLE-WORD VS. MULTI-WORD FILLERS
+
+Separate frequency lists are created for single-word and multi-word fillers for both patterns.
+
+```{r singleword-and-multiword-frequencies}
+x_great_singleword_filler_freq <- x_great %>%
+  filter(n_words_in_slot == 1) %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+x_great_multiword_filler_freq <- x_great %>%
+  filter(n_words_in_slot > 1) %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_again_singleword_filler_freq <- america_x %>%
+  filter(n_words_in_slot == 1) %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_again_multiword_filler_freq <- america_x %>%
+  filter(n_words_in_slot > 1) %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+write.csv2(
+  x_great_singleword_filler_freq,
+  "results/fillers/x-great-again_singleword_filler_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  x_great_multiword_filler_freq,
+  "results/fillers/x-great-again_multiword_filler_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_again_singleword_filler_freq,
+  "results/fillers/america-x-again_singleword_filler_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_again_multiword_filler_freq,
+  "results/fillers/america-x-again_multiword_filler_freq.csv",
+  row.names = FALSE
+)
+```
+
+# SLOT FILLERS
+
+## All fillers for both patterns
+
+These tables list all slot fillers by frequency.
+
+```{r all-filler-frequencies}
+x_great_all_fillers_freq <- x_great %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_all_fillers_freq <- america_x %>%
+  count(slot_filler, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+x_great_all_fillers_freq
+america_x_all_fillers_freq
+
+write.csv2(
+  x_great_all_fillers_freq,
+  "results/fillers/x-great_all_fillers_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_all_fillers_freq,
+  "results/fillers/america-x_all_fillers_freq.csv",
+  row.names = FALSE
+)
+```
+
+In addition, we export a list of all unique slot fillers for further automatic analysis (e.g. of syllable patterns)
+
+```{r uniqueslotfillers}
+tibble(slot_filler = unique(c(america_x_all_fillers_freq$slot_filler, x_great_all_fillers_freq$slot_filler))) %>% write_csv("results/fillers/unique_slot_fillers.csv")
+```
+
+## Top-15 slot fillers for both patterns
+
+The 15 most frequent slot fillers are displayed for both patterns, irrespective of whether they are single-word or multi-word fillers.
+
+```{r top15-all-fillers}
+# Top-15 slot fillers overall for both patterns.
+
+x_great_all_top15 <- x_great_all_fillers_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    Rank = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = "."),
+    `Tokens (%)` = paste0(round(percent, 2), " %")
+  ) %>%
+  select(
+    `#` = Rank,
+    `Slot filler`,
+    `Tokens (N)`,
+    `Tokens (%)`
+  )
+
+america_x_all_top15 <- america_x_all_fillers_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    Rank = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = "."),
+    `Tokens (%)` = paste0(round(percent, 2), " %")
+  ) %>%
+  select(
+    `#` = Rank,
+    `Slot filler`,
+    `Tokens (N)`,
+    `Tokens (%)`
+  )
+
+knitr::kable(
+  x_great_all_top15,
+  align = c("c", "l", "c", "c")
+)
+
+knitr::kable(
+  america_x_all_top15,
+  align = c("c", "l", "c", "c")
+)
+```
+
+Plot top-15 slot fillers for both patterns
+
+```{r plot-top15-all-fillers-table, fig.width=14, fig.height=8}
+# Plot top-15 slot fillers overall for both patterns side by side.
+
+library(grid)
+library(gridExtra)
+library(ggplot2)
+
+make_top15_table_plot <- function(data, title_text, subtitle_text) {
+  
+  table_grob <- tableGrob(
+    data,
+    rows = NULL,
+    theme = ttheme_default(
+      core = list(
+        fg_params = list(fontsize = 12),
+        bg_params = list(fill = "white", col = "grey80")
+      ),
+      colhead = list(
+        fg_params = list(fontsize = 13, fontface = "bold"),
+        bg_params = list(fill = "grey85", col = "grey80")
+      )
+    )
+  )
+  
+  ggplot() +
+    
+    # Table
+    annotation_custom(
+      grob = table_grob,
+      xmin = 0.12,
+      xmax = 0.88,
+      ymin = 0,
+      ymax = 0.80
+    ) +
+    
+    # Main title
+    annotate(
+      "text",
+      x = 0.12,
+      y = 0.94,
+      label = title_text,
+      hjust = 0,
+      size = 6,
+      fontface = "bold"
+    ) +
+    
+    # Subtitle
+    annotate(
+      "text",
+      x = 0.12,
+      y = 0.885,
+      label = subtitle_text,
+      hjust = 0,
+      size = 4.2,
+      color = "grey40"
+    ) +
+    
+    coord_cartesian(
+      xlim = c(0, 1),
+      ylim = c(0, 1),
+      clip = "off"
+    ) +
+    
+    theme_void() +
+    
+    theme(
+      plot.margin = margin(t = 5, r = 5, b = 5, l = 5),
+      plot.background = element_rect(fill = "white", color = NA)
+    )
+}
+
+plot_x_great_all_table <- make_top15_table_plot(
+  x_great_all_top15,
+  "[X great again]",
+  "Slot fillers overall, top 15"
+)
+
+plot_america_x_all_table <- make_top15_table_plot(
+  america_x_all_top15,
+  "[America X again]",
+  "Slot fillers overall, top 15"
+)
+
+top15_all_fillers_plot <- grid.arrange(
+  plot_x_great_all_table,
+  plot_america_x_all_table,
+  ncol = 2
+)
+```
+
+```{r save-top15-all-fillers-table}
+# Save top-15 overall filler table as PNG.
+
+ggsave(
+  filename = "results/fillers/top15_all_fillers.png",
+  plot = top15_all_fillers_plot,
+  width = 14,
+  height = 8.5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## Top-15 single-word fillers
+
+The 15 most frequent single-word fillers for both patterns are displayed side by side.
+
+```{r top15-singleword-fillers-table}
+
+library(gridExtra)
+library(grid)
+
+x_great_singleword_freq <- read.delim2("results/fillers/x-great-again_singleword_filler_freq.csv", sep=";")
+america_x_singleword_freq <- read.delim2("results/fillers/america-x-again_singleword_filler_freq.csv", sep=";")
+
+x_great_top15 <- x_great_singleword_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    `#` = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = ","),
+    `Tokens (%)` = paste0(sprintf("%.2f", percent), " %")
+  ) %>%
+  select(`#`, `Slot filler`, `Tokens (N)`, `Tokens (%)`)
+
+america_x_top15 <- america_x_singleword_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    `#` = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = ","),
+    `Tokens (%)` = paste0(sprintf("%.2f", percent), " %")
+  ) %>%
+  select(`#`, `Slot filler`, `Tokens (N)`, `Tokens (%)`)
+
+theme_old <- ttheme_minimal(
+  core = list(
+    fg_params = list(fontsize = 12),
+    bg_params = list(fill = "white", col = "grey80", lwd = 1)
+  ),
+  colhead = list(
+    fg_params = list(fontsize = 13, fontface = "bold"),
+    bg_params = list(fill = "grey85", col = "grey70", lwd = 1)
+  )
+)
+
+tab1 <- tableGrob(x_great_top15, rows = NULL, theme = theme_old)
+tab2 <- tableGrob(america_x_top15, rows = NULL, theme = theme_old)
+
+title1 <- textGrob(
+  "[X great again]",
+  x = 0.08,
+  hjust = 0,
+  gp = gpar(fontsize = 16, fontface = "bold")
+)
+
+subtitle1 <- textGrob(
+  "Single-word slot fillers, top 15",
+  x = 0.08,
+  hjust = 0,
+  gp = gpar(fontsize = 11, fontface = "plain", col = "grey40")
+)
+
+title2 <- textGrob(
+  "[America X again]",
+  x = 0.08,
+  hjust = 0,
+  gp = gpar(fontsize = 16, fontface = "bold")
+)
+
+subtitle2 <- textGrob(
+  "Single-word slot fillers, top 15",
+  x = 0.08,
+  hjust = 0,
+  gp = gpar(fontsize = 11, fontface = "plain", col = "grey40")
+)
+
+full_x <- arrangeGrob(
+  title1,
+  subtitle1,
+  tab1,
+  ncol = 1,
+  heights = c(0.10, 0.08, 0.82)
+)
+
+full_america <- arrangeGrob(
+  title2,
+  subtitle2,
+  tab2,
+  ncol = 1,
+  heights = c(0.10, 0.08, 0.82)
+)
+
+combined_top15 <- arrangeGrob(
+  full_x,
+  full_america,
+  ncol = 2,
+  widths = c(1, 1)
+)
+
+png(
+  "results/fillers/top15_singleword_fillers.png",
+  width = 2200,
+  height = 1400,
+  res = 220
+)
+
+grid.newpage()
+grid.draw(combined_top15)
+dev.off()
+
+grid.newpage()
+grid.draw(combined_top15)
+```
+
+## Top-15 multi-word fillers
+
+The 15 most frequent multi-word slot fillers for both patterns are displayed side by side.
+
+```{r top15-multiword-fillers-x-great}
+# Top-15 multi-word fillers for [Make X great again]
+
+x_great_multiword_top15 <- x_great_multiword_filler_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    Rank = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = ","),
+    `Tokens (%)` = paste0(round(percent, 2), " %")
+  ) %>%
+  select(
+    `#` = Rank,
+    `Slot filler`,
+    `Tokens (N)`,
+    `Tokens (%)`
+  )
+
+knitr::kable(
+  x_great_multiword_top15,
+  align = c("c", "l", "c", "c")
+)
+```
+
+```{r top15-multiword-fillers-america-x}
+# Top-15 multi-word fillers for [Make America X again]
+
+america_x_multiword_top15 <- america_x_again_multiword_filler_freq %>%
+  slice_max(tokens, n = 15) %>%
+  mutate(
+    Rank = row_number(),
+    `Slot filler` = slot_filler,
+    `Tokens (N)` = format(tokens, big.mark = ","),
+    `Tokens (%)` = paste0(round(percent, 2), " %")
+  ) %>%
+  select(
+    `#` = Rank,
+    `Slot filler`,
+    `Tokens (N)`,
+    `Tokens (%)`
+  )
+
+knitr::kable(
+  america_x_multiword_top15,
+  align = c("c", "l", "c", "c")
+)
+```
+
+```{r plot-top15-multiword-fillers-table, fig.width=14, fig.height=8}
+# Plot top-15 multi-word fillers for both patterns side by side.
+
+library(gridExtra)
+library(grid)
+
+x_great_table <- tableGrob(
+  x_great_multiword_top15,
+  rows = NULL,
+  theme = ttheme_default(
+    core = list(
+      fg_params = list(fontsize = 12),
+      bg_params = list(fill = "white", col = "grey80")
+    ),
+    colhead = list(
+      fg_params = list(fontsize = 13, fontface = "bold"),
+      bg_params = list(fill = "grey85", col = "grey80")
+    )
+  )
+)
+
+america_x_table <- tableGrob(
+  america_x_multiword_top15,
+  rows = NULL,
+  theme = ttheme_default(
+    core = list(
+      fg_params = list(fontsize = 12),
+      bg_params = list(fill = "white", col = "grey80")
+    ),
+    colhead = list(
+      fg_params = list(fontsize = 13, fontface = "bold"),
+      bg_params = list(fill = "grey85", col = "grey80")
+    )
+  )
+)
+
+make_table_panel <- function(title_text, subtitle_text, table_grob) {
+  title <- textGrob(
+    title_text,
+    x = 0.15,
+    hjust = 0,
+    gp = gpar(fontsize = 18, fontface = "bold")
+  )
+  
+  subtitle <- textGrob(
+    subtitle_text,
+    x = 0.15,
+    hjust = 0,
+    gp = gpar(fontsize = 13, col = "grey40")
+  )
+  
+  arrangeGrob(
+    title,
+    subtitle,
+    table_grob,
+    ncol = 1,
+    heights = c(0.08, 0.07, 0.85)
+  )
+}
+
+x_great_panel <- make_table_panel(
+  "[X great again]",
+  "Multi-word slot fillers, top 15",
+  x_great_table
+)
+
+america_x_panel <- make_table_panel(
+  "[America X again]",
+  "Multi-word slot fillers, top 15",
+  america_x_table
+)
+
+top15_multiword_fillers_plot <- grid.arrange(
+  x_great_panel,
+  america_x_panel,
+  ncol = 2
+)
+```
+
+```{r save-top15-multiword-fillers-table}
+ggsave(
+  filename = "results/fillers/top15_multiword_fillers.png",
+  plot = top15_multiword_fillers_plot,
+  width = 14,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## SLOT FILLERS DIACHRONIC: top 10 of all fillers per year
+
+```{r all-filler-frequencies-per-year}
+x_great_top10 <- x_great %>%
+  count(slot_filler, sort = TRUE) %>%
+  slice_max(n, n = 10, with_ties = FALSE) %>%
+  pull(slot_filler)
+
+x_great_top10_fillers_diachronic <- x_great %>%
+  group_by(year, slot_filler) %>%
+  summarise(tokens = n(), .groups = "drop_last") %>%
+  mutate(
+    percent = round(tokens / sum(tokens) * 100, 3)
+  ) %>%
+  ungroup() %>%
+  filter(slot_filler %in% x_great_top10)
+
+america_x_top10 <- america_x %>%
+  count(slot_filler, sort = TRUE) %>%
+  slice_max(n, n = 10, with_ties = FALSE) %>%
+  pull(slot_filler)
+
+america_x_top10_fillers_diachronic <- america_x %>%
+  group_by(year, slot_filler) %>%
+  summarise(tokens = n(), .groups = "drop_last") %>%
+  mutate(
+    percent = round(tokens / sum(tokens) * 100, 3)
+  ) %>%
+  ungroup() %>%
+  filter(slot_filler %in% america_x_top10)
+
+x_great_top10_fillers_diachronic
+america_x_top10_fillers_diachronic
+
+write.csv2(
+  x_great_top10_fillers_diachronic,
+  "results/fillers/x-great_top10_fillers_diachronic.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_top10_fillers_diachronic,
+  "results/fillers/america-x_top10_fillers_diachronic.csv",
+  row.names = FALSE
+)
+```
+
+```{r plot-x-great-diachronic-top10-fillers}
+x_great_top10_fillers_timeline <- ggplot(
+  x_great_top10_fillers_diachronic,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = slot_filler,
+    group = slot_filler
+  )
+) +
+  geom_line(linewidth = 0.5) +
+  geom_point(size = 0.5) +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  labs(
+    title = "[Make X great again]: Top 10 slot fillers over time",
+    x = "Year",
+    y = "Percent (within year)",
+    color = "Slot filler"
+  ) +
+  theme_minimal() +
+  theme(legend.text = element_text(size = 10))
+
+x_great_top10_fillers_timeline
+
+ggsave(
+  filename = "results/fillers/x_great_top10_fillers_timeline.png",
+  plot = x_great_top10_fillers_timeline,
+  width = 5,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+```{r plot-america-x-diachronic-top10-fillers}
+america_x_top10_fillers_timeline <- ggplot(
+  america_x_top10_fillers_diachronic,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = slot_filler,
+    group = slot_filler
+  )
+) +
+  geom_line(linewidth = 0.5) +
+  geom_point(size = 0.5) +
+  scale_x_continuous(breaks = seq(2014, 2025, by = 2)) +
+  labs(
+    title = "[Make America X again]: Top 10 slot fillers over time",
+    x = "Year",
+    y = "Percent (within year)",
+    color = "Slot filler"
+  ) +
+  theme_minimal() +
+  theme(legend.text = element_text(size = 10))
+
+america_x_top10_fillers_timeline
+
+ggsave(
+  filename = "results/fillers/america_x_top10_fillers_timeline.png",
+  plot = america_x_top10_fillers_timeline,
+  width = 5,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+# NUMBER OF WORDS IN SLOT
+
+## Panchronic view
+
+This section calculates the distribution of 1-, 2-, and 3-word fillers for both patterns.
+
+```{r slot-length-overall}
+x_great_slotlength_overall <- x_great %>%
+  filter(n_words_in_slot %in% c(1, 2, 3)) %>%
+  count(n_words_in_slot, name = "tokens") %>%
+  complete(n_words_in_slot = 1:3, fill = list(tokens = 0)) %>%
+  arrange(n_words_in_slot) %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 2))
+
+america_x_slotlength_overall <- america_x %>%
+  filter(n_words_in_slot %in% c(1, 2, 3)) %>%
+  count(n_words_in_slot, name = "tokens") %>%
+  complete(n_words_in_slot = 1:3, fill = list(tokens = 0)) %>%
+  arrange(n_words_in_slot) %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 2))
+
+x_great_slotlength_overall
+america_x_slotlength_overall
+```
+
+```{r combined-slotlength-table}
+combined_table_adjusted <- data.frame(
+  `Slot length` = c("1-word", "2-word", "3-word"),
+  x_great_tokens = x_great_slotlength_overall$tokens,
+  x_great_percent = x_great_slotlength_overall$percent,
+  america_x_tokens = america_x_slotlength_overall$tokens,
+  america_x_percent = america_x_slotlength_overall$percent,
+  check.names = FALSE
+)
+
+names(combined_table_adjusted) <- c(
+  "Slot length",
+  paste0("[Make X great again] (N = ", sum(x_great_slotlength_overall$tokens), ")"),
+  "%",
+  paste0("[Make America X again] (N = ", sum(america_x_slotlength_overall$tokens), ")"),
+  "% "
+)
+
+combined_table_adjusted
+
+write.csv2(
+  combined_table_adjusted,
+  "results/no_of_words/combined_table_adjusted.csv",
+  row.names = FALSE
+)
+```
+
+```{r combined-slotlength-table-png}
+combined_table_grob <- tableGrob(combined_table_adjusted, rows = NULL)
+
+png("results/no_of_words/combined_table_adjusted.png", width = 1800, height = 450, res = 180)
+grid.newpage()
+grid.draw(combined_table_grob)
+dev.off()
+```
+
+```{r slot-length-barplots}
+plot_x_great_again <- ggplot(
+  x_great_slotlength_overall,
+  aes(x = factor(n_words_in_slot), y = percent)
+) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = paste0("n = ", tokens, "\n(", percent, "%)")),
+    vjust = -0.4,
+    size = 4.2,
+    lineheight = 0.9
+  ) +
+  labs(
+    title = "[Make X great again]",
+    x = "Number of words in slot",
+    y = "Percent"
+  ) +
+  expand_limits(y = max(x_great_slotlength_overall$percent) + 10) +
+  theme_minimal()
+
+plot_america_x_again <- ggplot(
+  america_x_slotlength_overall,
+  aes(x = factor(n_words_in_slot), y = percent)
+) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = paste0("n = ", tokens, "\n(", percent, "%)")),
+    vjust = -0.4,
+    size = 4.2,
+    lineheight = 0.9
+  ) +
+  labs(
+    title = "[Make America X again]",
+    x = "Number of words in slot",
+    y = "Percent"
+  ) +
+  expand_limits(y = max(america_x_slotlength_overall$percent) + 15) +
+  theme_minimal()
+
+plot_x_great_again
+plot_america_x_again
+
+ggsave(
+  filename = "results/no_of_words/plot_x_great_again.png",
+  plot = plot_x_great_again,
+  width = 6,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/no_of_words/plot_america_x_again.png",
+  plot = plot_america_x_again,
+  width = 6,
+  height = 4,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## Diachronic view
+
+For each year, this section calculates the distribution of 1-, 2-, and 3-word fillers per pattern.
+
+```{r diachronic-slotlength}
+x_great_diachronic_slotwords <- x_great %>%
+  filter(n_words_in_slot %in% c(1, 2, 3)) %>%
+  count(year, n_words_in_slot, name = "tokens") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+america_x_again_diachronic_slotwords <- america_x %>%
+  filter(n_words_in_slot %in% c(1, 2, 3)) %>%
+  count(year, n_words_in_slot, name = "tokens") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+```
+
+```{r diachronic-slotlength-plots}
+plot_x_diachronic_slotwords <- ggplot(
+  x_great_diachronic_slotwords,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = factor(n_words_in_slot),
+    group = factor(n_words_in_slot)
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2026, by = 2)) +
+  labs(
+    title = "[Make X great again]:\nNumber of words in slot over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Words in slot"
+  ) +
+  theme_minimal() +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+plot_america_x_diachronic_slotwords <- ggplot(
+  america_x_again_diachronic_slotwords,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = factor(n_words_in_slot),
+    group = factor(n_words_in_slot)
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  scale_x_continuous(breaks = seq(2014, 2026, by = 2)) +
+  labs(
+    title = "[Make America X again]:\nNumber of words in slot over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Words in slot"
+  ) +
+  theme_minimal() +
+  theme(axis.text = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 18)) +
+  theme(strip.text = element_text(size = 18)) +
+  theme(legend.text = element_text(size = 18)) +
+  theme(legend.title = element_text(size = 18, face = "bold")) +
+  theme(text = element_text(size = 18))
+
+plot_x_diachronic_slotwords 
+plot_america_x_diachronic_slotwords 
+
+ggsave(
+  filename = "results/no_of_words/x-great-again_diachronic_slotwords.png",
+  plot = plot_x_diachronic_slotwords,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/no_of_words/america-x-again_diachronic_slotwords.png",
+  plot = plot_america_x_diachronic_slotwords,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+# POS OF SINGLE-WORD FILLERS
+
+This section provides a frequency-based POS analysis for single-word fillers.
+
+## panchronic
+
+```{r singleword-pos-distributions}
+# POS descriptions follow the original manually checked POS output files.
+
+pos_description_map <- tibble::tribble(
+  ~pos_tag, ~description,
+  "NP",  "proper noun",
+  "NPS", "plural proper noun",
+  "NPZ", "genitive proper noun",
+  "NN",  "singular common noun",
+  "NNS", "plural common noun",
+  "NNZ", "genitive common noun",
+  "JJ",  "adjective",
+  "JJR", "comparative adjective",
+  "RB",  "adverb",
+  "RBR", "comparative adverb",
+  "VV",  "lexical verb, base form",
+  "VB",  "verb be, base form",
+  "VVP", "lexical verb, present tense",
+  "VVZ", "lexical verb, present tense, 3rd person singular",
+  "VVG", "lexical verb, -ing form / present participle",
+  "VVN", "lexical verb, past participle",
+  "VVD", "lexical verb, past tense",
+  "MD",  "modal verb",
+  "PP",  "personal pronoun",
+  "PPZ", "possessive personal pronoun",
+  "WP",  "wh-pronoun",
+  "WDT", "wh-determiner",
+  "DT",  "determiner",
+  "CD",  "cardinal number",
+  "IN",  "preposition / subordinating conjunction",
+  "CC",  "coordinating conjunction",
+  "RP",  "particle",
+  "FW",  "foreign word"
+)
+
+make_singleword_pos_table <- function(data) {
+  data %>%
+    filter(n_words_in_slot == 1) %>%
+    mutate(pos_tag = str_to_upper(slot_pos_sequence)) %>%
+    filter(!is.na(pos_tag), pos_tag != "") %>%
+    count(pos_tag, sort = TRUE, name = "tokens") %>%
+    mutate(percent = round(tokens / sum(tokens) * 100, 3)) %>%
+    left_join(pos_description_map, by = "pos_tag") %>%
+    mutate(description = replace_na(description, "check manually")) %>%
+    relocate(description, .after = pos_tag)
+}
+
+x_great_singleword_pos_tags <- make_singleword_pos_table(x_great)
+america_x_singleword_pos_tags <- make_singleword_pos_table(america_x)
+
+write.csv2(
+  x_great_singleword_pos_tags,
+  "results/pos_singleword/x-great_singleword_pos_tags.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_singleword_pos_tags,
+  "results/pos_singleword/america-x_singleword_pos_tags.csv",
+  row.names = FALSE
+)
+```
+
+Summarise POS categories
+
+The POS tags from the previous section are grouped into broader grammatical
+
+```{r pos-category-summary}
+x_pos_category_map <- tribble(
+  ~pos_tag, ~category, ~tags,
+  "NP",  "Proper nouns", "NP, NPS, NPZ",
+  "NPS", "Proper nouns", "NP, NPS, NPZ",
+  "NPZ", "Proper nouns", "NP, NPS, NPZ",
+  "NN",  "Common nouns", "NN, NNS, NNZ",
+  "NNS", "Common nouns", "NN, NNS, NNZ",
+  "NNZ", "Common nouns", "NN, NNS, NNZ",
+  "PP",  "Pronouns", "PP, PPZ, WP",
+  "PPZ", "Pronouns", "PP, PPZ, WP",
+  "WP",  "Pronouns", "PP, PPZ, WP",
+  "VV",  "Verbs", "VV, VVG, VVP, VVZ, MD, VB",
+  "VVG", "Verbs", "VV, VVG, VVP, VVZ, MD, VB",
+  "VVP", "Verbs", "VV, VVG, VVP, VVZ, MD, VB",
+  "VVZ", "Verbs", "VV, VVG, VVP, VVZ, MD, VB",
+  "MD",  "Verbs", "VV, VVG, VVP, VVZ, MD, VB",
+  "JJ",  "Adjectives", "JJ",
+  "JJR", "Adjectives", "JJ, JJR",
+  "CD",  "Cardinal numbers", "CD",
+  "RB",  "Adverbs", "RB",
+  "RBR", "Adverbs", "RB, RBR",
+  "DT",  "Other", "DT, CC, IN, RP, FW, WDT",
+  "CC",  "Other", "DT, CC, IN, RP, FW, WDT",
+  "IN",  "Other", "DT, CC, IN, RP, FW, WDT",
+  "RP",  "Other", "DT, CC, IN, RP, FW, WDT",
+  "FW",  "Other", "DT, CC, IN, RP, FW, WDT",
+  "WDT", "Other", "DT, CC, IN, RP, FW, WDT",
+  "VB",  "Verbs", "VV, VVG, VVP, VVZ, MD, VB"
+)
+
+america_pos_category_map <- tribble(
+  ~pos_tag, ~category, ~tags,
+  "JJ",  "Adjectives", "JJ, JJR, VVN, VVD",
+  "JJR", "Adjectives", "JJ, JJR, VVN, VVD",
+  "VVN", "Adjectives", "JJ, JJR, VVN, VVD",
+  "VVD", "Adjectives", "JJ, JJR, VVN, VVD",
+  "NP",  "Proper nouns", "NP, NPS, NPZ",
+  "NPS", "Proper nouns", "NP, NPS, NPZ",
+  "NPZ", "Proper nouns", "NP, NPS, NPZ",
+  "NN",  "Common nouns", "NN, NNS",
+  "NNS", "Common nouns", "NN, NNS",
+  "VV",  "Verbs", "VV, VVP, VVG, VVZ, VB",
+  "VVP", "Verbs", "VV, VVP, VVG, VVZ, VB",
+  "VVG", "Verbs", "VV, VVP, VVG, VVZ, VB",
+  "VVZ", "Verbs", "VV, VVP, VVG, VVZ, VB",
+  "RB",  "Adverbs", "RB, RBR",
+  "RBR", "Adverbs", "RB, RBR",
+  "CD",  "Cardinal numbers", "CD",
+  "PP",  "Pronouns", "PP, WP",
+  "WP",  "Pronouns", "PP, WP",
+  "IN",  "Other", "IN",
+  "VB",  "Verbs", "VV, VVP, VVG, VVZ, VB"
+)
+
+summarise_pos_categories <- function(pos_table, category_map, category_order) {
+  pos_table %>%
+    left_join(category_map, by = "pos_tag") %>%
+    mutate(
+      category = replace_na(category, "Other"),
+      tags = if_else(is.na(tags), pos_tag, tags)
+    ) %>%
+    group_by(category) %>%
+    summarise(
+      tags = paste(unique(tags), collapse = "; "),
+      tokens = sum(tokens),
+      .groups = "drop"
+    ) %>%
+    mutate(
+      percent = round(tokens / sum(tokens) * 100, 1),
+      category = factor(category, levels = category_order)
+    ) %>%
+    arrange(category) %>%
+    mutate(category = as.character(category))
+}
+
+x_category_order <- c(
+  "Proper nouns", "Common nouns", "Pronouns", "Verbs",
+  "Adjectives", "Cardinal numbers", "Adverbs", "Other"
+)
+
+america_category_order <- c(
+  "Adjectives", "Proper nouns", "Common nouns", "Verbs",
+  "Adverbs", "Cardinal numbers", "Pronouns", "Other"
+)
+
+x_great_pos_categories_summary <- summarise_pos_categories(
+  x_great_singleword_pos_tags,
+  x_pos_category_map,
+  x_category_order
+)
+
+america_x_pos_categories_summary <- summarise_pos_categories(
+  america_x_singleword_pos_tags,
+  america_pos_category_map,
+  america_category_order
+)
+
+x_great_pos_categories_summary
+america_x_pos_categories_summary
+
+write.csv2(
+  x_great_pos_categories_summary,
+  "results/pos_singleword/x-great_pos_categories_summary.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_pos_categories_summary,
+  "results/pos_singleword/america-x_pos_categories_summary.csv",
+  row.names = FALSE
+)
+```
+
+```{r pos-category-summary-png}
+make_pos_summary_table <- function(pos_summary, title, subtitle, total_tokens) {
+  table_pretty <- pos_summary %>%
+    mutate(
+      Tokens = format(tokens, big.mark = "."),
+      Percent = format(percent, nsmall = 1)
+    ) %>%
+    rename(Category = category, Tags = tags) %>%
+    select(Category, Tags, Tokens, Percent) %>%
+    bind_rows(
+      tibble(
+        Category = "Total",
+        Tags = "",
+        Tokens = format(total_tokens, big.mark = "."),
+        Percent = "100.0"
+      )
+    )
+
+  table_theme <- ttheme_minimal(
+    base_size = 12,
+    core = list(
+      bg_params = list(fill = "white", col = "grey80", lwd = 1),
+      padding = unit(c(4, 4), "mm")
+    ),
+    colhead = list(
+      fg_params = list(fontface = "bold"),
+      bg_params = list(fill = "grey85", col = "grey70", lwd = 1),
+      padding = unit(c(4, 4), "mm")
+    )
+  )
+
+  table_grob <- tableGrob(
+    table_pretty,
+    rows = NULL,
+    theme = table_theme
+  )
+
+  # Align body columns:
+  # columns 1–2 left, columns 3–4 right
+  for (i in seq_along(table_grob$grobs)) {
+    grob_name <- table_grob$layout$name[i]
+    col_number <- table_grob$layout$l[i]
+
+    if (grepl("core-fg", grob_name)) {
+      if (col_number %in% c(1, 2)) {
+        table_grob$grobs[[i]]$x <- unit(0.05, "npc")
+        table_grob$grobs[[i]]$hjust <- 0
+      } else if (col_number %in% c(3, 4)) {
+        table_grob$grobs[[i]]$x <- unit(0.95, "npc")
+        table_grob$grobs[[i]]$hjust <- 1
+      }
+    }
+
+    if (grepl("colhead-fg", grob_name)) {
+      if (col_number %in% c(1, 2)) {
+        table_grob$grobs[[i]]$x <- unit(0.05, "npc")
+        table_grob$grobs[[i]]$hjust <- 0
+      } else if (col_number %in% c(3, 4)) {
+        table_grob$grobs[[i]]$x <- unit(0.95, "npc")
+        table_grob$grobs[[i]]$hjust <- 1
+      }
+    }
+  }
+
+  title_grob <- textGrob(
+    title,
+    x = unit(0.14, "npc"),
+    hjust = 0,
+    gp = gpar(fontsize = 15, fontface = "bold")
+  )
+
+  subtitle_grob <- textGrob(
+    subtitle,
+    x = unit(0.14, "npc"),
+    hjust = 0,
+    gp = gpar(fontsize = 11, fontface = "plain", col = "grey40")
+  )
+
+  arrangeGrob(
+    title_grob,
+    subtitle_grob,
+    table_grob,
+    ncol = 1,
+    heights = c(0.10, 0.08, 0.82)
+  )
+}
+
+x_pos_total <- sum(x_great_singleword_pos_tags$tokens)
+america_pos_total <- sum(america_x_singleword_pos_tags$tokens)
+
+full_x_pos <- make_pos_summary_table(
+  x_great_pos_categories_summary,
+  "[X great again]",
+  paste0("POS categories of single-word fillers, total: ", format(x_pos_total, big.mark = ","), " tokens"),
+  x_pos_total
+)
+
+full_america_pos <- make_pos_summary_table(
+  america_x_pos_categories_summary,
+  "[America X again]",
+  paste0("POS categories of single-word fillers, total: ", format(america_pos_total, big.mark = ","), " tokens"),
+  america_pos_total
+)
+
+png("results/pos_singleword/x-great_pos_categories_summary.png", width = 1500, height = 950, res = 170)
+grid.newpage()
+grid.draw(full_x_pos)
+dev.off()
+
+png("results/pos_singleword/america-x_pos_categories_summary.png", width = 1500, height = 950, res = 170)
+grid.newpage()
+grid.draw(full_america_pos)
+dev.off()
+```
+
+Plots
+
+These plots visualise the grouped POS categories for both slot patterns. They are based on the same category summaries that are exported as CSV files and PNG tables in the previous section.
+
+```{r pos-category-plots}
+plot_x_great_pos_categories <- ggplot(
+  x_great_pos_categories_summary,
+  aes(x = reorder(category, tokens), y = tokens)
+) +
+  geom_col() +
+  geom_text(
+    aes(label = paste0(tokens, " (", percent, "%)")),
+    hjust = -0.05,
+    size = 3.5
+  ) +
+  coord_flip(clip = "off") +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "POS categories of single-word fillers",
+    x = "POS category",
+    y = "Tokens"
+  ) +
+  expand_limits(y = max(x_great_pos_categories_summary$tokens) * 1.35) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, margin = margin(b = 8)),
+    plot.subtitle = element_text(size = 12, margin = margin(b = 14)),
+    plot.margin = margin(t = 12, r = 45, b = 10, l = 10)
+  )
+
+plot_america_x_pos_categories <- ggplot(
+  america_x_pos_categories_summary,
+  aes(x = reorder(category, tokens), y = tokens)
+) +
+  geom_col() +
+  geom_text(
+    aes(label = paste0(tokens, " (", percent, "%)")),
+    hjust = -0.05,
+    size = 3.5
+  ) +
+  coord_flip(clip = "off") +
+  labs(
+    title = "[Make America X again]",
+    subtitle = "POS categories of single-word fillers",
+    x = "POS category",
+    y = "Tokens"
+  ) +
+  expand_limits(y = max(america_x_pos_categories_summary$tokens) * 1.35) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, margin = margin(b = 8)),
+    plot.subtitle = element_text(size = 12, margin = margin(b = 14)),
+    plot.margin = margin(t = 12, r = 45, b = 10, l = 10)
+  )
+
+ggsave(
+  filename = "results/pos_singleword/x-great_pos_categories_plot.png",
+  plot = plot_x_great_pos_categories,
+  width = 7,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/pos_singleword/america-x_pos_categories_plot.png",
+  plot = plot_america_x_pos_categories,
+  width = 7,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+## diachronic
+
+This section traces how the distribution of broad POS categories in single-word fillers changes over time for both constructional patterns.
+
+```{r diachronic-x-great-pos-categories}
+x_great_pos_year <- x_great %>%
+  filter(n_words_in_slot == 1) %>%
+  mutate(
+    pos_category = case_when(
+      slot_pos_sequence %in% c("NP", "NPS", "NPZ") ~ "Proper nouns",
+      slot_pos_sequence %in% c("NN", "NNS", "NNZ") ~ "Common nouns",
+      slot_pos_sequence %in% c("PP", "PPZ", "WP") ~ "Pronouns",
+      slot_pos_sequence %in% c("VV", "VVG", "VVP", "VVZ", "MD", "VB") ~ "Verbs",
+      slot_pos_sequence %in% c("JJ", "JJR", "JJS") ~ "Adjectives",
+      slot_pos_sequence %in% c("CD") ~ "Cardinal numbers",
+      slot_pos_sequence %in% c("RB", "RBR", "RBS") ~ "Adverbs",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, pos_category) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+# ordering legend
+x_great_pos_year$pos_category <- factor(
+  x_great_pos_year$pos_category,
+  levels = c(
+    "Proper nouns",
+    "Common nouns",
+    "Pronouns",
+    "Verbs",
+    "Adjectives",
+    "Cardinal numbers",
+    "Adverbs",
+    "Other"
+  )
+)
+
+ggplot(
+  x_great_pos_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = pos_category
+  )
+) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.1) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "POS categories of single-word fillers over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "POS category"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold"
+    ),
+    plot.subtitle = element_text(
+      size = 11
+    ),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+
+    panel.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    )
+  )
+
+```
+
+```{r save-diachronic-x-great-pos-plot}
+# Save the last generated plot to the results folder.
+
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_singleword/x_great_pos_categories_over_time.png",
+  plot = last_plot(),
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_singleword/x_great_pos_categories_over_time.png")
+```
+
+```{r diachronic-america-x-pos-categories}
+
+america_x_pos_year <- america_x %>%
+  filter(n_words_in_slot == 1) %>%
+  mutate(
+    pos_category = case_when(
+      slot_pos_sequence %in% c("JJ", "JJR", "JJS", "VVN", "VVD") ~ "Adjectives",
+      slot_pos_sequence %in% c("NP", "NPS", "NPZ") ~ "Proper nouns",
+      slot_pos_sequence %in% c("NN", "NNS", "NNZ") ~ "Common nouns",
+      slot_pos_sequence %in% c("VV", "VVG", "VVP", "VVZ", "MD", "VB") ~ "Verbs",
+      slot_pos_sequence %in% c("RB", "RBR", "RBS") ~ "Adverbs",
+      slot_pos_sequence %in% c("CD") ~ "Cardinal numbers",
+      slot_pos_sequence %in% c("PP", "PPZ", "WP") ~ "Pronouns",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, pos_category) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+# ordering legend
+america_x_pos_year$pos_category <- factor(
+  america_x_pos_year$pos_category,
+  levels = c(
+    "Adjectives",
+    "Proper nouns",
+    "Common nouns",
+    "Verbs",
+    "Adverbs",
+    "Cardinal numbers",
+    "Pronouns",
+    "Other"
+  )
+)
+
+ggplot(
+  america_x_pos_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = pos_category
+  )
+) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.1) +
+  labs(
+    title = "[Make America X again]",
+    subtitle = "POS categories of single-word fillers over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "POS category"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold"
+    ),
+    plot.subtitle = element_text(
+      size = 11
+    ),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+
+    panel.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    )
+  )
+
+```
+
+```{r save-diachronic-america-x-pos-plot}
+# Save the last generated plot to the results folder.
+
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_singleword/america_x_pos_categories_over_time.png",
+  plot = last_plot(),
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_singleword/america_x_pos_categories_over_time.png")
+```
+
+Trend and median plots
+
+This section adds linear trend lines and median reference lines to the diachronic POS-category plots in order to distinguish short-term fluctuations from broader distributional tendencies.
+
+```{r helper-functions-singleword-pos-trend-median-plots}
+make_raw_trend_plot <- function(data, pattern_title) {
+  raw_plot <- ggplot(
+    data,
+    aes(x = as.numeric(year), y = percent, color = pos_category)
+  ) +
+    geom_line(linewidth = 0.65, alpha = 0.75) +
+    geom_point(size = 0.95, alpha = 0.75) +
+    geom_smooth(
+      method = "lm",
+      se = FALSE,
+      linewidth = 0.65,
+      linetype = "dotted",
+      alpha = 0.75
+    ) +
+    labs(
+      title = pattern_title,
+      subtitle = "POS categories of single-word fillers over time with linear trends",
+      x = "Year",
+      y = "Percent (within-year distribution)",
+      color = "POS category"
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(
+      plot.title = element_text(size = 18, face = "bold"),
+      plot.subtitle = element_text(size = 11),
+      axis.title = element_text(size = 12),
+      axis.text = element_text(size = 10),
+      legend.title = element_text(size = 11),
+      legend.text = element_text(size = 10),
+      panel.background = element_rect(fill = "white", color = NA),
+      plot.background = element_rect(fill = "white", color = NA)
+    )
+  
+  raw_plot
+}
+
+make_raw_median_plot <- function(data, pattern_title) {
+  medians <- data %>%
+    group_by(pos_category) %>%
+    summarise(
+      median_percent = median(percent),
+      .groups = "drop"
+    )
+  
+  raw_median_plot <- ggplot(
+    data,
+    aes(x = as.numeric(year), y = percent, color = pos_category)
+  ) +
+    geom_line(linewidth = 0.65, alpha = 0.75) +
+    geom_point(size = 0.95, alpha = 0.75) +
+    geom_hline(
+      data = medians,
+      aes(yintercept = median_percent, color = pos_category),
+      linewidth = 0.65,
+      linetype = "dashed",
+      alpha = 0.7
+    ) +
+    labs(
+      title = pattern_title,
+      subtitle = "POS categories of single-word fillers over time with median reference lines",
+      x = "Year",
+      y = "Percent (within-year distribution)",
+      color = "POS category"
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(
+      plot.title = element_text(size = 18, face = "bold"),
+      plot.subtitle = element_text(size = 11),
+      axis.title = element_text(size = 12),
+      axis.text = element_text(size = 10),
+      legend.title = element_text(size = 11),
+      legend.text = element_text(size = 10),
+      panel.background = element_rect(fill = "white", color = NA),
+      plot.background = element_rect(fill = "white", color = NA)
+    )
+  
+  raw_median_plot
+}
+```
+
+```{r x-great-singleword-pos-trends}
+plot_x_great_pos_trends <- make_raw_trend_plot(
+  x_great_pos_year,
+  "[Make X great again]"
+)
+
+plot_x_great_pos_trends
+```
+
+```{r x-great-singleword-pos-medians}
+plot_x_great_pos_medians <- make_raw_median_plot(
+  x_great_pos_year,
+  "[Make X great again]"
+)
+
+plot_x_great_pos_medians
+```
+
+```{r america-x-singleword-pos-trends}
+plot_america_x_pos_trends <- make_raw_trend_plot(
+  america_x_pos_year,
+  "[Make America X again]"
+)
+
+plot_america_x_pos_trends
+```
+
+```{r america-x-singleword-pos-medians}
+plot_america_x_pos_medians <- make_raw_median_plot(
+  america_x_pos_year,
+  "[Make America X again]"
+)
+
+plot_america_x_pos_medians
+```
+
+```{r save-singleword-pos-trend-median-plots}
+ggsave(
+  filename = "results/pos_singleword/x_great_singleword_pos_trends.png",
+  plot = plot_x_great_pos_trends,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/pos_singleword/x_great_singleword_pos_medians.png",
+  plot = plot_x_great_pos_medians,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/pos_singleword/america_x_singleword_pos_trends.png",
+  plot = plot_america_x_pos_trends,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "results/pos_singleword/america_x_singleword_pos_medians.png",
+  plot = plot_america_x_pos_medians,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+# POS OF MULTIWORD FILLERS
+
+# panchronic
+
+```{r multiword-slot-datasets-with-pos}
+# This chunk creates separate datasets for all multi-word fillers.
+# It keeps the filler itself, the POS sequence, and basic context information.
+
+x_great_multiword_slots <- x_great %>%
+  filter(n_words_in_slot > 1) %>%
+  select(year, reference, kwic, slot_filler, slot_pos_sequence, n_words_in_slot)
+
+america_x_multiword_slots <- america_x %>%
+  filter(n_words_in_slot > 1) %>%
+  select(year, reference, kwic, slot_filler, slot_pos_sequence, n_words_in_slot)
+
+# Show the resulting datasets
+x_great_multiword_slots
+america_x_multiword_slots
+```
+
+```{r multiword-pos-sequence-frequencies}
+# POS sequence frequencies for multi-word fillers in both patterns.
+# This shows which POS combinations occur most frequently in the multi-word slots.
+
+x_great_multiword_pos_sequence_freq <- x_great_multiword_slots %>%
+  count(slot_pos_sequence, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_multiword_pos_sequence_freq <- america_x_multiword_slots %>%
+  count(slot_pos_sequence, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+# Show the frequency tables
+x_great_multiword_pos_sequence_freq
+america_x_multiword_pos_sequence_freq
+```
+
+```{r save-multiword-pos-sequence-frequencies}
+# Save POS sequence frequency tables.
+
+write.csv2(
+  x_great_multiword_pos_sequence_freq,
+  "results/pos_multiword/x-great_multiword_pos_sequence_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_multiword_pos_sequence_freq,
+  "results/pos_multiword/america-x-again_multiword_pos_sequence_freq.csv",
+  row.names = FALSE
+)
+```
+
+```{r multiword-filler-pos-sequence-examples}
+# This chunk shows which concrete multi-word fillers occur with which POS sequences.
+# This is the basis for developing the phrase-type coding scheme.
+
+x_great_multiword_filler_pos_freq <- x_great_multiword_slots %>%
+  count(slot_filler, slot_pos_sequence, n_words_in_slot, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_multiword_filler_pos_freq <- america_x_multiword_slots %>%
+  count(slot_filler, slot_pos_sequence, n_words_in_slot, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+# Show the tables
+x_great_multiword_filler_pos_freq
+america_x_multiword_filler_pos_freq
+```
+
+```{r save-multiword-filler-pos-sequence-examples}
+# Save concrete multi-word fillers together with their POS sequences.
+
+write.csv2(
+  x_great_multiword_filler_pos_freq,
+  "results/pos_multiword/x-great-again_multiword_filler_pos_sequence_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_multiword_filler_pos_freq,
+  "results/pos_multiword/america-x-again_multiword_filler_pos_sequence_freq.csv",
+  row.names = FALSE
+)
+```
+
+```{r top-pos-sequences-multiword-fillers}
+# This chunk extracts the 30 most frequent POS sequences
+# for the multi-word fillers of both patterns.
+
+top30_x_great_multiword_pos_multiword <- x_great_multiword_pos_sequence_freq %>%
+  slice_max(tokens, n = 30)
+
+top30_america_x_multiword_pos_multiword <- america_x_multiword_pos_sequence_freq %>%
+  slice_max(tokens, n = 30)
+
+# Show the top POS sequences
+top30_x_great_multiword_pos_multiword
+top30_america_x_multiword_pos_multiword
+```
+
+```{r save-top-pos-sequences-multiword-fillers}
+# Save the top POS sequences.
+
+write.csv2(
+  top30_x_great_multiword_pos_multiword,
+  "results/pos_multiword/x-great-again_top30_multiword_pos_multiword.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  top30_america_x_multiword_pos_multiword,
+  "results/pos_multiword/america-x-again_top30_multiword_pos_multiword.csv",
+  row.names = FALSE
+)
+```
+
+```{r classify-multiword-main-phrase-types}
+# This chunk assigns broad phrase-type categories to multi-word fillers.
+# The classification is heuristic and based on POS sequences.
+#
+# Categories:
+# NP = noun phrase
+# AP = adjective phrase
+# VP = verbal phrase / verbal fragment
+# PP = prepositional phrase
+# coordination = coordinated structure
+# other = remaining cases
+
+classify_main_phrase_type <- function(pos_sequence) {
+  case_when(
+    
+    # Coordinated structures
+    str_detect(pos_sequence, "( CC |^CC | CC$)") ~ "coordination",
+    
+    # Prepositional phrases
+    str_detect(pos_sequence, "^IN ") ~ "PP",
+    
+    # Verbal phrases / verbal fragments
+    str_detect(pos_sequence, "^(VV|VVP|VVZ|VVG|VVN|VVD|VB|VBD|VBG|VBN|VBP|VBZ|MD)") ~ "VP",
+    str_detect(pos_sequence, "^(PP|PPZ|WP) (VV|VVP|VVZ|VVG|VVN|VVD|VB|VBD|VBG|VBN|VBP|VBZ)") ~ "VP",
+    
+    # Adjective phrases
+    str_detect(pos_sequence, "^(RB|RBR|RBS) (JJ|JJR|JJS|VVG|VVN)$") ~ "AP",
+    str_detect(pos_sequence, "^(RB|RBR|RBS) (RB|RBR|RBS) (JJ|JJR|JJS|VVG|VVN)$") ~ "AP",
+    str_detect(pos_sequence, "^(NN|NNS|NNZ|NP|NPS|NPZ) (JJ|JJR|JJS)$") ~ "AP",
+    str_detect(pos_sequence, "^(JJ|JJR|JJS|NP) (RB|RBR|RBS)$") ~ "AP",
+    str_detect(pos_sequence, "^(JJ|JJR|JJS) (JJ|JJR|JJS)$") ~ "AP",
+    
+    # Noun phrases
+    str_detect(pos_sequence, "(NN|NNS|NNZ|NP|NPS|NPZ)$") ~ "NP",
+    
+    # Remaining cases
+    TRUE ~ "other"
+  )
+}
+
+x_great_multiword_main_coded <- x_great_multiword_slots %>%
+  mutate(main_phrase_type = classify_main_phrase_type(slot_pos_sequence))
+
+america_x_multiword_main_coded <- america_x_multiword_slots %>%
+  mutate(main_phrase_type = classify_main_phrase_type(slot_pos_sequence))
+
+x_great_multiword_main_coded
+america_x_multiword_main_coded
+```
+
+```{r multiword-main-phrase-type-frequencies}
+# This chunk calculates the frequencies of the broad phrase-type categories.
+
+x_great_main_phrase_type_freq <- x_great_multiword_main_coded %>%
+  count(main_phrase_type, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+america_x_main_phrase_type_freq <- america_x_multiword_main_coded %>%
+  count(main_phrase_type, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+x_great_main_phrase_type_freq
+america_x_main_phrase_type_freq
+```
+
+```{r save-multiword-main-phrase-type-frequencies}
+# Save broad phrase-type frequency tables.
+
+write.csv2(
+  x_great_main_phrase_type_freq,
+  "results/pos_multiword/x-great-again_multiword_main_phrase_type_freq.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  america_x_main_phrase_type_freq,
+  "results/pos_multiword/america-x-again_multiword_main_phrase_type_freq.csv",
+  row.names = FALSE
+)
+```
+
+```{r recode-pos-tags-into-broader-categories}
+# This chunk recodes detailed POS tags into broader POS categories.
+#
+# Example:
+# NP, NPS, NPZ -> PROPER_NOUN
+# NN, NNS, NNZ -> COMMON_NOUN
+
+recode_pos_categories <- function(pos_sequence) {
+  
+  pos_sequence %>%
+    
+    # Proper nouns
+    str_replace_all("\\bNP\\b", "PROPER_NOUN") %>%
+    str_replace_all("\\bNPS\\b", "PROPER_NOUN") %>%
+    str_replace_all("\\bNPZ\\b", "PROPER_NOUN") %>%
+    
+    # Common nouns
+    str_replace_all("\\bNN\\b", "COMMON_NOUN") %>%
+    str_replace_all("\\bNNS\\b", "COMMON_NOUN") %>%
+    str_replace_all("\\bNNZ\\b", "COMMON_NOUN") %>%
+    
+    # Adjectives
+    str_replace_all("\\bJJ\\b", "ADJECTIVE") %>%
+    str_replace_all("\\bJJR\\b", "ADJECTIVE") %>%
+    str_replace_all("\\bJJS\\b", "ADJECTIVE") %>%
+    
+    # Adverbs
+    str_replace_all("\\bRB\\b", "ADVERB") %>%
+    str_replace_all("\\bRBR\\b", "ADVERB") %>%
+    str_replace_all("\\bRBS\\b", "ADVERB") %>%
+    
+    # Verbs
+    str_replace_all("\\bVV\\b", "VERB") %>%
+    str_replace_all("\\bVVP\\b", "VERB") %>%
+    str_replace_all("\\bVVZ\\b", "VERB") %>%
+    str_replace_all("\\bVVG\\b", "VERB") %>%
+    str_replace_all("\\bVVN\\b", "VERB") %>%
+    str_replace_all("\\bVVD\\b", "VERB") %>%
+    str_replace_all("\\bVB\\b", "VERB") %>%
+    str_replace_all("\\bVBD\\b", "VERB") %>%
+    str_replace_all("\\bVBG\\b", "VERB") %>%
+    str_replace_all("\\bVBN\\b", "VERB") %>%
+    str_replace_all("\\bVBP\\b", "VERB") %>%
+    str_replace_all("\\bVBZ\\b", "VERB") %>%
+    
+    # Pronouns
+    str_replace_all("\\bPP\\b", "PRONOUN") %>%
+    str_replace_all("\\bWP\\b", "PRONOUN") %>%
+    
+    # Possessive pronouns
+    str_replace_all("\\bPPZ\\b", "POSSESSIVE_PRONOUN") %>%
+    
+    # Determiners
+    str_replace_all("\\bDT\\b", "DETERMINER") %>%
+    
+    # Numerals
+    str_replace_all("\\bCD\\b", "NUMERAL") %>%
+    
+    # Prepositions
+    str_replace_all("\\bIN\\b", "PREPOSITION") %>%
+    
+    # Coordination
+    str_replace_all("\\bCC\\b", "COORDINATOR") %>%
+    
+    # Genitive marker
+    str_replace_all("\\bPOS\\b", "GENITIVE")
+}
+
+x_great_multiword_main_coded <- x_great_multiword_main_coded %>%
+  mutate(broad_pos_sequence = recode_pos_categories(slot_pos_sequence))
+
+america_x_multiword_main_coded <- america_x_multiword_main_coded %>%
+  mutate(broad_pos_sequence = recode_pos_categories(slot_pos_sequence))
+
+x_great_multiword_main_coded
+america_x_multiword_main_coded
+```
+
+```{r x-great-np-broad-pos-sequence-frequencies}
+# This chunk counts bundled broad POS sequences
+# among NP fillers in the [Make X great again] pattern.
+
+x_great_great_np_broad_pos_freq <- x_great_multiword_main_coded %>%
+  filter(main_phrase_type == "NP") %>%
+  count(broad_pos_sequence, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+x_great_great_np_broad_pos_freq
+```
+
+```{r save-x-great-np-broad-pos-sequence-frequencies}
+# Save bundled broad POS sequences for NP fillers
+# in the [Make X great again] pattern.
+
+write.csv2(
+  x_great_great_np_broad_pos_freq,
+  "results/pos_multiword/x-great-again_np_broad_pos_sequence_freq.csv",
+  row.names = FALSE
+)
+```
+
+```{r classify-x-great-np-types}
+# This chunk classifies NP fillers in the
+# [Make X great again] pattern into interpretable NP types.
+#
+# Two-word NPs are assigned to specific NP types.
+# Three-word NPs are grouped as "complex hybrid NP".
+
+classify_np_type <- function(broad_pos_sequence,
+                             n_words_in_slot,
+                             slot_filler) {
+  
+  case_when(
+    
+    # Three-word NPs
+    n_words_in_slot == 3 ~ "complex hybrid NP",
+    
+    # Demonstrative NPs
+    str_detect(str_to_lower(slot_filler),
+               "^(this|that|these|those) ") ~ "demonstrative NP",
+    
+    # Article NPs
+    broad_pos_sequence == "DETERMINER COMMON_NOUN" ~ "article NP",
+    broad_pos_sequence == "DETERMINER PROPER_NOUN" ~ "article NP",
+    
+    # Possessive NPs
+    broad_pos_sequence == "POSSESSIVE_PRONOUN COMMON_NOUN" ~ "possessive NP",
+    broad_pos_sequence == "POSSESSIVE_PRONOUN PROPER_NOUN" ~ "possessive NP",
+    
+    # Adjective-modified NPs
+    broad_pos_sequence == "ADJECTIVE COMMON_NOUN" ~ "adjective-modified NP",
+    broad_pos_sequence == "ADJECTIVE PROPER_NOUN" ~ "adjective-modified NP",
+    
+    # Noun-noun compounds
+    broad_pos_sequence == "COMMON_NOUN COMMON_NOUN" ~ "noun-noun compound",
+    
+    # Proper-name sequences
+    broad_pos_sequence == "PROPER_NOUN PROPER_NOUN" ~ "proper-name sequence",
+    
+    # Proper-noun-modified NPs
+    broad_pos_sequence == "PROPER_NOUN COMMON_NOUN" ~ "proper-noun-modified NP",
+    
+    # Genitive NPs
+    str_detect(broad_pos_sequence, "GENITIVE") ~ "genitive NP",
+    
+    # Remaining NP cases
+    TRUE ~ "other NP"
+  )
+}
+
+x_great_np_types <- x_great_multiword_main_coded %>%
+  filter(main_phrase_type == "NP") %>%
+  mutate(
+    np_type = classify_np_type(
+      broad_pos_sequence,
+      n_words_in_slot,
+      slot_filler
+    )
+  )
+
+x_great_np_types
+```
+
+```{r x-great-np-type-frequencies}
+# This chunk calculates frequencies of NP types
+# in the [Make X great again] pattern.
+
+x_great_np_type_freq <- x_great_np_types %>%
+  count(np_type, sort = TRUE, name = "tokens") %>%
+  mutate(percent = round(tokens / sum(tokens) * 100, 3))
+
+x_great_np_type_freq
+```
+
+```{r save-x-great-np-type-frequencies}
+# Save NP type frequencies for the
+# [Make X great again] pattern.
+
+write.csv2(
+  x_great_np_type_freq,
+  "results/pos_multiword/x-great-again_np_type_freq.csv",
+  row.names = FALSE
+)
+```
+
+```{r x-great-np-type-token-type-frequencies}
+# This chunk calculates type and token frequencies for NP types
+# in the [Make X great again] pattern.
+
+x_great_np_type_summary <- x_great_np_types %>%
+  group_by(np_type) %>%
+  summarise(
+    types_n = n_distinct(slot_filler),
+    tokens_n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    types_percent = round(types_n / sum(types_n) * 100, 3),
+    tokens_percent = round(tokens_n / sum(tokens_n) * 100, 3)
+  ) %>%
+  arrange(desc(tokens_n))
+
+x_great_np_type_summary
+```
+
+```{r x-great-np-supercategory-summary}
+# This chunk groups NP types into broader NP supercategories
+# and calculates type and token frequencies.
+
+x_great_np_supercategory_summary <- x_great_np_types %>%
+  mutate(
+    np_supercategory = case_when(
+      np_type %in% c("article NP", "possessive NP", "demonstrative NP") ~ "Determiners",
+      np_type %in% c("adjective-modified NP", "genitive NP") ~ "Attributes",
+      np_type %in% c("noun-noun compound") ~ "Compounds",
+      np_type %in% c("proper-name sequence", "proper-noun-modified NP") ~ "Proper names",
+      np_type %in% c("complex hybrid NP") ~ "Complex hybrid NPs",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(np_supercategory) %>%
+  summarise(
+    included_np_types = paste(sort(unique(np_type)), collapse = ", "),
+    types_n = n_distinct(slot_filler),
+    tokens_n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    types_percent = round(types_n / sum(types_n) * 100, 3),
+    tokens_percent = round(tokens_n / sum(tokens_n) * 100, 3)
+  ) %>%
+  arrange(desc(tokens_n))
+
+x_great_np_supercategory_summary
+```
+
+```{r save-x-great-np-summary-tables}
+# Save NP type and NP supercategory summary tables.
+
+write.csv2(
+  x_great_np_type_summary,
+  "results/pos_multiword/x-great-again_np_type_summary_types_tokens.csv",
+  row.names = FALSE
+)
+
+write.csv2(
+  x_great_np_supercategory_summary,
+  "results/pos_multiword/x-great-again_np_supercategory_summary_types_tokens.csv",
+  row.names = FALSE
+)
+```
+
+```{r plot-x-great-np-types-barplot}
+# Horizontal bar plot for NP types in [Make X great again]
+# based on token frequencies.
+
+x_great_np_type_plot <- x_great_np_type_summary %>%
+  mutate(
+    np_type = reorder(np_type, tokens_n),
+    label = paste0(tokens_n, " (", round(tokens_percent, 1), "%)")
+  )
+
+ggplot(x_great_np_type_plot, aes(x = tokens_n, y = np_type)) +
+  geom_col(fill = "grey35") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 4
+  ) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "NP types of multi-word fillers",
+    x = "Tokens",
+    y = "NP type"
+  ) +
+  theme_minimal(base_size = 14) +
+  coord_cartesian(xlim = c(0, max(x_great_np_type_plot$tokens_n) * 1.25))
+```
+
+```{r plot-x-great-np-supercategories-pie-both, fig.width=15, fig.height=7}
+# Side-by-side pie charts for NP supercategories in [Make X great again].
+# Uses actual data from x_great_np_supercategory_summary.
+
+np_supercategory_order <- c(
+  "Determiners",
+  "Proper names",
+  "Attributes",
+  "Compounds",
+  "Complex hybrid NPs",
+  "Other"
+)
+
+prepare_pie_data <- function(data, n_col, percent_col) {
+  data %>%
+    mutate(
+      np_supercategory = factor(np_supercategory, levels = np_supercategory_order),
+      n = .data[[n_col]],
+      percent = .data[[percent_col]]
+    ) %>%
+    arrange(np_supercategory) %>%
+    mutate(
+      fraction = n / sum(n),
+      ymax = cumsum(fraction),
+      ymin = c(0, head(ymax, -1)),
+      label_position = (ymax + ymin) / 2,
+      label = paste0(n, "\n(", round(percent, 1), "%)")
+    )
+}
+
+make_pie_plot <- function(plot_data, subtitle_text) {
+  ggplot(
+    plot_data,
+    aes(
+      ymax = ymax,
+      ymin = ymin,
+      xmax = 1,
+      xmin = 0,
+      fill = np_supercategory
+    )
+  ) +
+    geom_rect(color = "white") +
+    coord_polar(theta = "y", clip = "off") +
+    geom_text(
+      aes(
+        x = 1.28,
+        y = label_position,
+        label = label
+      ),
+      size = 3.7,
+      lineheight = 0.9
+    ) +
+    xlim(0, 1.75) +
+    labs(
+      title = "[Make X great again]",
+      subtitle = subtitle_text,
+      fill = "NP supercategory"
+    ) +
+    scale_fill_discrete(drop = FALSE) +
+    theme_void(base_size = 13) +
+    theme(
+      plot.title = element_text(size = 19, face = "bold", hjust = 0.5),
+      plot.subtitle = element_text(size = 12.5, hjust = 0.5),
+      legend.title = element_text(size = 11),
+      legend.text = element_text(size = 10),
+      plot.margin = margin(t = 20, r = 30, b = 20, l = 30),
+      plot.background = element_rect(fill = "white", color = NA),
+      panel.background = element_rect(fill = "white", color = NA)
+    )
+}
+
+token_plot_data <- prepare_pie_data(
+  x_great_np_supercategory_summary,
+  "tokens_n",
+  "tokens_percent"
+)
+
+type_plot_data <- prepare_pie_data(
+  x_great_np_supercategory_summary,
+  "types_n",
+  "types_percent"
+)
+
+pie_tokens <- make_pie_plot(
+  token_plot_data,
+  paste0(
+    "NP supercategories of multi-word fillers, tokens (n = ",
+    sum(token_plot_data$n),
+    ")"
+  )
+)
+
+pie_types <- make_pie_plot(
+  type_plot_data,
+  paste0(
+    "NP supercategories of multi-word fillers, types (n = ",
+    sum(type_plot_data$n),
+    ")"
+  )
+)
+
+gridExtra::grid.arrange(
+  pie_tokens,
+  pie_types,
+  ncol = 2,
+  bottom = grid::textGrob(
+    "Note: Attributes include adjective-modified NPs and genitive NPs.",
+    x = 0.03,
+    hjust = 0,
+    gp = grid::gpar(fontsize = 10, fontface = "italic")
+  )
+)
+```
+
+```{r save-x-great-np-supercategories-pie-both}
+# Save side-by-side pie charts in a fixed size with white background.
+
+png(
+  filename = "results/pos_multiword/x-great-again_np_supercategories_pie_tokens_types.png",
+  width = 15,
+  height = 7,
+  units = "in",
+  res = 300,
+  bg = "white"
+)
+
+gridExtra::grid.arrange(
+  pie_tokens,
+  pie_types,
+  ncol = 2,
+  bottom = grid::textGrob(
+    "Note: Attributes include adjective-modified NPs and genitive NPs.",
+    x = 0.03,
+    hjust = 0,
+    gp = grid::gpar(fontsize = 10, fontface = "italic")
+  )
+)
+
+dev.off()
+```
+
+```{r save-x-great-np-supercategories-pie-types}
+# Save type pie chart in a fixed size.
+
+ggsave(
+  filename = "results/pos_multiword/x-great-again_np_supercategories_pie_types.png",
+  plot = last_plot(),
+  width = 9,
+  height = 6,
+  dpi = 300
+)
+```
+
+```{r plot-multiword-main-phrase-types-both, fig.width=14, fig.height=7}
+# Bar plots for broad phrase-type categories in multi-word fillers
+# for both constructional patterns.
+
+x_great_main_phrase_type_plot <- x_great_main_phrase_type_freq %>%
+  mutate(
+    pattern = "[Make X great again]",
+    main_phrase_type = reorder(main_phrase_type, tokens),
+    label = paste0(tokens, " (", round(percent, 1), "%)")
+  )
+
+america_x_main_phrase_type_plot <- america_x_main_phrase_type_freq %>%
+  mutate(
+    pattern = "[Make America X again]",
+    main_phrase_type = reorder(main_phrase_type, tokens),
+    label = paste0(tokens, " (", round(percent, 1), "%)")
+  )
+
+plot_x_great_main_phrase_types <- ggplot(
+  x_great_main_phrase_type_plot,
+  aes(x = tokens, y = main_phrase_type)
+) +
+  geom_col(fill = "grey35") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 4
+  ) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = paste0(
+      "Phrase types of multi-word fillers, total: ",
+      sum(x_great_main_phrase_type_plot$tokens),
+      " tokens"
+    ),
+    x = "Tokens",
+    y = "Phrase type"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(size = 20, face = "bold"),
+    plot.subtitle = element_text(size = 13),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  ) +
+  coord_cartesian(xlim = c(0, max(x_great_main_phrase_type_plot$tokens) * 1.25))
+
+plot_america_x_main_phrase_types <- ggplot(
+  america_x_main_phrase_type_plot,
+  aes(x = tokens, y = main_phrase_type)
+) +
+  geom_col(fill = "grey35") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 4
+  ) +
+  labs(
+    title = "[Make America X again]",
+    subtitle = paste0(
+      "Phrase types of multi-word fillers, total: ",
+      sum(america_x_main_phrase_type_plot$tokens),
+      " tokens"
+    ),
+    x = "Tokens",
+    y = "Phrase type"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(size = 20, face = "bold"),
+    plot.subtitle = element_text(size = 13),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  ) +
+  coord_cartesian(xlim = c(0, max(america_x_main_phrase_type_plot$tokens) * 1.25))
+
+gridExtra::grid.arrange(
+  plot_x_great_main_phrase_types,
+  plot_america_x_main_phrase_types,
+  ncol = 2
+)
+```
+
+```{r save-multiword-main-phrase-types-both}
+# Save combined bar plots for broad phrase-type categories.
+
+png(
+  filename = "results/pos_multiword/multiword_main_phrase_type_distribution_both_patterns.png",
+  width = 14,
+  height = 7,
+  units = "in",
+  res = 300,
+  bg = "white"
+)
+
+gridExtra::grid.arrange(
+  plot_x_great_main_phrase_types,
+  plot_america_x_main_phrase_types,
+  ncol = 2
+)
+
+dev.off()
+```
+
+## diachronic
+
+This section traces how broad phrase categories in multi-word fillers develop over time for both constructional patterns.
+
+```{r diachronic-x-great-multiword-phrases}
+
+x_great_multiword_year <- x_great_multiword_main_coded %>%
+  mutate(
+    phrase_type = case_when(
+      main_phrase_type == "NP" ~ "NP",
+      main_phrase_type == "VP" ~ "VP",
+      main_phrase_type == "AP" ~ "AP",
+      main_phrase_type == "coordination" ~ "Coordination",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, phrase_type) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+x_great_multiword_year$phrase_type <- factor(
+  x_great_multiword_year$phrase_type,
+  levels = c(
+    "NP",
+    "VP",
+    "AP",
+    "Coordination",
+    "Other"
+  )
+)
+
+ggplot(
+  x_great_multiword_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = phrase_type
+  )
+) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.1) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "Phrase categories of multi-word fillers over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Phrase category"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 11),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+```
+
+```{r save-diachronic-x-great-multiword-plot}
+# Save the last generated plot to the results folder.
+
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_multiword/x_great_multiword_phrase_categories_over_time.png",
+  plot = last_plot(),
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_multiword/x_great_multiword_phrase_categories_over_time.png")
+```
+
+```{r diachronic-america-x-multiword-phrases}
+
+america_x_multiword_year <- america_x_multiword_main_coded %>%
+  mutate(
+    phrase_type = case_when(
+      main_phrase_type == "AP" ~ "AP",
+      main_phrase_type == "NP" ~ "NP",
+      main_phrase_type == "coordination" ~ "Coordination",
+      main_phrase_type == "VP" ~ "VP",
+      main_phrase_type == "PP" ~ "PP",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, phrase_type) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+america_x_multiword_year$phrase_type <- factor(
+  america_x_multiword_year$phrase_type,
+  levels = c(
+    "AP",
+    "NP",
+    "Coordination",
+    "Other",
+    "VP",
+    "PP"
+  )
+)
+
+ggplot(
+  america_x_multiword_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = phrase_type
+  )
+) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.1) +
+  labs(
+    title = "[Make America X again]",
+    subtitle = "Phrase categories of multi-word fillers over time",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Phrase category"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 11),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+```
+
+```{r save-diachronic-america-x-multiword-plot}
+# Save the last generated plot to the results folder.
+
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_multiword/america_x_multiword_phrase_categories_over_time.png",
+  plot = last_plot(),
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_multiword/america_x_multiword_phrase_categories_over_time.png")
+```
+
+Median reference lines for multi-word phrase categories
+
+This section overlays median reference lines onto the raw diachronic phrase-category distributions.
+
+```{r diachronic-america-x-multiword-raw-with-medians, fig.width=10, fig.height=6}
+# Diachronic development of phrase categories in multi-word fillers
+# for [Make America X again].
+# Raw yearly values with median reference lines.
+
+america_x_multiword_year <- america_x_multiword_main_coded %>%
+  mutate(
+    phrase_type = case_when(
+      main_phrase_type == "AP" ~ "AP",
+      main_phrase_type == "NP" ~ "NP",
+      main_phrase_type == "coordination" ~ "Coordination",
+      main_phrase_type == "VP" ~ "VP",
+      main_phrase_type == "PP" ~ "PP",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, phrase_type) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+america_x_multiword_year$phrase_type <- factor(
+  america_x_multiword_year$phrase_type,
+  levels = c("AP", "NP", "Coordination", "Other", "VP", "PP")
+)
+
+# Median values across years
+america_x_multiword_medians <- america_x_multiword_year %>%
+  group_by(phrase_type) %>%
+  summarise(
+    median_percent = median(percent),
+    .groups = "drop"
+  )
+
+plot_america_x_multiword_raw_with_medians <- ggplot(
+  america_x_multiword_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = phrase_type
+  )
+) +
+
+  # Raw yearly lines
+  geom_line(
+    linewidth = 0.7,
+    alpha = 0.8
+  ) +
+
+  # Raw yearly points
+  geom_point(
+    size = 1.0,
+    alpha = 0.8
+  ) +
+
+  # Median reference lines
+  geom_hline(
+    data = america_x_multiword_medians,
+    aes(
+      yintercept = median_percent,
+      color = phrase_type
+    ),
+    linewidth = 0.7,
+    linetype = "dashed",
+    alpha = 0.7
+  ) +
+
+  labs(
+    title = "[Make America X again]",
+    subtitle = "Phrase categories of multi-word fillers over time with median reference lines",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Phrase category"
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold"
+    ),
+
+    plot.subtitle = element_text(
+      size = 11
+    ),
+
+    axis.title = element_text(
+      size = 12
+    ),
+
+    axis.text = element_text(
+      size = 10
+    ),
+
+    legend.title = element_text(
+      size = 11
+    ),
+
+    legend.text = element_text(
+      size = 10
+    ),
+
+    panel.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    )
+  )
+
+plot_america_x_multiword_raw_with_medians
+```
+
+```{r save-diachronic-america-x-multiword-raw-with-medians}
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_multiword/america_x_multiword_phrase_categories_raw_with_medians.png",
+  plot = plot_america_x_multiword_raw_with_medians,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_multiword/america_x_multiword_phrase_categories_raw_with_medians.png")
+```
+
+Linear trends for multi-word phrase categories
+
+This section overlays linear trend lines onto the raw diachronic
+
+```{r diachronic-america-x-multiword-raw-with-trend, fig.width=10, fig.height=6}
+# Diachronic development of phrase categories in multi-word fillers
+# for [Make America X again].
+# Raw yearly values with subtle linear trend lines overlaid.
+
+america_x_multiword_year <- america_x_multiword_main_coded %>%
+  mutate(
+    phrase_type = case_when(
+      main_phrase_type == "AP" ~ "AP",
+      main_phrase_type == "NP" ~ "NP",
+      main_phrase_type == "coordination" ~ "Coordination",
+      main_phrase_type == "VP" ~ "VP",
+      main_phrase_type == "PP" ~ "PP",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, phrase_type) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+america_x_multiword_year$phrase_type <- factor(
+  america_x_multiword_year$phrase_type,
+  levels = c("AP", "NP", "Coordination", "Other", "VP", "PP")
+)
+
+plot_america_x_multiword_raw_with_trend <- ggplot(
+  america_x_multiword_year,
+  aes(x = as.numeric(year), y = percent, color = phrase_type)
+) +
+  geom_line(linewidth = 0.65, alpha = 0.75) +
+  geom_point(size = 0.95, alpha = 0.75) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    linewidth = 0.65,
+    linetype = "dotted",
+    alpha = 0.75
+  ) +
+  labs(
+    title = "[Make America X again]",
+    subtitle = "Phrase categories of multi-word fillers over time with linear trends",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "Phrase category"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 11),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+
+plot_america_x_multiword_raw_with_trend
+```
+
+```{r save-diachronic-america-x-multiword-raw-with-trend}
+if (!dir.exists("results")) {
+  dir.create("results")
+}
+
+ggsave(
+  filename = "results/pos_multiword/america_x_multiword_phrase_categories_raw_with_linear_trends.png",
+  plot = plot_america_x_multiword_raw_with_trend,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+file.exists("results/pos_multiword/america_x_multiword_phrase_categories_raw_with_linear_trends.png")
+```
+
+Diachronic development of NP supercategories
+
+This section focuses on the internal structure of nominal multi-word fillers in \[Make X great again\]. Fine-grained NP types are grouped into broader NP supercategories and traced over time.
+
+```{r diachronic-x-great-np-supercategories-raw-and-linear-trends, fig.width=10, fig.height=6}
+# Diachronic development of NP supercategories in multi-word fillers
+# for [Make X great again].
+# Raw yearly values with linear trend lines.
+#
+# This chunk uses the final NP type coding stored in x_great_np_types.
+
+x_great_np_year <- x_great_np_types %>%
+  mutate(
+    np_supercategory = case_when(
+      np_type %in% c("article NP", "possessive NP", "demonstrative NP") ~ "Determiners",
+      np_type %in% c("proper-name sequence", "proper-noun-modified NP") ~ "Proper names",
+      np_type %in% c("adjective-modified NP", "genitive NP") ~ "Attributes",
+      np_type %in% c("noun-noun compound") ~ "Compounds",
+      np_type %in% c("complex hybrid NP") ~ "Complex hybrid NPs",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, np_supercategory) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+x_great_np_year$np_supercategory <- factor(
+  x_great_np_year$np_supercategory,
+  levels = c(
+    "Determiners",
+    "Proper names",
+    "Complex hybrid NPs",
+    "Attributes",
+    "Compounds",
+    "Other"
+  )
+)
+
+plot_x_great_np_raw_with_trends <- ggplot(
+  x_great_np_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = np_supercategory
+  )
+) +
+  geom_line(
+    linewidth = 0.7,
+    alpha = 0.8
+  ) +
+  geom_point(
+    size = 1.0,
+    alpha = 0.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    linewidth = 0.65,
+    linetype = "dotted",
+    alpha = 0.75
+  ) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "NP supercategories of multi-word fillers over time with linear trends",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "NP supercategory"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 11),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+
+plot_x_great_np_raw_with_trends
+```
+
+```{r save-x-great-np-supercategories-linear-trends-plot}
+
+ggsave(
+  filename = "results/pos_multiword/x_great_np_supercategories_linear_trends.png",
+  plot = plot_x_great_np_raw_with_trends,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+```
+
+Median reference lines for NP supercategories
+
+```{r diachronic-x-great-np-supercategories-raw-with-medians, fig.width=10, fig.height=6}
+# Diachronic development of NP supercategories in multi-word fillers
+# for [Make X great again].
+# Raw yearly values with median reference lines.
+#
+# This chunk uses the final NP type coding stored in x_great_np_types.
+
+x_great_np_year <- x_great_np_types %>%
+  mutate(
+    np_supercategory = case_when(
+      np_type %in% c("article NP", "possessive NP", "demonstrative NP") ~ "Determiners",
+      np_type %in% c("proper-name sequence", "proper-noun-modified NP") ~ "Proper names",
+      np_type %in% c("adjective-modified NP", "genitive NP") ~ "Attributes",
+      np_type %in% c("noun-noun compound") ~ "Compounds",
+      np_type %in% c("complex hybrid NP") ~ "Complex hybrid NPs",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  group_by(year, np_supercategory) %>%
+  summarise(tokens = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(percent = tokens / sum(tokens) * 100) %>%
+  ungroup()
+
+x_great_np_year$np_supercategory <- factor(
+  x_great_np_year$np_supercategory,
+  levels = c(
+    "Determiners",
+    "Proper names",
+    "Complex hybrid NPs",
+    "Attributes",
+    "Compounds",
+    "Other"
+  )
+)
+
+x_great_np_medians <- x_great_np_year %>%
+  group_by(np_supercategory) %>%
+  summarise(
+    median_percent = median(percent),
+    .groups = "drop"
+  )
+
+plot_x_great_np_raw_with_medians <- ggplot(
+  x_great_np_year,
+  aes(
+    x = as.numeric(year),
+    y = percent,
+    color = np_supercategory
+  )
+) +
+  geom_line(
+    linewidth = 0.7,
+    alpha = 0.8
+  ) +
+  geom_point(
+    size = 1.0,
+    alpha = 0.8
+  ) +
+  geom_hline(
+    data = x_great_np_medians,
+    aes(
+      yintercept = median_percent,
+      color = np_supercategory
+    ),
+    linewidth = 0.7,
+    linetype = "dashed",
+    alpha = 0.7
+  ) +
+  labs(
+    title = "[Make X great again]",
+    subtitle = "NP supercategories of multi-word fillers over time with median reference lines",
+    x = "Year",
+    y = "Percent (within-year distribution)",
+    color = "NP supercategory"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 11),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 11),
+    legend.text = element_text(size = 10),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+
+plot_x_great_np_raw_with_medians
+```
+
+```{r save-x-great-np-supercategories-median-lines-plot}
+
+ggsave(
+  filename = "results/pos_multiword/x_great_np_supercategories_median_lines.png",
+  plot = plot_x_great_np_raw_with_medians,
+  width = 10,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+
+```
+
+# NUMBER OF SYLLABLES
+
+Development of number of syllables over time
+
+```{r}
+# read table created with spacy_syllables
+syllables <- read_csv("../syllables/syllables.csv")
+
+# combine with full dataset
+x_great <- left_join(x_great, syllables)
+america_x <- left_join(america_x, syllables)
+
+# sum up number of syllables 
+x_great$syllable_length <- gsub("\\[|\\]", "", x_great$syllable_length)
+x_great$syllable_length <- gsub("None", "0", x_great$syllable_length)
+x_great$syllables <- sapply(1:nrow(x_great), function(i) sum(as.numeric(unlist(strsplit(x_great$syllable_length[i], ",")))))
+
+america_x$syllable_length <- gsub("\\[|\\]", "", america_x$syllable_length)
+america_x$syllable_length <- gsub("None", "0", america_x$syllable_length)
+america_x$syllables <- sapply(1:nrow(america_x), function(i) sum(as.numeric(unlist(strsplit(america_x$syllable_length[i], ",")))))
+
+# plot
+
+syllables_x <- ggplot(filter(x_great, year !="2026"), aes(x = year, y = syllables, group = 1)) + stat_summary(geom = "point", fun = mean) +
+  stat_summary(geom = "line", fun = mean) +
+  stat_summary(geom = "errorbar", fun.data = mean_se, width = .2 ) +
+  geom_smooth() +
+  theme_bw() + ggtitle("Make X great again") + theme(plot.title = element_text(size = 14)) + xlab("Year") + ylab("Mean number of syllables")
+
+syllables_america <- ggplot(filter(america_x, year !="2026"), aes(x = year, y = syllables, group = 1)) + stat_summary(geom = "point", fun = mean) +
+  stat_summary(geom = "line", fun = mean) +
+  stat_summary(geom = "errorbar", fun.data = mean_se, width = .2 ) +
+  geom_smooth() +
+  theme_bw() + ggtitle("Make America X again") + theme(plot.title = element_text(size = 14)) + xlab("Year") + ylab("Mean number of syllables")
+
+syllables_x + syllables_america + plot_annotation(title = "Syllable length") & theme(plot.title = element_text(size = 20, face = "bold", hjust = .5))
+ggsave("results/syllables/syllables.png")
+```
+
+# SEMANTIC VECTORS
+
+Finally, we use FastText to obtain semantic vector spaces:
+
+```{r}
+
+
+# load pretrained vectors -------------------------------------------------
+model <- ft_load(file = "../semanticvectors/cc.en.300.bin")
+
+# words by year
+x_great_by_year <-  x_great %>% group_by(year, slot_filler) %>% summarise(
+  n = n()
+) %>% arrange(desc(n))
+
+america_x_by_year <- america_x %>% group_by(year, slot_filler) %>% summarise(
+  n = n()
+) %>% arrange(desc(n))
+
+# unique words
+words <- unique(c(x_great_by_year$slot_filler, america_x_by_year$slot_filler))
+
+
+
+# model to matrix ---------------------------------------------------------
+vecs_raw <- ft_word_vectors(model, words)
+
+# normalize: cosine similarity = dot-product
+vecs <- vecs_raw / sqrt(rowSums(vecs_raw^2))
+
+
+
+# build distance matrix ---------------------------------------------------
+
+# cosine similarity matrix
+sim_mat <- vecs %*% t(vecs)
+
+# convert to distance matrix
+dist_mat <- 1 - sim_mat
+
+# turn into dist object
+dist_obj <- as.dist(dist_mat)
+
+
+# get t-SNE
+set.seed(42)
+tsne_res <- Rtsne(dist_obj, is_distance = TRUE, perplexity = 5, dims = 2)
+tsne_df  <- tibble(word = words, X = tsne_res$Y[,1], Y = tsne_res$Y[,2])
+
+# clustering with partitioning around medoids
+tsne_df$clustering <- pam(dist_obj, k = 15)$clustering
+
+# add tsne values to words-by-year dataframes
+america_x_by_year <- left_join(america_x_by_year, tsne_df, by = c("slot_filler" = "word"))
+america_x_by_year$year <- as.integer(america_x_by_year$year)
+america_x_by_year <- america_x_by_year %>% mutate(word = ifelse(n > 5, slot_filler, ""))
+
+x_great_by_year <- left_join(x_great_by_year, tsne_df, by = c("slot_filler" = "word"))
+x_great_by_year$year <- as.integer(x_great_by_year$year)
+x_great_by_year <- x_great_by_year %>% mutate(word = ifelse(n > 5, slot_filler, ""))
+
+# add cumulative n
+america_x_by_year <- left_join(america_x_by_year, select(america_x_all_fillers_freq, -percent))
+x_great_by_year <- left_join(x_great_by_year, select(x_great_all_fillers_freq, -percent))
+
+```
+
+### Per-year analysis: Make X great again
+
+```{r}
+
+get_plot_for_year <- function(cur_year, repel = FALSE, seed = 42) {
+  p <- ggplot(filter(x_great_by_year, year == cur_year)) 
+  
+  if(repel) {
+    set.seed(seed)
+     p <- p +
+  geom_text_repel(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE, max.overlaps = 300)
+  } else {
+     p <- p +
+  geom_text(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE)
+  }
+  
+  p <- p + 
+  scale_size(range = c(.1,2)) +
+  theme_minimal() + 
+    theme(panel.grid.major = element_blank(),
+          panel.grid.minor = element_blank()) +
+    xlim(c(-90,80))+
+  labs(title = cur_year) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5, size = 18))
+  
+  return(p)
+}
+
+
+# one plot for each year
+(get_plot_for_year(2015) | get_plot_for_year(2016)) /
+  (get_plot_for_year(2017) | get_plot_for_year(2018)) /
+(get_plot_for_year(2019) | get_plot_for_year(2020)) /
+  (get_plot_for_year(2021) | get_plot_for_year(2022)) /
+  (get_plot_for_year(2023) | get_plot_for_year(2024)) /
+  (get_plot_for_year(2025) | ggplot(mtcars, aes(x = wt, y = mpg)) + geom_blank() + theme_void())
+ggsave("fillers/fillers_by_year_x_great.png", width = 8, height = 12)
+```
+
+### Per-year analysis: Make America X again
+
+```{r}
+
+get_plot_for_year <- function(cur_year, repel = FALSE, seed = 42) {
+  p <- ggplot(filter(america_x_by_year, year == cur_year)) 
+  
+  if(repel) {
+    set.seed(seed)
+     p <- p +
+  geom_text_repel(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE, max.overlaps = 300)
+  } else {
+     p <- p +
+  geom_text(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE)
+  }
+  
+  p <- p + 
+  scale_size(range = c(.1,2)) +
+  theme_minimal() + 
+    theme(panel.grid.major = element_blank(),
+          panel.grid.minor = element_blank()) +
+    xlim(c(-90,80))+
+  labs(title = cur_year) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5, size = 18))
+  
+  return(p)
+}
+
+
+# one plot for each year
+(get_plot_for_year(2015) | get_plot_for_year(2016)) /
+  (get_plot_for_year(2017) | get_plot_for_year(2018)) /
+(get_plot_for_year(2019) | get_plot_for_year(2020)) /
+  (get_plot_for_year(2021) | get_plot_for_year(2022)) /
+  (get_plot_for_year(2023) | get_plot_for_year(2024)) /
+  (get_plot_for_year(2025) | ggplot(mtcars, aes(x = wt, y = mpg)) + geom_blank() + theme_void())
+ggsave("fillers/fillers_by_year_america_x.png", width = 8, height = 12)
+
+( get_plot_for_year(2015) | get_plot_for_year(2016) | get_plot_for_year(2017) ) / 
+  ( get_plot_for_year(2018) | get_plot_for_year(2019)  |  get_plot_for_year(2020) ) / 
+      ( get_plot_for_year(2021) | get_plot_for_year(2022) |  get_plot_for_year(2023)) / (get_plot_for_year(2024) | get_plot_for_year(2025) | ggplot(mtcars, aes(x = wt, y = mpg)) + geom_blank() + theme_void())
+#ggsave("fillers/fillers_by_year02.png", width = 14, height = 8)
+
+```
+
+### Animated plot: Make America X again
+
+```{r}
+#| eval: false
+
+# animated plots
+
+#  animated plot
+# (For fps: Choose an fps that divides 100, e.g. 10, 20, 25, 50 or 100)
+p <- ggplot(america_x_by_year) +
+  geom_text(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE) +
+  scale_size(range = c(2,12)) +
+  labs(title = "Make America X again - Year: {current_frame}") +
+  theme_bw()
+
+anim <- p +
+  transition_manual(year, cumulative = TRUE) + 
+  enter_fade() +                                   
+  exit_fade()       
+
+animate(
+  anim,
+  nframes = length(unique(america_x_by_year$year))*10, 
+  fps     = 20,                                 
+  width   = 800,
+  height  = 600
+)
+
+# anim_save("gganimate-1.gif", anim)
+
+```
+
+![](gifs/make_america_x_again.gif){fig-alt="Animated plot of the development of Make America X again" fig-align="center"}
+
+### Animated plot: Make X great again
+
+```{r}
+#| eval: false
+
+# same for X great
+
+p <- ggplot(x_great_by_year) +
+  geom_text(aes(x = X, y = Y, size = log1p(tokens), label = word, color = clustering, alpha = .3), show.legend = FALSE) +
+  scale_size(range = c(2,12)) +
+  labs(title = "Make X great again - Year: {current_frame}") +
+  theme_bw()
+
+anim <- p +
+  transition_manual(year, cumulative = TRUE) + 
+  enter_fade() +                                   
+  exit_fade()       
+
+animate(
+  anim,
+  nframes = length(unique(america_x_by_year$year))*10, 
+  fps     = 20,                                      
+  width   = 800,
+  height  = 600
+)
+
+# anim_save("gganimate-2.gif", anim)
+
+```
+
+![](gifs/make_x_great_again.gif){fig-alt="Animated plot of Make X great again"}
