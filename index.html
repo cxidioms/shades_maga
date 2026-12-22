@@ -37,10 +37,11 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="fullcontent">
+<body>
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="readme.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -66,6 +67,23 @@ ul.task-list li input[type="checkbox"] {
 <p>The HTML versions of the Quarto Markdown scripts can be found here:</p>
 <p><a href="1_MAGA/analysis.html">Make X great again</a></p>
 <p><a href="2_SHADES/analysis.html">NOUN(CARD) shades of X</a></p>
+<p>The repository is organized as follows:</p>
+<ul>
+<li><p><code>1_MAGA</code> contains data and analyses for the MAGA snowclone.</p>
+<ul>
+<li><code>0_Data_exports</code> contains concordances exported from the English Trends corpus via SketchEngine, with one subfolder for each subconstruction, [<em>Make America</em> X <em>again</em>], [<em>Make</em> X <em>great again</em>], [<em>Make America great again</em>], and [<em>Make</em> X Y <em>again</em>] (the latter not analyzed in the present paper due to the relatively high number of false positives.</li>
+<li><code>analysis.qmd</code> contains the data analysis script. The remaining subfolders contain the results that the script outputs.</li>
+</ul></li>
+<li><p><code>2_SHADES</code> contains data and analyses for the <em>shades</em> snowclone</p>
+<ul>
+<li><code>0_Data_exports</code> contains concordances exported from the English Trends corpus via SketchEngine.</li>
+<li><code>analysis.qmd</code> contains the data analysis script. The remaining subfolders contain the results that the script outputs.</li>
+</ul></li>
+</ul>
+<section id="note-on-ai-use" class="level2">
+<h2 class="anchored" data-anchor-id="note-on-ai-use">Note on AI use</h2>
+<p>OpenAI GPT 6.3 was used for troubleshooting and optimizing code (e.g., improving the readability of the semantic vector-space plots). All automatically generated or modified code was reviewed and double-checked by the authors.</p>
+</section>
 
 </main>
 <!-- /main column -->
