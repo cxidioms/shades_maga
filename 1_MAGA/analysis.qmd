@@ -5,7 +5,7 @@ format:
 knitr:
   opts_chunk: 
     collapse: false
-editor: visual
+editor: source
 execute:
   enabled: true
   warning: false
@@ -45,6 +45,7 @@ library(ggrepel)
 library(proxy)
 # library(ggiraph)
 library(gganimate)
+library(ggtext)
 ```
 
 ## read data
@@ -518,7 +519,7 @@ ggsave(
 
 ## Slot filler counts
 
-The table shows counts for each construction over the full period and by year. 
+The table shows counts for each construction over the full period and by year.
 
 ```{r slot-filler-counts}
 count_fillers <- function(data) {
@@ -3678,7 +3679,7 @@ x_great_by_year <- left_join(x_great_by_year, select(x_great_all_fillers_freq, -
 #| fig-width: 8.2677
 #| fig-height: 11.6929
 
-make_yearly_filler_plot <- function(data, seed = 42) {
+make_yearly_filler_plot <- function(data, title, seed = 42) {
   # Keep all fillers with n > 5 and reserve a panel for every year.
   points <- data %>%
     ungroup() %>%
@@ -3706,13 +3707,15 @@ make_yearly_filler_plot <- function(data, seed = 42) {
     scale_radius(range = c(1.5, 3.9)) +
     scale_x_continuous(expand = expansion(mult = 0.09)) +
     scale_y_continuous(expand = expansion(mult = 0.08)) +
+    labs(title = title) +
     theme_void(base_size = 9) +
     theme(
       legend.position = "none",
       strip.text = element_text(size = 10, face = "bold", margin = margin(2, 0, 2, 0)),
       strip.background = element_rect(fill = "#EDF1F5", colour = NA),
       panel.spacing = unit(3, "mm"),
-      plot.margin = margin(6, 6, 6, 6, unit = "mm")
+      plot.margin = margin(6, 6, 6, 6, unit = "mm"),
+      plot.title = element_markdown()
     )
 }
 
@@ -3721,7 +3724,7 @@ save_filler_page <- function(plot, filename) {
          width = 210, height = 297, units = "mm", dpi = 600)
 }
 
-x_great_page <- make_yearly_filler_plot(x_great_by_year)
+x_great_page <- make_yearly_filler_plot(x_great_by_year, title = "[<i>Make</i> X <i>great again</i>]")
 save_filler_page(x_great_page, "fillers_by_year_x_great.png")
 x_great_page
 ```
@@ -3732,7 +3735,7 @@ x_great_page
 #| fig-width: 8.2677
 #| fig-height: 11.6929
 
-america_x_page <- make_yearly_filler_plot(america_x_by_year)
+america_x_page <- make_yearly_filler_plot(america_x_by_year, title = "[<i>Make America</i> X <i>again</i>]")
 save_filler_page(america_x_page, "fillers_by_year_america_x.png")
 america_x_page
 ```

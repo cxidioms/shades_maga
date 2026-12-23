@@ -164,7 +164,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(proxy)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># library(ggiraph)</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gganimate)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gganimate)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtext)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="read-data" class="level2">
@@ -680,7 +681,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="slot-filler-counts" class="level2">
 <h2 class="anchored" data-anchor-id="slot-filler-counts">Slot filler counts</h2>
-<p>The table shows counts for each construction over the full period and by year. A hapax is a filler that occurs only once in that construction across the full period. Annual rows show the year of that occurrence. A filler can contribute to the type count in several years.</p>
+<p>The table shows counts for each construction over the full period and by year.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>count_fillers <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
@@ -709,8 +710,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">options =</span> <span class="fu">list</span>(<span class="at">order =</span> <span class="fu">list</span>(), <span class="at">pageLength =</span> <span class="dv">10</span>)</span>
 <span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-61248c914b1b8c78b605" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-61248c914b1b8c78b605">{"x":{"filter":"none","vertical":false,"data":[["All years","All years","2014","2014","2015","2015","2016","2016","2017","2017","2018","2018","2019","2019","2020","2020","2021","2021","2022","2022","2023","2023","2024","2024","2025","2025"],["X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X"],[7600,1763,83,12,243,64,2002,573,2130,529,1488,383,1392,339,1250,382,529,152,812,201,324,74,559,200,849,283],[36318,21979,145,20,808,242,6381,4809,6914,3458,4700,2097,4142,1800,3839,1671,1477,446,2555,774,684,142,1467,1704,3206,4816],[4952,1006,22,1,69,14,969,229,1017,182,605,101,585,100,528,120,164,46,329,48,107,20,219,56,338,89]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Construction<\/th>\n      <th>Types<\/th>\n      <th>Tokens<\/th>\n      <th>Hapax legomena<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"order":[],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4]},{"name":"Year","targets":0},{"name":"Construction","targets":1},{"name":"Types","targets":2},{"name":"Tokens","targets":3},{"name":"Hapax legomena","targets":4}],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-965bbe07a3df0be44d2a" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-965bbe07a3df0be44d2a">{"x":{"filter":"none","vertical":false,"data":[["All years","All years","2014","2014","2015","2015","2016","2016","2017","2017","2018","2018","2019","2019","2020","2020","2021","2021","2022","2022","2023","2023","2024","2024","2025","2025"],["X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X","X_great","America_X"],[7600,1763,83,12,243,64,2002,573,2130,529,1488,383,1392,339,1250,382,529,152,812,201,324,74,559,200,849,283],[36318,21979,145,20,808,242,6381,4809,6914,3458,4700,2097,4142,1800,3839,1671,1477,446,2555,774,684,142,1467,1704,3206,4816],[4952,1006,22,1,69,14,969,229,1017,182,605,101,585,100,528,120,164,46,329,48,107,20,219,56,338,89]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Construction<\/th>\n      <th>Types<\/th>\n      <th>Tokens<\/th>\n      <th>Hapax legomena<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"order":[],"pageLength":10,"columnDefs":[{"className":"dt-right","targets":[2,3,4]},{"name":"Year","targets":0},{"name":"Construction","targets":1},{"name":"Types","targets":2},{"name":"Tokens","targets":3},{"name":"Hapax legomena","targets":4}],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -4789,132 +4790,105 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="per-year-analysis-make-x-great-again" class="level3">
 <h3 class="anchored" data-anchor-id="per-year-analysis-make-x-great-again">Per-year analysis: Make X great again</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb167"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a>get_plot_for_year <span class="ot">&lt;-</span> <span class="cf">function</span>(cur_year, <span class="at">repel =</span> <span class="cn">FALSE</span>, <span class="at">seed =</span> <span class="dv">42</span>) {</span>
-<span id="cb167-2"><a href="#cb167-2" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">filter</span>(x_great_by_year, year <span class="sc">==</span> cur_year)) </span>
-<span id="cb167-3"><a href="#cb167-3" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb167-4"><a href="#cb167-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(repel) {</span>
-<span id="cb167-5"><a href="#cb167-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set.seed</span>(seed)</span>
-<span id="cb167-6"><a href="#cb167-6" aria-hidden="true" tabindex="-1"></a>     p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb167-7"><a href="#cb167-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">max.overlaps =</span> <span class="dv">300</span>)</span>
-<span id="cb167-8"><a href="#cb167-8" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb167-9"><a href="#cb167-9" aria-hidden="true" tabindex="-1"></a>     p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb167-10"><a href="#cb167-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb167-11"><a href="#cb167-11" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb167-12"><a href="#cb167-12" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb167-13"><a href="#cb167-13" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> p <span class="sc">+</span> </span>
-<span id="cb167-14"><a href="#cb167-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(.<span class="dv">1</span>,<span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb167-15"><a href="#cb167-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
-<span id="cb167-16"><a href="#cb167-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb167-17"><a href="#cb167-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb167-18"><a href="#cb167-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">90</span>,<span class="dv">80</span>))<span class="sc">+</span></span>
-<span id="cb167-19"><a href="#cb167-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> cur_year) <span class="sc">+</span></span>
-<span id="cb167-20"><a href="#cb167-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">18</span>))</span>
-<span id="cb167-21"><a href="#cb167-21" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb167-22"><a href="#cb167-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(p)</span>
-<span id="cb167-23"><a href="#cb167-23" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb167-24"><a href="#cb167-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb167-25"><a href="#cb167-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb167-26"><a href="#cb167-26" aria-hidden="true" tabindex="-1"></a><span class="co"># one plot for each year</span></span>
-<span id="cb167-27"><a href="#cb167-27" aria-hidden="true" tabindex="-1"></a>(<span class="fu">get_plot_for_year</span>(<span class="dv">2015</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2016</span>)) <span class="sc">/</span></span>
-<span id="cb167-28"><a href="#cb167-28" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2017</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2018</span>)) <span class="sc">/</span></span>
-<span id="cb167-29"><a href="#cb167-29" aria-hidden="true" tabindex="-1"></a>(<span class="fu">get_plot_for_year</span>(<span class="dv">2019</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2020</span>)) <span class="sc">/</span></span>
-<span id="cb167-30"><a href="#cb167-30" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2021</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2022</span>)) <span class="sc">/</span></span>
-<span id="cb167-31"><a href="#cb167-31" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2023</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2024</span>)) <span class="sc">/</span></span>
-<span id="cb167-32"><a href="#cb167-32" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2025</span>) <span class="sc">|</span> <span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span> <span class="fu">geom_blank</span>() <span class="sc">+</span> <span class="fu">theme_void</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb167"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a>make_yearly_filler_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(data, title, <span class="at">seed =</span> <span class="dv">42</span>) {</span>
+<span id="cb167-2"><a href="#cb167-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Keep all fillers with n &gt; 5 and reserve a panel for every year.</span></span>
+<span id="cb167-3"><a href="#cb167-3" aria-hidden="true" tabindex="-1"></a>  points <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb167-4"><a href="#cb167-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb167-5"><a href="#cb167-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>, word <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb167-6"><a href="#cb167-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">factor</span>(year, <span class="at">levels =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>),</span>
+<span id="cb167-7"><a href="#cb167-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">cluster =</span> <span class="fu">factor</span>(clustering, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>))</span>
+<span id="cb167-8"><a href="#cb167-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb167-9"><a href="#cb167-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Break ties by overall frequency, then alphabetically.</span></span>
+<span id="cb167-10"><a href="#cb167-10" aria-hidden="true" tabindex="-1"></a>  labels <span class="ot">&lt;-</span> points <span class="sc">%&gt;%</span></span>
+<span id="cb167-11"><a href="#cb167-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year) <span class="sc">%&gt;%</span></span>
+<span id="cb167-12"><a href="#cb167-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(n), <span class="fu">desc</span>(tokens), word) <span class="sc">%&gt;%</span></span>
+<span id="cb167-13"><a href="#cb167-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">25</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb167-14"><a href="#cb167-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb167-15"><a href="#cb167-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb167-16"><a href="#cb167-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(points, <span class="fu">aes</span>(X, Y, <span class="at">colour =</span> cluster)) <span class="sc">+</span></span>
+<span id="cb167-17"><a href="#cb167-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.35</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb167-18"><a href="#cb167-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text_repel</span>(</span>
+<span id="cb167-19"><a href="#cb167-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">aes</span>(<span class="at">label =</span> word, <span class="at">size =</span> <span class="fu">log1p</span>(tokens)), <span class="at">data =</span> labels,</span>
+<span id="cb167-20"><a href="#cb167-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">seed =</span> seed, <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">max.iter =</span> <span class="dv">80</span>,</span>
+<span id="cb167-21"><a href="#cb167-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">force =</span> <span class="fl">0.35</span>, <span class="at">force_pull =</span> <span class="dv">2</span>, <span class="at">box.padding =</span> <span class="dv">0</span>,</span>
+<span id="cb167-22"><a href="#cb167-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">point.padding =</span> <span class="cn">NA</span>, <span class="at">segment.colour =</span> <span class="cn">NA</span></span>
+<span id="cb167-23"><a href="#cb167-23" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb167-24"><a href="#cb167-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(year), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb167-25"><a href="#cb167-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">hcl</span>(<span class="fu">seq</span>(<span class="dv">15</span>, <span class="dv">351</span>, <span class="at">by =</span> <span class="dv">24</span>), <span class="at">c =</span> <span class="dv">65</span>, <span class="at">l =</span> <span class="dv">38</span>), <span class="at">drop =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb167-26"><a href="#cb167-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_radius</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="fl">3.9</span>)) <span class="sc">+</span></span>
+<span id="cb167-27"><a href="#cb167-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.09</span>)) <span class="sc">+</span></span>
+<span id="cb167-28"><a href="#cb167-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.08</span>)) <span class="sc">+</span></span>
+<span id="cb167-29"><a href="#cb167-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title) <span class="sc">+</span></span>
+<span id="cb167-30"><a href="#cb167-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
+<span id="cb167-31"><a href="#cb167-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb167-32"><a href="#cb167-32" aria-hidden="true" tabindex="-1"></a>      <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb167-33"><a href="#cb167-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>)),</span>
+<span id="cb167-34"><a href="#cb167-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">strip.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#EDF1F5"</span>, <span class="at">colour =</span> <span class="cn">NA</span>),</span>
+<span id="cb167-35"><a href="#cb167-35" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="dv">3</span>, <span class="st">"mm"</span>),</span>
+<span id="cb167-36"><a href="#cb167-36" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="at">unit =</span> <span class="st">"mm"</span>),</span>
+<span id="cb167-37"><a href="#cb167-37" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.title =</span> <span class="fu">element_markdown</span>()</span>
+<span id="cb167-38"><a href="#cb167-38" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb167-39"><a href="#cb167-39" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb167-40"><a href="#cb167-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb167-41"><a href="#cb167-41" aria-hidden="true" tabindex="-1"></a>save_filler_page <span class="ot">&lt;-</span> <span class="cf">function</span>(plot, filename) {</span>
+<span id="cb167-42"><a href="#cb167-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsave</span>(<span class="fu">file.path</span>(<span class="st">"fillers"</span>, filename), <span class="at">plot =</span> plot, <span class="at">bg =</span> <span class="st">"white"</span>,</span>
+<span id="cb167-43"><a href="#cb167-43" aria-hidden="true" tabindex="-1"></a>         <span class="at">width =</span> <span class="dv">210</span>, <span class="at">height =</span> <span class="dv">297</span>, <span class="at">units =</span> <span class="st">"mm"</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span>
+<span id="cb167-44"><a href="#cb167-44" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb167-45"><a href="#cb167-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb167-46"><a href="#cb167-46" aria-hidden="true" tabindex="-1"></a>x_great_page <span class="ot">&lt;-</span> <span class="fu">make_yearly_filler_plot</span>(x_great_by_year, <span class="at">title =</span> <span class="st">"[&lt;i&gt;Make&lt;/i&gt; X &lt;i&gt;great again&lt;/i&gt;]"</span>)</span>
+<span id="cb167-47"><a href="#cb167-47" aria-hidden="true" tabindex="-1"></a><span class="fu">save_filler_page</span>(x_great_page, <span class="st">"fillers_by_year_x_great.png"</span>)</span>
+<span id="cb167-48"><a href="#cb167-48" aria-hidden="true" tabindex="-1"></a>x_great_page</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="793"></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb168"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb168-1"><a href="#cb168-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"fillers/fillers_by_year_x_great.png"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="per-year-analysis-make-america-x-again" class="level3">
 <h3 class="anchored" data-anchor-id="per-year-analysis-make-america-x-again">Per-year analysis: Make America X again</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb169"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a>get_plot_for_year <span class="ot">&lt;-</span> <span class="cf">function</span>(cur_year, <span class="at">repel =</span> <span class="cn">FALSE</span>, <span class="at">seed =</span> <span class="dv">42</span>) {</span>
-<span id="cb169-2"><a href="#cb169-2" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">filter</span>(america_x_by_year, year <span class="sc">==</span> cur_year)) </span>
-<span id="cb169-3"><a href="#cb169-3" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb169-4"><a href="#cb169-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(repel) {</span>
-<span id="cb169-5"><a href="#cb169-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set.seed</span>(seed)</span>
-<span id="cb169-6"><a href="#cb169-6" aria-hidden="true" tabindex="-1"></a>     p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb169-7"><a href="#cb169-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">max.overlaps =</span> <span class="dv">300</span>)</span>
-<span id="cb169-8"><a href="#cb169-8" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb169-9"><a href="#cb169-9" aria-hidden="true" tabindex="-1"></a>     p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb169-10"><a href="#cb169-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb169-11"><a href="#cb169-11" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb169-12"><a href="#cb169-12" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb169-13"><a href="#cb169-13" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> p <span class="sc">+</span> </span>
-<span id="cb169-14"><a href="#cb169-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(.<span class="dv">1</span>,<span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb169-15"><a href="#cb169-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
-<span id="cb169-16"><a href="#cb169-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb169-17"><a href="#cb169-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb169-18"><a href="#cb169-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">90</span>,<span class="dv">80</span>))<span class="sc">+</span></span>
-<span id="cb169-19"><a href="#cb169-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> cur_year) <span class="sc">+</span></span>
-<span id="cb169-20"><a href="#cb169-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">18</span>))</span>
-<span id="cb169-21"><a href="#cb169-21" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb169-22"><a href="#cb169-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(p)</span>
-<span id="cb169-23"><a href="#cb169-23" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb169-24"><a href="#cb169-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb169-25"><a href="#cb169-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb169-26"><a href="#cb169-26" aria-hidden="true" tabindex="-1"></a><span class="co"># one plot for each year</span></span>
-<span id="cb169-27"><a href="#cb169-27" aria-hidden="true" tabindex="-1"></a>(<span class="fu">get_plot_for_year</span>(<span class="dv">2015</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2016</span>)) <span class="sc">/</span></span>
-<span id="cb169-28"><a href="#cb169-28" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2017</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2018</span>)) <span class="sc">/</span></span>
-<span id="cb169-29"><a href="#cb169-29" aria-hidden="true" tabindex="-1"></a>(<span class="fu">get_plot_for_year</span>(<span class="dv">2019</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2020</span>)) <span class="sc">/</span></span>
-<span id="cb169-30"><a href="#cb169-30" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2021</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2022</span>)) <span class="sc">/</span></span>
-<span id="cb169-31"><a href="#cb169-31" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2023</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2024</span>)) <span class="sc">/</span></span>
-<span id="cb169-32"><a href="#cb169-32" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">get_plot_for_year</span>(<span class="dv">2025</span>) <span class="sc">|</span> <span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span> <span class="fu">geom_blank</span>() <span class="sc">+</span> <span class="fu">theme_void</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb168"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb168-1"><a href="#cb168-1" aria-hidden="true" tabindex="-1"></a>america_x_page <span class="ot">&lt;-</span> <span class="fu">make_yearly_filler_plot</span>(america_x_by_year, <span class="at">title =</span> <span class="st">"[&lt;i&gt;Make America&lt;/i&gt; X &lt;i&gt;again&lt;/i&gt;]"</span>)</span>
+<span id="cb168-2"><a href="#cb168-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save_filler_page</span>(america_x_page, <span class="st">"fillers_by_year_america_x.png"</span>)</span>
+<span id="cb168-3"><a href="#cb168-3" aria-hidden="true" tabindex="-1"></a>america_x_page</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="793"></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb170"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"fillers/fillers_by_year_america_x.png"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">12</span>)</span>
-<span id="cb170-2"><a href="#cb170-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb170-3"><a href="#cb170-3" aria-hidden="true" tabindex="-1"></a>( <span class="fu">get_plot_for_year</span>(<span class="dv">2015</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2016</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2017</span>) ) <span class="sc">/</span> </span>
-<span id="cb170-4"><a href="#cb170-4" aria-hidden="true" tabindex="-1"></a>  ( <span class="fu">get_plot_for_year</span>(<span class="dv">2018</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2019</span>)  <span class="sc">|</span>  <span class="fu">get_plot_for_year</span>(<span class="dv">2020</span>) ) <span class="sc">/</span> </span>
-<span id="cb170-5"><a href="#cb170-5" aria-hidden="true" tabindex="-1"></a>      ( <span class="fu">get_plot_for_year</span>(<span class="dv">2021</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2022</span>) <span class="sc">|</span>  <span class="fu">get_plot_for_year</span>(<span class="dv">2023</span>)) <span class="sc">/</span> (<span class="fu">get_plot_for_year</span>(<span class="dv">2024</span>) <span class="sc">|</span> <span class="fu">get_plot_for_year</span>(<span class="dv">2025</span>) <span class="sc">|</span> <span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span> <span class="fu">geom_blank</span>() <span class="sc">+</span> <span class="fu">theme_void</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="sourceCode cell-code" id="cb171"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href="#cb171-1" aria-hidden="true" tabindex="-1"></a><span class="co">#ggsave("fillers/fillers_by_year02.png", width = 14, height = 8)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="animated-plot-make-america-x-again" class="level3">
 <h3 class="anchored" data-anchor-id="animated-plot-make-america-x-again">Animated plot: Make America X again</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb172"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb172-1"><a href="#cb172-1" aria-hidden="true" tabindex="-1"></a><span class="co"># animated plots</span></span>
-<span id="cb172-2"><a href="#cb172-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb172-3"><a href="#cb172-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  animated plot</span></span>
-<span id="cb172-4"><a href="#cb172-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (For fps: Choose an fps that divides 100, e.g. 10, 20, 25, 50 or 100)</span></span>
-<span id="cb172-5"><a href="#cb172-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(america_x_by_year) <span class="sc">+</span></span>
-<span id="cb172-6"><a href="#cb172-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb172-7"><a href="#cb172-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">12</span>)) <span class="sc">+</span></span>
-<span id="cb172-8"><a href="#cb172-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Make America X again - Year: {current_frame}"</span>) <span class="sc">+</span></span>
-<span id="cb172-9"><a href="#cb172-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb172-10"><a href="#cb172-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb172-11"><a href="#cb172-11" aria-hidden="true" tabindex="-1"></a>anim <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb172-12"><a href="#cb172-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_manual</span>(year, <span class="at">cumulative =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
-<span id="cb172-13"><a href="#cb172-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">enter_fade</span>() <span class="sc">+</span>                                   </span>
-<span id="cb172-14"><a href="#cb172-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exit_fade</span>()       </span>
-<span id="cb172-15"><a href="#cb172-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb172-16"><a href="#cb172-16" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(</span>
-<span id="cb172-17"><a href="#cb172-17" aria-hidden="true" tabindex="-1"></a>  anim,</span>
-<span id="cb172-18"><a href="#cb172-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">nframes =</span> <span class="fu">length</span>(<span class="fu">unique</span>(america_x_by_year<span class="sc">$</span>year))<span class="sc">*</span><span class="dv">10</span>, </span>
-<span id="cb172-19"><a href="#cb172-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">fps     =</span> <span class="dv">20</span>,                                 </span>
-<span id="cb172-20"><a href="#cb172-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">width   =</span> <span class="dv">800</span>,</span>
-<span id="cb172-21"><a href="#cb172-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">height  =</span> <span class="dv">600</span></span>
-<span id="cb172-22"><a href="#cb172-22" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb172-23"><a href="#cb172-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb172-24"><a href="#cb172-24" aria-hidden="true" tabindex="-1"></a><span class="co"># anim_save("gganimate-1.gif", anim)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb169"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a><span class="co"># animated plots</span></span>
+<span id="cb169-2"><a href="#cb169-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb169-3"><a href="#cb169-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  animated plot</span></span>
+<span id="cb169-4"><a href="#cb169-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (For fps: Choose an fps that divides 100, e.g. 10, 20, 25, 50 or 100)</span></span>
+<span id="cb169-5"><a href="#cb169-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(america_x_by_year) <span class="sc">+</span></span>
+<span id="cb169-6"><a href="#cb169-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb169-7"><a href="#cb169-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">12</span>)) <span class="sc">+</span></span>
+<span id="cb169-8"><a href="#cb169-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Make America X again - Year: {current_frame}"</span>) <span class="sc">+</span></span>
+<span id="cb169-9"><a href="#cb169-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb169-10"><a href="#cb169-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb169-11"><a href="#cb169-11" aria-hidden="true" tabindex="-1"></a>anim <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb169-12"><a href="#cb169-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_manual</span>(year, <span class="at">cumulative =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb169-13"><a href="#cb169-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">enter_fade</span>() <span class="sc">+</span>                                   </span>
+<span id="cb169-14"><a href="#cb169-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exit_fade</span>()       </span>
+<span id="cb169-15"><a href="#cb169-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb169-16"><a href="#cb169-16" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(</span>
+<span id="cb169-17"><a href="#cb169-17" aria-hidden="true" tabindex="-1"></a>  anim,</span>
+<span id="cb169-18"><a href="#cb169-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">nframes =</span> <span class="fu">length</span>(<span class="fu">unique</span>(america_x_by_year<span class="sc">$</span>year))<span class="sc">*</span><span class="dv">10</span>, </span>
+<span id="cb169-19"><a href="#cb169-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">fps     =</span> <span class="dv">20</span>,                                 </span>
+<span id="cb169-20"><a href="#cb169-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">width   =</span> <span class="dv">800</span>,</span>
+<span id="cb169-21"><a href="#cb169-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">height  =</span> <span class="dv">600</span></span>
+<span id="cb169-22"><a href="#cb169-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb169-23"><a href="#cb169-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb169-24"><a href="#cb169-24" aria-hidden="true" tabindex="-1"></a><span class="co"># anim_save("gganimate-1.gif", anim)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4925,28 +4899,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="animated-plot-make-x-great-again" class="level3">
 <h3 class="anchored" data-anchor-id="animated-plot-make-x-great-again">Animated plot: Make X great again</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb173"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href="#cb173-1" aria-hidden="true" tabindex="-1"></a><span class="co"># same for X great</span></span>
-<span id="cb173-2"><a href="#cb173-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb173-3"><a href="#cb173-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(x_great_by_year) <span class="sc">+</span></span>
-<span id="cb173-4"><a href="#cb173-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb173-5"><a href="#cb173-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">12</span>)) <span class="sc">+</span></span>
-<span id="cb173-6"><a href="#cb173-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Make X great again - Year: {current_frame}"</span>) <span class="sc">+</span></span>
-<span id="cb173-7"><a href="#cb173-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb173-8"><a href="#cb173-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb173-9"><a href="#cb173-9" aria-hidden="true" tabindex="-1"></a>anim <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
-<span id="cb173-10"><a href="#cb173-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_manual</span>(year, <span class="at">cumulative =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
-<span id="cb173-11"><a href="#cb173-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">enter_fade</span>() <span class="sc">+</span>                                   </span>
-<span id="cb173-12"><a href="#cb173-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exit_fade</span>()       </span>
-<span id="cb173-13"><a href="#cb173-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb173-14"><a href="#cb173-14" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(</span>
-<span id="cb173-15"><a href="#cb173-15" aria-hidden="true" tabindex="-1"></a>  anim,</span>
-<span id="cb173-16"><a href="#cb173-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">nframes =</span> <span class="fu">length</span>(<span class="fu">unique</span>(america_x_by_year<span class="sc">$</span>year))<span class="sc">*</span><span class="dv">10</span>, </span>
-<span id="cb173-17"><a href="#cb173-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">fps     =</span> <span class="dv">20</span>,                                      </span>
-<span id="cb173-18"><a href="#cb173-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">width   =</span> <span class="dv">800</span>,</span>
-<span id="cb173-19"><a href="#cb173-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">height  =</span> <span class="dv">600</span></span>
-<span id="cb173-20"><a href="#cb173-20" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb173-21"><a href="#cb173-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb173-22"><a href="#cb173-22" aria-hidden="true" tabindex="-1"></a><span class="co"># anim_save("gganimate-2.gif", anim)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb170"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" aria-hidden="true" tabindex="-1"></a><span class="co"># same for X great</span></span>
+<span id="cb170-2"><a href="#cb170-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb170-3"><a href="#cb170-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(x_great_by_year) <span class="sc">+</span></span>
+<span id="cb170-4"><a href="#cb170-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">size =</span> <span class="fu">log1p</span>(tokens), <span class="at">label =</span> word, <span class="at">color =</span> clustering, <span class="at">alpha =</span> .<span class="dv">3</span>), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb170-5"><a href="#cb170-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">12</span>)) <span class="sc">+</span></span>
+<span id="cb170-6"><a href="#cb170-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Make X great again - Year: {current_frame}"</span>) <span class="sc">+</span></span>
+<span id="cb170-7"><a href="#cb170-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb170-8"><a href="#cb170-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb170-9"><a href="#cb170-9" aria-hidden="true" tabindex="-1"></a>anim <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb170-10"><a href="#cb170-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_manual</span>(year, <span class="at">cumulative =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb170-11"><a href="#cb170-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">enter_fade</span>() <span class="sc">+</span>                                   </span>
+<span id="cb170-12"><a href="#cb170-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exit_fade</span>()       </span>
+<span id="cb170-13"><a href="#cb170-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb170-14"><a href="#cb170-14" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(</span>
+<span id="cb170-15"><a href="#cb170-15" aria-hidden="true" tabindex="-1"></a>  anim,</span>
+<span id="cb170-16"><a href="#cb170-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">nframes =</span> <span class="fu">length</span>(<span class="fu">unique</span>(america_x_by_year<span class="sc">$</span>year))<span class="sc">*</span><span class="dv">10</span>, </span>
+<span id="cb170-17"><a href="#cb170-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">fps     =</span> <span class="dv">20</span>,                                      </span>
+<span id="cb170-18"><a href="#cb170-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">width   =</span> <span class="dv">800</span>,</span>
+<span id="cb170-19"><a href="#cb170-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">height  =</span> <span class="dv">600</span></span>
+<span id="cb170-20"><a href="#cb170-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb170-21"><a href="#cb170-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb170-22"><a href="#cb170-22" aria-hidden="true" tabindex="-1"></a><span class="co"># anim_save("gganimate-2.gif", anim)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><img src="gifs/make_x_great_again.gif" class="img-fluid" alt="Animated plot of Make X great again"></p>
 </section>

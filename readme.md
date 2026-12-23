@@ -31,6 +31,20 @@ The repository is organized as follows:
   - `analysis.qmd` contains the data analysis script. The remaining
     subfolders contain the results that the script outputs.
 
+## Hints for reproducing the results
+
+For using the code, the Fasttext model file `cc.en.300.bin` is needed
+(as it is very large, it is omitted here via `.gitignore`). The current
+version of the code assumes that it sits in a `semanticvectors` folder
+in the root directory of the repository. It can be downloded on
+<https://fasttext.cc/> or via the following Python code:
+
+``` python
+import fasttext.util
+fasttext.util.download_model('en', if_exists='ignore')  
+ft = fasttext.load_model('cc.en.300.bin')
+```
+
 ## Note on AI use
 
 OpenAI GPT 6.3 was used for troubleshooting and optimizing code (e.g.,

@@ -6,7 +6,7 @@ format:
 knitr:
   opts_chunk:
     collapse: false
-editor: visual
+editor: source
 execute:
   warning: false
   error: false
@@ -26,6 +26,12 @@ dir.create("results", showWarnings = FALSE)
 # PACKAGES
 
 ```{r load-packages}
+
+# install non-CRAN packages (if not yet installed)
+if(!is.element("wizard", installed.packages())) {
+  remotes::install_github("hartmast/wizard")
+}
+
 library(tidyverse)
 library(gridExtra)
 library(grid)
@@ -44,6 +50,7 @@ library(ggrepel)
 library(proxy)
 # remotes::install_github("hartmast/wizard")
 library(gganimate)
+library(ggtext)
 ```
 
 # READ DATA
@@ -565,7 +572,7 @@ shades %>%
   filter(card_filler_word != "fifty") %>%
   filter(card_filler_numeric > 50) %>%
   ggplot(aes(x = year, y = card_filler_numeric, color = filler_type, group = 1)) +
-  geom_beeswarm() +
+  geom_beeswarm(size = .6) +
   scale_y_continuous(
     trans = "log1p",
     breaks = c(0, 50, 500, 1000, 5000, 100000, 200000, 400000, 600000),
@@ -587,12 +594,13 @@ shades %>%
   ggtitle("Fillers in CARD slot when CARD ≠ 50") +
   theme(plot.title = element_text(face = "bold", hjust = 0.5)) +
   theme(axis.text = element_text(size = 18)) +
-  theme(axis.title = element_text(size = 18)) +
+  theme(axis.title = element_text(size = 16)) +
   theme(strip.text = element_text(size = 18)) +
   theme(legend.text = element_text(size = 18)) +
   theme(legend.title = element_text(size = 18, face = "bold")) +
-  theme(text = element_text(size = 18))
-ggsave("results/CARD_slot.png", width = 8, height = 5)
+  theme(text = element_text(size = 18)) +
+  theme(panel.grid = element_blank())
+ggsave("results/CARD_slot.png", width = 10, height = 5)
 ```
 
 # VECTOR-SPACE ANALYSIS
@@ -638,40 +646,67 @@ tsne_df <- tibble(word = words, X = tsne_res$Y[, 1], Y = tsne_res$Y[, 2])
 # clustering with partitioning around medoids
 tsne_df$clustering <- pam(dist_obj, k = 15)$clustering
 
-# add tsne values to words-by-year dataframes
-shades_by_year <- left_join(shades_by_year, tsne_df, by = c("n_filler_lemma" = "word"))
+# Use overall lemma frequency for label sizes and annual rank ties.
+shades_by_year <- shades_by_year %>%
+  left_join(tsne_df, by = c("n_filler_lemma" = "word")) %>%
+  group_by(n_filler_lemma) %>%
+  mutate(tokens = sum(n)) %>%
+  ungroup() %>%
+  mutate(year = as.integer(year), word = ifelse(n > 5, n_filler_lemma, ""))
+```
 
-shades_by_year <- shades_by_year %>% mutate(word = ifelse(n > 5, n_filler_lemma, ""))
+```{r}
+#| fig-width: 8.2677
+#| fig-height: 11.6929
 
-shades_by_year <- left_join(shades_by_year, tsne_df, by = c("n_filler_lemma" = "word"))
-shades_by_year$year <- as.integer(shades_by_year$year)
+make_yearly_filler_plot <- function(data, title, seed = 42) {
+  # Keep all fillers with n > 5 and reserve a panel for every year.
+  points <- data %>%
+    ungroup() %>%
+    filter(year %in% 2014:2025, word != "", is.finite(X), is.finite(Y)) %>%
+    mutate(year = factor(year, levels = 2014:2025),
+           cluster = factor(clustering, levels = 1:15))
 
-# plot each year
-vectors_by_year <- function(cur_year) {
-  p <- shades_by_year %>%
-    filter(year == cur_year) %>%
-    ggplot() +
-    geom_text(
-      aes(x = X.x, y = Y.x, size = log1p(n), label = word, color = clustering.x, alpha = 0.3),
-      show.legend = FALSE
+  # Break ties by overall frequency, then alphabetically.
+  labels <- points %>%
+    group_by(year) %>%
+    arrange(desc(n), desc(tokens), word) %>%
+    slice_head(n = 25) %>%
+    ungroup()
+
+  ggplot(points, aes(X, Y, colour = cluster)) +
+    geom_point(size = 0.35, alpha = 0.3) +
+    geom_text_repel(
+      aes(label = word, size = log1p(tokens)), data = labels,
+      seed = seed, max.overlaps = Inf, max.iter = 3000, max.time = Inf,
+      force = 1.5, force_pull = 0.5, box.padding = 0.15,
+      point.padding = NA, segment.colour = NA
     ) +
-    scale_size(range = c(0.1, 10)) +
-    xlab("X") +
-    ylab("Y") +
-    labs(title = paste0("Shades - ", cur_year)) +
-    theme_bw()
-
-  return(p)
+    facet_wrap(vars(year), ncol = 2, drop = FALSE) +
+    scale_colour_manual(values = hcl(seq(15, 351, by = 24), c = 65, l = 38), drop = FALSE) +
+    scale_radius(range = c(1.5, 3.9)) +
+    scale_x_continuous(expand = expansion(mult = 0.09)) +
+    scale_y_continuous(expand = expansion(mult = 0.08)) +
+    labs(title = title) +
+    theme_void(base_size = 9) +
+    theme(
+      legend.position = "none",
+      strip.text = element_text(size = 10, face = "bold", margin = margin(2, 0, 2, 0)),
+      strip.background = element_rect(fill = "#EDF1F5", colour = NA),
+      panel.spacing = unit(3, "mm"),
+      plot.margin = margin(6, 6, 6, 6, unit = "mm"),
+      plot.title = element_markdown()
+    )
 }
 
-(vectors_by_year(2014) | vectors_by_year(2015)) /
-  (vectors_by_year(2016) | vectors_by_year(2017)) /
-  (vectors_by_year(2018) | vectors_by_year(2019)) /
-  (vectors_by_year(2020) | vectors_by_year(2021)) /
-  (vectors_by_year(2022) | vectors_by_year(2023)) /
-  (vectors_by_year(2024) | vectors_by_year(2025))
+save_filler_page <- function(plot, filename) {
+  ggsave(file.path("fillers", filename), plot = plot, bg = "white",
+         width = 210, height = 297, units = "mm", dpi = 600)
+}
 
-ggsave("fillers/fillers_by_year.png", width = 12, height = 16)
+shades_page <- make_yearly_filler_plot(shades_by_year, title = "[NUM<sub>CARD</sub> <i>shades of</i> X]")
+save_filler_page(shades_page, "fillers_by_year.png")
+shades_page
 ```
 
 ```{r}
@@ -681,7 +716,7 @@ ggsave("fillers/fillers_by_year.png", width = 12, height = 16)
 # (For fps: Choose an fps that divides 100, e.g. 10, 20, 25, 50 or 100)
 p <- ggplot(shades_by_year) +
   geom_text(
-    aes(x = X.x, y = Y.x, size = log1p(n), label = word, color = clustering.x, alpha = 0.3),
+    aes(x = X, y = Y, size = log1p(n), label = word, color = clustering, alpha = 0.3),
     show.legend = FALSE
   ) +
   scale_size(range = c(2, 12)) +
