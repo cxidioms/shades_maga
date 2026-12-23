@@ -408,6 +408,22 @@ Table of types, tokens and hapax legomena
 
 ```{r}
 
+# separate "50 shades of grey" from modification patterns
+shades %>% filter(slot_fillers_combined %in% c("fifty_grey", "fifty_gray")) %>% nrow() # number of attestations of "50 shades of grey"
+shades_ttr_without50grey <- shades %>% filter(!slot_fillers_combined %in% c("fifty_grey", "fifty_gray")) %>% summarise(
+  n_types = n_distinct(slot_fillers_combined),
+  n_tokens = n(),
+  ttr = n_types / n_tokens
+)
+
+# table for N without 50 and X without grey
+tibble(
+  types = shades_ttr_without50grey$n_types,
+  tokens = shades_ttr_without50grey$n_tokens,
+  hapaxes = shades %>% filter(!slot_fillers_combined %in% c("fifty_grey", "fifty_gray")) %>% group_by(slot_fillers_combined) %>% summarise(
+  n_tokens = n()
+) %>% filter(n_tokens==1) %>% nrow()
+) %>% mutate(ttr = types / tokens) %>% mutate(pot_prod = hapaxes/tokens) %>% DT::datatable() %>% DT::formatRound(columns = c("ttr", "pot_prod"), digits = 2)
 
 ```
 
@@ -539,7 +555,7 @@ ggsave("results/ttr_pot_prod_shades.png", width = 10, height = 5)
 
 ## Slot fillers
 
-Diachronic distinctive collexeme analysis: before 2018 vs. after 2018
+### Diachronic distinctive collexeme analysis: before 2018 vs. after 2018
 
 ```{r}
 shades %>%
@@ -555,7 +571,7 @@ shades %>%
   DT::datatable()
 ```
 
-## numbers
+### numbers
 
 ```{r}
 shades %>%
@@ -602,6 +618,22 @@ shades %>%
   theme(panel.grid = element_blank())
 ggsave("results/CARD_slot.png", width = 10, height = 5)
 ```
+
+### X slot
+
+```{r}
+
+shades %>% 
+  mutate(n_filler_lemma = ifelse(n_filler_lemma %in% c("grey", "gray"), "gr[a|e]y", n_filler_lemma)) %>%
+  group_by(n_filler_lemma) %>% 
+  summarise(
+    n = n()
+  ) %>% arrange(desc(n)) %>% DT:: datatable()
+
+
+```
+
+
 
 # VECTOR-SPACE ANALYSIS
 
